@@ -1,15 +1,18 @@
-<!-- STATE 6/23/2026 - SWAT CALC v1.7 -->
+<!-- STATE 6/23/2026 - SWAT CALC v1.8 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- P1-4 CSP: single-file app with no external resources. 'unsafe-inline' is
+         required for the inline style/script blocks; all other sources are denied. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>SWAT CALC</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #181818; color: #fff; font-weight: 600; margin: 0; padding: 0; height: 100vh; width: 100vw; overflow: hidden; font-size: 16px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #181818; color: #fff; font-weight: 600; margin: 0; padding: 0; height: 100vh; height: 100dvh; width: 100vw; overflow: hidden; font-size: 16px; }
         .wrap { max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; padding-top: calc(50px + env(safe-area-inset-top)); padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
         .nav-header { position: fixed; top: 10px; right: 15px; z-index: 1000; width: auto }
         .nav-btn { background: rgba(116, 192, 252, 0.15); color: #74c0fc; border: 1px solid rgba(116, 192, 252, 0.4); padding: 8px 12px; border-radius: 6px; font-size: 0.9em; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
@@ -65,7 +68,8 @@
         /* Calculator Navigation Bar */
         .calc-nav { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
         .calc-nav-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; width: 100%; }
-        .calc-nav-btn { padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(116, 192, 252, 0.4); background: rgba(116, 192, 252, 0.1); color: #74c0fc; font-size: 0.8em; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: all 0.15s ease; min-width: 48px; }
+        :focus-visible { outline: 2px solid #74c0fc; outline-offset: 2px; }
+        .calc-nav-btn { min-height: 44px; padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(116, 192, 252, 0.4); background: rgba(116, 192, 252, 0.1); color: #74c0fc; font-size: 0.8em; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: all 0.15s ease; min-width: 48px; }
         .calc-nav-btn:hover, .calc-nav-btn.active { background: rgba(116, 192, 252, 0.25); color: #fff; }
         .calc-nav-btn:active { transform: scale(0.95); }
 
@@ -166,48 +170,45 @@
     <div id="view-bcalc" class="view active">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn active" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn active" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>B-CALC v1.7 Ballistics & FPE</h2>
+        <h2>B-CALC v1.8 Ballistics & FPE</h2>
         <button class="btn btn-copy" id="b-btn-copy">Copy Result</button>
-        <div class="row"><div class="col"><label>Weight (gr)</label><input type="number" id="b-i-wt" inputmode="decimal" value="35"></div><div class="col"><label>Velocity (fps)</label><input type="number" id="b-i-vel" inputmode="decimal" value="4000"></div></div>
+        <div class="row"><div class="col"><label for="b-i-wt">Weight (gr)</label><input type="number" id="b-i-wt" inputmode="decimal" value="35"></div><div class="col"><label for="b-i-vel">Velocity (fps)</label><input type="number" id="b-i-vel" inputmode="decimal" value="4000"></div></div>
         <h3 style="margin-top:15px;">Atmosphere</h3>
         <div class="row">
-            <div class="col"><label>Temp (°F)</label><input type="number" id="b-i-temp" value="70" inputmode="decimal"></div>
-            <div class="col"><label>Press (inHg)</label><input type="number" id="b-i-press" value="29.89" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-temp">Temp (°F)</label><input type="number" id="b-i-temp" value="70" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-press">Press (inHg)</label><input type="number" id="b-i-press" value="29.89" inputmode="decimal"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Alt (ft)</label><input type="number" id="b-i-alt" value="4600" inputmode="decimal"></div>
-            <div class="col"><label>Hum (%)</label><input type="number" id="b-i-hum" value="25" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-alt">Alt (ft)</label><input type="number" id="b-i-alt" value="4600" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-hum">Hum (%)</label><input type="number" id="b-i-hum" value="25" inputmode="decimal"></div>
         </div>
         <h3 style="margin-top:15px;">Sight & Zero</h3>
         <div class="row">
-            <div class="col"><label>Sight Height (in)</label><input type="number" id="b-i-sightht" value="1.75" step="any"></div>
-            <div class="col"><label>Zero Distance (yds)</label><input type="number" id="b-i-zero" value="100" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-sightht">Sight Height (in)</label><input type="number" id="b-i-sightht" value="1.75" step="any"></div>
+            <div class="col"><label for="b-i-zero">Zero Distance (yds)</label><input type="number" id="b-i-zero" value="100" inputmode="decimal"></div>
         </div>
         <div class="row">
-            <div class="col"><label>BC Model</label><select id="b-i-bcmodel">
+            <div class="col"><label for="b-i-bcmodel">BC Model</label><select id="b-i-bcmodel">
                 <option value="g7" selected>G7</option>
                 <option value="g1">G1</option>
             </select></div>
-            <div class="col"><label>Ballistic Coefficient</label><input type="number" id="b-i-bc" inputmode="decimal" value="0.2"></div>
-        </div>
-        <div class="row">
-            <div class="col"><label>Bullet Diameter (in)</label><input type="number" id="b-i-dia" value="0.224" step="any"></div>
+            <div class="col"><label for="b-i-bc">Ballistic Coefficient</label><input type="number" id="b-i-bc" inputmode="decimal" value="0.2"></div>
         </div>
         <button class="btn btn-calc" id="b-btn-calc">Calculate FPE</button>
-        <div class="row" style="margin-top:15px;"><div class="col"><label>Range (yards)</label><input type="number" id="b-i-range" value="500" inputmode="decimal"></div></div>
+        <div class="row" style="margin-top:15px;"><div class="col"><label for="b-i-range">Range (yards)</label><input type="number" id="b-i-range" value="500" inputmode="decimal" min="10" max="2000"></div></div>
         <button class="btn btn-graph" id="b-btn-go">Show Trajectory</button>
         <div class="result-box" id="b-d-res">Energy: 0.00 ft-lbs</div>
         <div id="b-traj-container"></div>
@@ -218,17 +219,17 @@
     <div id="view-solar" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn active" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn active" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
         <h2>PV-CALC v1.0 Solar Yield</h2>
@@ -236,9 +237,9 @@
 
         <h3 style="margin-top:15px;">☀️ Region Presets</h3>
         <div style="margin-bottom:10px;">
-            <label style="font-size:0.85em;color:#aaa;display:block;margin-bottom:6px;">Select Region</label>
+            <label for="s-i-region" style="font-size:0.85em;color:#aaa;display:block;margin-bottom:6px;">Select Region</label>
             <select id="s-i-region" style="width:100%;padding:8px;border-radius:4px;background:#2a2a2a;color:#ddd;border:1px solid rgba(116,192,252,0.4);">
-                <option value="sw">SW (Phoenix, AZ) — PSH: 6.0 | Temp Penalty: 12% | Soiling: 3%</option>
+                <option value="sw">SW (Phoenix, AZ) — PSH: 6.0 | Temp Penalty: 18% | Soiling: 3%</option>
                 <option value="saintdavid" selected>DMR: Saint David (SE AZ) — PSH: 5.8 | Temp Penalty: 10% | Soiling: 5%</option>
                 <option value="se">Tucson (SE AZ) — PSH: 5.8 | Temp Penalty: 16% | Soiling: 5%</option>
                 <option value="midwest">Midwest/NE (Omaha, NE) — PSH: 4.5 | Temp Penalty: 6% | Soiling: 4%</option>
@@ -254,25 +255,25 @@
 
         <h3 style="margin-top:15px;">⚙️ Hardware Specs</h3>
         <div class="row">
-            <div class="col"><label>Panel Wattage (W)</label><input type="number" id="s-i-panelW" value="300" min="0"></div>
-            <div class="col"><label>Panel Qty</label><input type="number" id="s-i-qty" value="18" min="0"></div>
+            <div class="col"><label for="s-i-panelW">Panel Wattage (W)</label><input type="number" id="s-i-panelW" value="300" min="0"></div>
+            <div class="col"><label for="s-i-qty">Panel Qty</label><input type="number" id="s-i-qty" value="18" min="0"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Temp Coeff (%/°C)</label><input type="number" id="s-i-tempCoeff" value="-0.35" step="any"></div>
-            <div class="col"><label>Charger/Inverter Efficiency (%)</label><input type="number" id="s-i-inverterEff" value="96" min="0" max="100"></div>
+            <div class="col"><label for="s-i-tempCoeff">Temp Coeff (%/°C)</label><input type="number" id="s-i-tempCoeff" value="-0.35" step="any"></div>
+            <div class="col"><label for="s-i-inverterEff">Charger/Inverter Efficiency (%)</label><input type="number" id="s-i-inverterEff" value="96" min="0" max="100"></div>
         </div>
 
         <h3 style="margin-top:15px;">🔧 Installation & Mounting</h3>
         <div class="row">
-            <div class="col"><label>Mounting Type</label><select id="s-i-mount">
+            <div class="col"><label for="s-i-mount">Mounting Type</label><select id="s-i-mount">
                 <option value="roof">Rooftop (low clearance)</option>
                 <option value="ground" selected>Ground Mount (open air)</option>
                 <option value="carport">Carport / Canopy</option>
             </select></div>
-            <div class="col"><label>Tilt Angle (°)</label><input type="number" id="s-i-tilt" value="16" min="0" max="90"></div>
+            <div class="col"><label for="s-i-tilt">Tilt Angle (°)</label><input type="number" id="s-i-tilt" value="16" min="0" max="90"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Soiling Condition</label><select id="s-i-soiling">
+            <div class="col"><label for="s-i-soiling">Soiling Condition</label><select id="s-i-soiling">
                 <option value="">Default (region preset)</option>
                 <option value="0">1: Perfectly Clean</option>
                 <option value="2" selected>2: Some Dust (2% loss)</option>
@@ -282,23 +283,23 @@
         </div>
         <div class="row">
             <div class="col" style="flex:1;">
-                <label>Ambient Temp</label>
+                <label for="s-i-ambientTemp">Ambient Temp</label>
                 <div style="display:flex;gap:6px;margin-top:4px;">
                     <input type="number" id="s-i-ambientTemp" value="95" style="flex:1;">
                     <button class="solar-season-btn" id="solar-unit-toggle" style="padding:6px 14px;min-width:auto;">°F</button>
                 </div>
             </div>
-            <div class="col"><label>Wiring Losses (%)</label><input type="number" id="s-i-wiringLoss" value="2" min="0" max="100"></div>
+            <div class="col"><label for="s-i-wiringLoss">Wiring Losses (%)</label><input type="number" id="s-i-wiringLoss" value="2" min="0" max="100"></div>
         </div>
 
         <h3 style="margin-top:15px;">🔋 Battery Storage</h3>
         <div class="row">
-            <div class="col"><label>Battery Capacity (kWh)</label><input type="number" id="s-i-battKwh" value="21" step="any"></div>
-            <div class="col"><label>Depth of Discharge (%)</label><input type="number" id="s-i-dod" value="90" min="0" max="100"></div>
+            <div class="col"><label for="s-i-battKwh">Battery Capacity (kWh)</label><input type="number" id="s-i-battKwh" value="21" step="any"></div>
+            <div class="col"><label for="s-i-dod">Depth of Discharge (%)</label><input type="number" id="s-i-dod" value="90" min="0" max="100"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Daily Load Draw (kWh/day)</label><input type="number" id="s-i-dailyDraw" value="15" step="any"></div>
-            <div class="col"><label>Battery Autonomy</label><input type="text" id="s-i-autonomyDisplay" readonly style="background:#1a1e29;color:#74c0fc;cursor:default;"></div>
+            <div class="col"><label for="s-i-dailyDraw">Daily Load Draw (kWh/day)</label><input type="number" id="s-i-dailyDraw" value="15" step="any"></div>
+            <div class="col"><label for="s-i-autonomyDisplay">Battery Autonomy</label><input type="text" id="s-i-autonomyDisplay" readonly style="background:#1a1e29;color:#74c0fc;cursor:default;"></div>
         </div>
 
         <h3 style="margin-top:15px;">🌤️ Season</h3>
@@ -309,19 +310,19 @@
 
         <h3 style="margin-top:15px;">☀️ Solar Parameters</h3>
         <div class="row">
-            <div class="col"><label>Peak Sun Hours (PSH) — adjustable</label><input type="number" id="s-i-psp" value="5.8" step="any"></div>
-            <div class="col"><label>Elevation (ft)</label><input type="number" id="s-i-elevation" value="4500" min="0"></div>
+            <div class="col"><label for="s-i-psp">Peak Sun Hours (PSH) — adjustable</label><input type="number" id="s-i-psp" value="5.8" step="any"></div>
+            <div class="col"><label for="s-i-elevation">Elevation (ft)</label><input type="number" id="s-i-elevation" value="4500" min="0"></div>
         </div>
 
         <h3 style="margin-top:15px;">🔧 Custom Region Parameters</h3>
         <div id="solar-custom-panel" style="display:none;">
             <p style="font-size:0.8em;color:#aaa;margin-bottom:10px;">These parameters override the region presets when "Custom" is selected.</p>
             <div class="row">
-                <div class="col"><label>Peak Sun Hours (PSH)</label><input type="number" id="s-i-psp-custom" value="5.0" step="any"></div>
-                <div class="col"><label>Temperature Penalty (%)</label><input type="number" id="s-i-tempPenalty" value="10" step="any"></div>
+                <div class="col"><label for="s-i-psp-custom">Peak Sun Hours (PSH)</label><input type="number" id="s-i-psp-custom" value="5.0" step="any"></div>
+                <div class="col"><label for="s-i-tempPenalty">Temperature Penalty (%)</label><input type="number" id="s-i-tempPenalty" value="10" step="any"></div>
             </div>
             <div class="row">
-                <div class="col"><label>Soiling Condition</label><select id="s-i-soiling-custom">
+                <div class="col"><label for="s-i-soiling-custom">Soiling Condition</label><select id="s-i-soiling-custom">
                     <option value="0">1: Perfectly Clean</option>
                     <option value="2" selected>2: Some Dust (2% loss)</option>
                     <option value="5">3: Moderate Dirt/Debris (5% loss)</option>
@@ -441,22 +442,22 @@
     <div id="view-acalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn active" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn active" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>A-CALC v1.7 Boolean Logic</h2>
+        <h2>A-CALC v1.8 Boolean Logic</h2>
         <button class="btn btn-copy" id="a-btn-copy">Copy Result</button>
-        <div class="row"><div class="col"><label>Expression (e.g. AB or A ` B or !A)</label><input type="text" id="a-i-expr" placeholder="AB or A ^ B or !A"></div></div>
+        <div class="row"><div class="col"><label for="a-i-expr">Expression (e.g. AB or A ` B or !A)</label><input type="text" id="a-i-expr" placeholder="AB or A ^ B or !A"></div></div>
         <h3 style="margin-top:15px;">Syntax Reference (per grammar)</h3>
         <table class="truth-table">
             <thead><tr><th style="width:30px;">#</th><th>Operation</th><th>Syntax</th><th>Grammar Rule</th></tr></thead>
@@ -468,13 +469,13 @@
                 <tr><td>5</td><td>AND (explicit)</td><td style="color:#a5d6ff">A & B</td><td>and_expr := unary "&" unary</td></tr>
                 <tr><td>6</td><td>AND (implicit)</td><td style="color:#a5d6ff">AB</td><td>and_expr := unary unary (adjacent)</td></tr>
                 <tr><td>7</td><td>XOR</td><td style="color:#a5d6ff">A ^ B, XOR(A,B)</td><td>xor_expr := and_expr "^" and_expr</td></tr>
-                <tr><td>8</td><td>OR</td><td style="color:#a5d6ff">A ` B (backtick)</td><td>or_expr := xor_expr "`" xor_expr</td></tr>
+                <tr><td>8</td><td>OR</td><td style="color:#a5d6ff">A ` B, A | B</td><td>or_expr := xor_expr ("`" | "|") xor_expr</td></tr>
                 <tr><td>9</td><td>Implication</td><td style="color:#a5d6ff">A -> B (right-assoc)</td><td>implication := or_expr "->" implication</td></tr>
                 <tr><td>10</td><td>Functions</td><td style="color:#a5d6ff">NAND(A,B), NOR(A,B)</td><td>primary := FUNCTION</td></tr>
             </tbody>
         </table>
         <div style="font-size:0.8em;color:#aaa;margin-top:6px;line-height:1.5;">
-            Precedence (high to low): () → NOT (~,!,NOT,A') → AND (& + implicit) → XOR (^) → OR (`) → Implication (->). Up to 8 variables.
+            Precedence (high to low): () → NOT (~,!,NOT,A') → AND (& + implicit) → XOR (^) → OR (` / |) → Implication (->). Up to 8 variables.
         </div>
         <button class="btn btn-calc" id="a-btn-eval">Evaluate</button>
         <h3 style="margin-top:15px;">Simplified Result (DNF)</h3>
@@ -505,28 +506,28 @@
     <div id="view-tcalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn active" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn active" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>T-CALC v1.7 Tire Sizing</h2>
+        <h2>T-CALC v1.8 Tire Sizing</h2>
         <button class="btn btn-copy" id="t-btn-copy">Copy Data</button>
-        <div class="row"><div class="col"><label>Tire Width (mm or inches) — e.g., 265/75-17 or 37x13.5x17</label><input type="text" id="t-i-width" placeholder='35 or 33x12.5' value='275'></div></div>
-        <div class="row"><div class="col"><label>Aspect Ratio (%)</label><input type="number" id="t-i-aspect" placeholder='0 for AT' value='70' min="15" max="90" step="any"></div></div>
-        <div class="row"><div class="col"><label>Rim Diameter (inches)</label><input type="number" id="t-i-rim" placeholder='17' value='17' min="0" step="any"></div></div>
+        <div class="row"><div class="col"><label for="t-i-width">Tire Width (mm or inches) — e.g., 265/75-17 or 37x13.5x17</label><input type="text" id="t-i-width" placeholder='35 or 33x12.5' value='275'></div></div>
+        <div class="row"><div class="col"><label for="t-i-aspect">Aspect Ratio (%)</label><input type="number" id="t-i-aspect" placeholder='0 for AT' value='70' min="15" max="90" step="any"></div></div>
+        <div class="row"><div class="col"><label for="t-i-rim">Rim Diameter (inches)</label><input type="number" id="t-i-rim" placeholder='17' value='17' min="0" step="any"></div></div>
         <h3 style="margin-top:15px;">Comparison Tire</h3>
-        <div class="row"><div class="col"><label>Tire Width (mm or inches) — e.g., 265/75-17 or 37x13.5x17</label><input type="text" id="t-i-width2" placeholder='37 or 37x12.5' value='35x11.5'></div></div>
-        <div class="row"><div class="col"><label>Aspect Ratio (%)</label><input type="number" id="t-i-aspect2" placeholder='0 for AT' value='0' min="15" max="90" step="any"></div></div>
-        <div class="row"><div class="col"><label>Rim Diameter (inches)</label><input type="number" id="t-i-rim2" placeholder='17' value='17' min="0" step="any"></div></div>
+        <div class="row"><div class="col"><label for="t-i-width2">Tire Width (mm or inches) — e.g., 265/75-17 or 37x13.5x17</label><input type="text" id="t-i-width2" placeholder='37 or 37x12.5' value='35x11.5'></div></div>
+        <div class="row"><div class="col"><label for="t-i-aspect2">Aspect Ratio (%)</label><input type="number" id="t-i-aspect2" placeholder='0 for AT' value='0' min="15" max="90" step="any"></div></div>
+        <div class="row"><div class="col"><label for="t-i-rim2">Rim Diameter (inches)</label><input type="number" id="t-i-rim2" placeholder='17' value='17' min="0" step="any"></div></div>
         <button class="btn btn-calc" id="t-btn-calc">Calculate</button>
         <button class="btn btn-calc" id="t-btn-compare">Compare Two Tires</button>
         <div class="result-box" id="t-d-res">Enter tire sizes</div>
@@ -548,54 +549,54 @@
     <div id="view-scalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn active" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn active" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>S-CALC v1.7 Servo Torque & Stress</h2>
+        <h2>S-CALC v1.8 Servo Torque & Stress</h2>
         <button class="btn btn-copy" id="s-btn-copy">Copy Result</button>
         <h3 style="margin-top:15px;">Servo Torque</h3>
         <div class="row">
-            <div class="col"><label>Stall Torque (in-lbf)</label><input type="number" id="s-i-torque" placeholder="e.g. 250" value="250"></div>
-            <div class="col"><label>Arm Length (in)</label><input type="number" id="s-i-arm" placeholder="e.g. 2.5" value="2.5"></div>
+            <div class="col"><label for="s-i-torque">Stall Torque (in-lbf)</label><input type="number" id="s-i-torque" placeholder="e.g. 250" value="250"></div>
+            <div class="col"><label for="s-i-arm">Arm Length (in)</label><input type="number" id="s-i-arm" placeholder="e.g. 2.5" value="2.5"></div>
         </div>
         <h3 style="margin-top:15px;">Linkage &amp; Continuous Torque</h3>
         <div class="row">
-            <div class="col"><label>Continuous Torque<br>(in-lbf, optional)</label><input type="number" id="s-i-contTorque" placeholder="e.g. 80 (leave blank if unknown)" value=""></div>
-            <div class="col"><label>Linkage Ratio<br>(output : servo)</label><input type="number" id="s-i-ma" placeholder="e.g. 1 (direct drive)" value="1"></div>
+            <div class="col"><label for="s-i-contTorque">Continuous Torque<br>(in-lbf, optional)</label><input type="number" id="s-i-contTorque" placeholder="e.g. 80 (leave blank if unknown)" value=""></div>
+            <div class="col"><label for="s-i-ma">Linkage Ratio<br>(output : servo)</label><input type="number" id="s-i-ma" placeholder="e.g. 1 (direct drive)" value="1"></div>
         </div>
         <h3 style="margin-top:15px;">Horn / Bracket Rating</h3>
         <div class="row">
-            <div class="col"><label>Moment Rating (in-lbf, optional)</label><input type="number" id="s-i-momentRating" placeholder="e.g. 500 (leave blank if unknown)" value=""></div>
+            <div class="col"><label for="s-i-momentRating">Moment Rating (in-lbf, optional)</label><input type="number" id="s-i-momentRating" placeholder="e.g. 500 (leave blank if unknown)" value=""></div>
         </div>
         <h3 style="margin-top:15px;">Deflection Estimation</h3>
         <div class="row">
-            <div class="col"><label>Horn Length (in)</label><input type="number" id="s-i-hornLen" placeholder="e.g. 1.0 (leave blank to skip)" value=""></div>
+            <div class="col"><label for="s-i-hornLen">Horn Length (in)</label><input type="number" id="s-i-hornLen" placeholder="e.g. 1.0 (leave blank to skip)" value=""></div>
         </div>
         <h3 style="margin-top:15px;">Structural Stress Analysis</h3>
         <div class="row">
-            <div class="col"><label>Material</label><select id="s-i-material">
-                <option value="steel" data-yld="36000">Steel (36 ksi)</option>
-                <option value="aluminum" data-yld="35000">Aluminum (35 ksi)</option>
-                <option value="titanium" data-yld="130000" selected>Titanium (130 ksi)</option>
-                <option value="brass" data-yld="20000">Brass (20 ksi)</option>
-                <option value="abs" data-yld="7000">ABS Plastic (7 ksi)</option>
-                <option value="pla" data-yld="10000">PLA 3D Print (10 ksi)</option>
+            <div class="col"><label for="s-i-material">Material</label><select id="s-i-material">
+                <option value="steel">Steel (36 ksi)</option>
+                <option value="aluminum">Aluminum (35 ksi)</option>
+                <option value="titanium" selected>Titanium (130 ksi)</option>
+                <option value="brass">Brass (20 ksi)</option>
+                <option value="abs">ABS Plastic (7 ksi)</option>
+                <option value="pla">PLA 3D Print (10 ksi)</option>
             </select></div>
-            <div class="col"><label>Cross Section Area (in²)</label><input type="number" id="s-i-crosssec" placeholder="e.g. 0.25" value="0.25"></div>
+            <div class="col"><label for="s-i-crosssec">Cross Section Area (in²)</label><input type="number" id="s-i-crosssec" placeholder="e.g. 0.25" value="0.25"></div>
         </div>
         <div class="row" id="s-pla-opts" style="display:none;">
-            <div class="col"><label>Infill %</label><input type="number" id="s-i-infill" placeholder="e.g. 100" value="100" min="0" max="100"></div>
-            <div class="col"><label>Infill Pattern</label><select id="s-i-infillType">
+            <div class="col"><label for="s-i-infill">Infill %</label><input type="number" id="s-i-infill" placeholder="e.g. 100" value="100" min="0" max="100"></div>
+            <div class="col"><label for="s-i-infillType">Infill Pattern</label><select id="s-i-infillType">
                 <option value="grid" selected>Grid</option>
                 <option value="gyroid">Gyroid</option>
                 <option value="tri-hexagonal">Tri-Hexagonal</option>
@@ -603,28 +604,28 @@
             </select></div>
         </div>
         <div class="row" id="s-wall-opts" style="display:none;">
-            <div class="col"><label>Wall Count (perimeters)</label><input type="number" id="s-i-walls" placeholder="e.g. 3" value="3" min="0"></div>
-            <div class="col"><label>Wall Thickness (in)</label><input type="number" id="s-i-wallThick" placeholder="auto 0.4" value="" step="any"></div>
+            <div class="col"><label for="s-i-walls">Wall Count (perimeters)</label><input type="number" id="s-i-walls" placeholder="e.g. 3" value="3" min="0"></div>
+            <div class="col"><label for="s-i-wallThick">Wall Thickness (in)</label><input type="number" id="s-i-wallThick" placeholder="auto 0.4" value="" step="any"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Bending Moment (in-lbf)</label><input type="number" id="s-i-bend" placeholder="auto = F × r (editable)" value="0"></div>
+            <div class="col"><label for="s-i-bend">Bending Moment (in-lbf)</label><input type="number" id="s-i-bend" placeholder="auto = F × r (editable)" value=""></div>
         </div>
         <div class="row" style="margin-top:8px;">
-            <div class="col"><label>Section Shape</label><select id="s-i-shape"><option value="">— manual entry —</option><option value="rect">Rectangle (b × h)</option><option value="tube">Hollow tube (OD × ID)</option><option value="round">Round rod (diameter)</option></select></div>
+            <div class="col"><label for="s-i-shape">Section Shape</label><select id="s-i-shape"><option value="">— manual entry —</option><option value="rect">Rectangle (b × h)</option><option value="tube">Hollow tube (OD × ID)</option><option value="round">Round rod (diameter)</option></select></div>
         </div>
         <div class="row" id="s-dim-rect" style="display:none;">
-            <div class="col"><label>Width b (in)</label><input type="number" id="s-i-rectB" placeholder="e.g. 0.25" value="" step="any"></div>
-            <div class="col"><label>Height h (in)</label><input type="number" id="s-i-rectH" placeholder="e.g. 0.5" value="" step="any"></div>
+            <div class="col"><label for="s-i-rectB">Width b (in)</label><input type="number" id="s-i-rectB" placeholder="e.g. 0.25" value="" step="any"></div>
+            <div class="col"><label for="s-i-rectH">Height h (in)</label><input type="number" id="s-i-rectH" placeholder="e.g. 0.5" value="" step="any"></div>
         </div>
         <div class="row" id="s-dim-tube" style="display:none;">
-            <div class="col"><label>Outer dia. OD (in)</label><input type="number" id="s-i-tubeOD" placeholder="e.g. 0.5" value="" step="any"></div>
-            <div class="col"><label>Inner dia. ID (in)</label><input type="number" id="s-i-tubeID" placeholder="e.g. 0.375" value="" step="any"></div>
+            <div class="col"><label for="s-i-tubeOD">Outer dia. OD (in)</label><input type="number" id="s-i-tubeOD" placeholder="e.g. 0.5" value="" step="any"></div>
+            <div class="col"><label for="s-i-tubeID">Inner dia. ID (in)</label><input type="number" id="s-i-tubeID" placeholder="e.g. 0.375" value="" step="any"></div>
         </div>
         <div class="row" id="s-dim-round" style="display:none;">
-            <div class="col"><label>Diameter d (in)</label><input type="number" id="s-i-roundD" placeholder="e.g. 0.25" value="" step="any"></div>
+            <div class="col"><label for="s-i-roundD">Diameter d (in)</label><input type="number" id="s-i-roundD" placeholder="e.g. 0.25" value="" step="any"></div>
         </div>
         <div class="row" id="s-smod-row">
-            <div class="col"><label>Section Modulus S (in³)</label><input type="number" id="s-i-smod" placeholder="auto-calculated or enter manually" value="0" step="any"></div>
+            <div class="col"><label for="s-i-smod">Section Modulus S (in³)</label><input type="number" id="s-i-smod" placeholder="auto-calculated or enter manually" value="" step="any"></div>
         </div>
         <button class="btn btn-calc" id="s-btn-calc">Calculate</button>
         <div class="result-box" id="s-d-res">Enter values</div>
@@ -635,53 +636,53 @@
     <div id="view-wcalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn active" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn active" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>W-CALC v1.7 Welding Heat Input</h2>
+        <h2>W-CALC v1.8 Welding Heat Input</h2>
         <button class="btn btn-copy" id="w-btn-copy">Copy Heat Input</button>
         <h3 style="margin-top:15px;">Weld Heat Input</h3>
         <div class="row">
-            <div class="col"><label>Process</label><select id="w-i-process">
+            <div class="col"><label for="w-i-process">Process</label><select id="w-i-process">
                 <option value="mig" selected>MIG (GMAW)</option>
                 <option value="stick">Stick (SMAW)</option>
                 <option value="tig">TIG (GTAW)</option>
                 <option value="fluxcore">Flux-Core (FCAW)</option>
             </select></div>
-            <div class="col"><label>Efficiency (η)</label><input type="number" id="w-i-eff" value="" placeholder="Auto from process"></div>
+            <div class="col"><label for="w-i-eff">Efficiency (η)</label><input type="number" id="w-i-eff" value="" placeholder="Auto from process"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Voltage (V)</label><input type="number" id="w-i-volts" placeholder="e.g. 18" value="18"></div>
-            <div class="col"><label>Amperage (A)</label><input type="number" id="w-i-amps" placeholder="e.g. 120" value="120"></div>
+            <div class="col"><label for="w-i-volts">Voltage (V)</label><input type="number" id="w-i-volts" placeholder="e.g. 18" value="18"></div>
+            <div class="col"><label for="w-i-amps">Amperage (A)</label><input type="number" id="w-i-amps" placeholder="e.g. 120" value="120"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Travel Speed (in/min)</label><input type="number" id="w-i-speed" placeholder="e.g. 30" value="25"></div>
+            <div class="col"><label for="w-i-speed">Travel Speed (in/min)</label><input type="number" id="w-i-speed" placeholder="e.g. 30" value="25"></div>
         </div>
         <h3 style="margin-top:15px;">Material Thickness</h3>
         <div class="row"><div class="col">
-            <label>Material</label><select id="w-i-material">
+            <label for="w-i-material">Material</label><select id="w-i-material">
                 <option value="mildsteel" selected>Mild Steel</option>
                 <option value="stainless">Stainless Steel</option>
                 <option value="aluminum">Aluminum</option>
             </select></div>
-            <div class="col"><label>Thickness (in)</label><input type="text" id="w-i-thick" placeholder="e.g. 0.125 (1/8)" value="0.125" inputmode="decimal"></div>
+            <div class="col"><label for="w-i-thick">Thickness (in)</label><input type="text" id="w-i-thick" placeholder="e.g. 0.125 (1/8)" value="0.125" inputmode="decimal"></div>
         </div>
         <button class="btn btn-calc" id="w-btn-calc">Calculate Heat Input</button>
         <div class="result-box" id="w-d-res">Enter parameters</div>
         <div class="result-box" id="w-d-stats" style="font-size: 0.85em; min-height: 40px; background: transparent; color: #aaa;"></div>
         <h3 style="margin-top:15px;">MIG Wire Feed Speed (Estimate)</h3>
         <div class="row">
-            <div class="col"><label>Wire Diameter</label><select id="w-i-wiredia">
+            <div class="col"><label for="w-i-wiredia">Wire Diameter</label><select id="w-i-wiredia">
                 <option value="0.023">0.023" (23 ga)</option>
                 <option value="0.030">0.030" (30 ga)</option>
                 <option value="0.035" selected>.035" (Most common MIG)</option>
@@ -690,7 +691,7 @@
                 <option value="0.063">0.063" (5/64")</option>
                 <option value="0.080">0.080" (3/32")</option>
             </select></div>
-            <div class="col"><label>Desired Amperage (A)</label><input type="number" id="w-i-targetamps" placeholder="e.g. 120" value="120"></div>
+            <div class="col"><label for="w-i-targetamps">Desired Amperage (A)</label><input type="number" id="w-i-targetamps" placeholder="e.g. 120" value="120"></div>
         </div>
         <button class="btn btn-calc" id="w-btn-wfs">Estimate Wire Feed</button>
         <div class="result-box" id="w-d-wfs">Enter wire dia & amps</div>
@@ -768,17 +769,17 @@
     <div id="view-dcalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn active" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn active" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
         <h2>D-CALC v1.0 Drilling &amp; Inserts</h2>
@@ -795,7 +796,7 @@
         <div id="d-subview-tapping" class="d-subview">
             <h3 style="margin-top:0;">Thread Tap Drill Size</h3>
             <div class="row">
-                <div class="col"><label>Profile</label><select id="d-i-tap-profile">
+                <div class="col"><label for="d-i-tap-profile">Profile</label><select id="d-i-tap-profile">
                     <option value="metric_coarse" selected>Metric Coarse (ISO)</option>
                     <option value="metric_fine">Metric Fine (M10×1, etc.)</option>
                     <option value="imperial_std">Imperial (UNC/UNF)</option>
@@ -803,7 +804,7 @@
                 </select></div>
             </div>
             <div class="row" id="d-tap-metric-row">
-                <div class="col"><label>Metric Size</label><select id="d-i-tap-metric">
+                <div class="col"><label for="d-i-tap-metric">Metric Size</label><select id="d-i-tap-metric">
                     <option value="M1.4×0.3">M1.4 × 0.3</option>
                     <option value="M1.6×0.35">M1.6 × 0.35</option>
                     <option value="M2×0.4">M2 × 0.4</option>
@@ -835,7 +836,7 @@
                 </select></div>
             </div>
             <div class="row" id="d-tap-fine-row" style="display:none;">
-                <div class="col"><label>Metric Fine Size</label><select id="d-i-tap-metric-fine">
+                <div class="col"><label for="d-i-tap-metric-fine">Metric Fine Size</label><select id="d-i-tap-metric-fine">
                     <option value="M1.6×0.35">M1.6 × 0.35</option>
                     <option value="M2×0.4">M2 × 0.4</option>
                     <option value="M3×0.35">M3 × 0.35</option>
@@ -865,7 +866,7 @@
                 </select></div>
             </div>
             <div class="row" id="d-tap-imperial-row" style="display:none;">
-                <div class="col"><label>Imperial Size</label><select id="d-i-tap-imperial">
+                <div class="col"><label for="d-i-tap-imperial">Imperial Size</label><select id="d-i-tap-imperial">
                     <option value="#0-80">#0-80 UNF</option>
                     <option value="#1-64">#1-64 UNC</option>
                     <option value="#2-56">#2-56 UNC</option>
@@ -905,15 +906,15 @@
                 </select></div>
             </div>
             <div class="row" id="d-tap-type-row" style="display:none;">
-                <div class="col"><label>Type</label><select id="d-i-tap-type">
+                <div class="col"><label for="d-i-tap-type">Type</label><select id="d-i-tap-type">
                     <option value="unc" selected>UNC (Coarse)</option>
                     <option value="unf">UNF (Fine)</option>
                     <option value="npt">NPT (Pipe)</option>
                 </select></div>
             </div>
             <div class="row" id="d-tap-manual-row" style="display:none;">
-                <div class="col"><label>Diameter (mm)</label><input type="number" id="d-i-tap-dia" placeholder="e.g. 6" value="" step="any"></div>
-                <div class="col"><label>Pitch (mm)</label><input type="number" id="d-i-tap-pitch" placeholder="e.g. 1" value="" step="any"></div>
+                <div class="col"><label for="d-i-tap-dia">Diameter (mm)</label><input type="number" id="d-i-tap-dia" placeholder="e.g. 6" value="" step="any"></div>
+                <div class="col"><label for="d-i-tap-pitch">Pitch (mm)</label><input type="number" id="d-i-tap-pitch" placeholder="e.g. 1" value="" step="any"></div>
             </div>
             <button class="btn btn-calc" id="d-btn-tap">Calculate Tap Drill</button>
             <div class="result-box" id="d-d-tap">Select a thread profile</div>
@@ -924,22 +925,22 @@
         <div id="d-subview-fastening" class="d-subview" style="display:none;">
             <h3 style="margin-top:0;">Screw / Fastener Pilot Drill</h3>
             <div class="row">
-                <div class="col"><label>Mode</label><select id="d-i-fasten-mode">
+                <div class="col"><label for="d-i-fasten-mode">Mode</label><select id="d-i-fasten-mode">
                     <option value="wood" selected>Wood (self-tapping screw)</option>
                     <option value="sheetmetal">Sheet Metal (self-drilling/tapping)</option>
                     <option value="anchor">Wall Anchor</option>
                 </select></div>
             </div>
             <div class="row" id="d-fasten-wood-row">
-                <div class="col"><label>Screw Diameter (mm)</label><input type="number" id="d-i-fasten-dia" placeholder="e.g. 3.5" value="" step="any"></div>
-                <div class="col"><label>Material</label><select id="d-i-fasten-wood-type">
+                <div class="col"><label for="d-i-fasten-dia">Screw Diameter (mm)</label><input type="number" id="d-i-fasten-dia" placeholder="e.g. 3.5" value="" step="any"></div>
+                <div class="col"><label for="d-i-fasten-wood-type">Material</label><select id="d-i-fasten-wood-type">
                     <option value="softwood" selected>Softwood (pine, spruce)</option>
                     <option value="hardwood">Hardwood (oak, maple) — 82% rule</option>
                 </select></div>
             </div>
             <div class="row" id="d-fasten-sheetmetal-row" style="display:none;">
-                <div class="col"><label>Screw Diameter (mm)</label><input type="number" id="d-i-sm-dia" placeholder="e.g. 4.2 (common #8–10)" value="" step="any"></div>
-                <div class="col"><label>Base Material</label><select id="d-i-sm-material">
+                <div class="col"><label for="d-i-sm-dia">Screw Diameter (mm)</label><input type="number" id="d-i-sm-dia" placeholder="e.g. 4.2 (common #8–10)" value="" step="any"></div>
+                <div class="col"><label for="d-i-sm-material">Base Material</label><select id="d-i-sm-material">
                     <option value="mildsteel" selected>Mild Steel (self-drilling screw)</option>
                     <option value="stainless">Stainless Steel — pre-drill required</option>
                     <option value="aluminum">Aluminum (self-tapping or self-drilling)</option>
@@ -947,8 +948,8 @@
                 </select></div>
             </div>
             <div class="row" id="d-fasten-anchor-row" style="display:none;">
-                <div class="col"><label>Screw Diameter (mm)</label><input type="number" id="d-i-anchor-dia" placeholder="e.g. 6" value="" step="any"></div>
-                <div class="col"><label>Anchor Type</label><select id="d-i-anchor-type">
+                <div class="col"><label for="d-i-anchor-dia">Screw Diameter (mm)</label><input type="number" id="d-i-anchor-dia" placeholder="e.g. 6" value="" step="any"></div>
+                <div class="col"><label for="d-i-anchor-type">Anchor Type</label><select id="d-i-anchor-type">
                     <option value="">— select anchor —</option>
                     <optgroup label="Plastic Expansion">
                         <option value="plastic_exp_3/16">Plastic Exp. 3/16" (4mm)</option>
@@ -1004,7 +1005,7 @@
         <div id="d-subview-inserts" class="d-subview" style="display:none;">
             <h3 style="margin-top:0;">Insert / Threaded Insert Drill Size</h3>
             <div class="row">
-                <div class="col"><label>Insert Type</label>                <select id="d-i-insert-type">
+                <div class="col"><label for="d-i-insert-type">Insert Type</label>                <select id="d-i-insert-type">
                     <optgroup label="Helicoil Metric (Insert Drill)">
                         <option value="helicoil_m3">M3×0.5 — 3.1mm insert drill</option>
                         <option value="helicoil_m4">M4×0.7 — 4.2mm insert drill</option>
@@ -1040,7 +1041,7 @@
                     <tr style="border-bottom:1px solid #333;"><td style="padding:4px 0;font-weight:bold;">2.5D</td><td>High pull-out strength</td></tr>
                     <tr><td style="padding:4px 0;font-weight:bold;">3D</td><td>Maximum engagement</td></tr>
                 </table>
-                <p style="font-size:0.8em;color:#888;margin-top:6px;">For aluminum parts, many machinists default to 1.5D inserts. For high-load applications or softer alloys, 2D is often preferred.</p>
+                <p style="font-size:0.8em;color:#a8a8a8;margin-top:6px;">For aluminum parts, many machinists default to 1.5D inserts. For high-load applications or softer alloys, 2D is often preferred.</p>
             </details>
         </div>
 
@@ -1048,12 +1049,12 @@
         <div id="d-subview-converter" class="d-subview" style="display:none;">
             <h3 style="margin-top:0;">Drill Bit Unit Converter</h3>
             <div class="row">
-                <div class="col"><label>Value</label><input type="number" id="d-i-conv-val" placeholder="e.g. 6" value="" step="any"></div>
-                <div class="col"><label>From</label><select id="d-i-conv-from">
+                <div class="col"><label for="d-i-conv-val">Value</label><input type="number" id="d-i-conv-val" placeholder="e.g. 6" value="" step="any"></div>
+                <div class="col"><label for="d-i-conv-from">From</label><select id="d-i-conv-from">
                     <option value="mm" selected>Millimeters (mm)</option>
                     <option value="in">Inches (")</option>
                 </select></div>
-                <div class="col"><label>To</label><select id="d-i-conv-to">
+                <div class="col"><label for="d-i-conv-to">To</label><select id="d-i-conv-to">
                     <option value="in" selected>Inches (")</option>
                     <option value="mm">Millimeters (mm)</option>
                 </select></div>
@@ -1069,26 +1070,26 @@
     <div id="view-pcalc" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn active" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn active" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
-        <h2>P-CALC v1.7 Pool Chemistry</h2>
+        <h2>P-CALC v1.8 Pool Chemistry</h2>
         <button class="btn btn-copy" id="p-btn-copy">Copy Result</button>
         <h3 style="margin-top:15px;">Pool Chemical Dosage</h3>
-        <div class="row"><div class="col"><label>Pool Volume (gallons)</label><input type="number" id="p-i-gal" placeholder="e.g. 15000" value="24000"></div></div>
+        <div class="row"><div class="col"><label for="p-i-gal">Pool Volume (gallons)</label><input type="number" id="p-i-gal" placeholder="e.g. 15000" value="24000"></div></div>
         <div class="row">
-            <div class="col"><label>Target Change (ppm or pH)</label><input type="number" id="p-i-target" placeholder="ppm (e.g. 10) or pH points (e.g. 0.2)" value="10" step="any"></div>
-            <div class="col"><label>Chemical</label><select id="p-i-chem">
+            <div class="col"><label for="p-i-target">Target Change (ppm or pH)</label><input type="number" id="p-i-target" placeholder="ppm (e.g. 10) or pH points (e.g. 0.2)" value="10" step="any"></div>
+            <div class="col"><label for="p-i-chem">Chemical</label><select id="p-i-chem">
                 <option value="cyanuric" data-type="cya_custom" data-factor="13.7" data-sideeffects="Stabilizes chlorine from UV degradation">CYA Stabilizer (custom below)</option>
                 <option value="borax" data-type="ph_up" data-factor="0.042" data-sideeffects="Mild TA increase (secondary effect, not linear)">Borax (primarily raises pH, modest TA increase)</option>
                 <option value="salt" data-type="sal_ppm" data-factor="12.0" data-sideeffects="No sanitation unless SWG cell present">Pool Salt (NaCl)</option>
@@ -1101,10 +1102,10 @@
             </select></div>
         </div>
         <div class="row" id="p-row-cya-conv">
-            <div class="col"><label>Conversion (oz per 10k gal → +50 ppm CYA)</label><input type="number" id="p-i-cyaconv" placeholder="e.g. 67" value="67" min="0.01" step="any" inputmode="decimal"></div>
+            <div class="col"><label for="p-i-cyaconv">Conversion (oz per 10k gal → +50 ppm CYA)</label><input type="number" id="p-i-cyaconv" placeholder="e.g. 67" value="67" min="0.01" step="any" inputmode="decimal"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Pool Temperature (°F)</label><input type="number" id="p-i-temp" placeholder="e.g. 82" value="70"></div>
+            <div class="col"><label for="p-i-temp">Pool Temperature (°F)</label><input type="number" id="p-i-temp" placeholder="e.g. 82" value="70"></div>
         </div>
         <!-- Breakpoint Chlorination Section -->
         <div id="p-row-breakpoint" style="display:none;">
@@ -1116,19 +1117,18 @@
             </div>
             <div id="p-breakpoint-inputs" style="display:none;">
                 <div class="row">
-                    <div class="col"><label>Free Chlorine (FC) ppm</label><input type="number" id="p-i-bp-fc" placeholder="e.g. 2" value="2" min="0" step="any" inputmode="decimal"></div>
-                    <div class="col"><label>Total Chlorine (TC) ppm</label><input type="number" id="p-i-bp-tc" placeholder="e.g. 3" value="3" min="0" step="any" inputmode="decimal"></div>
+                    <div class="col"><label for="p-i-bp-fc">Free Chlorine (FC) ppm</label><input type="number" id="p-i-bp-fc" placeholder="e.g. 2" value="2" min="0" step="any" inputmode="decimal"></div>
+                    <div class="col"><label for="p-i-bp-tc">Total Chlorine (TC) ppm</label><input type="number" id="p-i-bp-tc" placeholder="e.g. 3" value="3" min="0" step="any" inputmode="decimal"></div>
                 </div>
                 <div class="row">
-                    <div class="col"><label>Combined Chlorine (CC)</label><input type="number" id="p-i-bp-cc" placeholder="derived (TC − FC)" value="0" min="0" step="any" inputmode="decimal" readonly style="background:#1a1a2e;color:#aaa;"></div>
-                    <div class="col"><label>Multiplier</label><select id="p-i-bp-mult">
+                    <div class="col"><label for="p-i-bp-cc">Combined Chlorine (CC)</label><input type="number" id="p-i-bp-cc" placeholder="derived (TC − FC)" value="0" min="0" step="any" inputmode="decimal" readonly style="background:#1a1a2e;color:#aaa;"></div>
+                    <div class="col"><label for="p-i-bp-mult">Multiplier</label><select id="p-i-bp-mult">
                         <option value="7.5">7.5× CC (modern)</option>
                         <option value="10" selected>10× CC (traditional)</option>
                     </select></div>
                 </div>
                 <div class="row">
-                    <div class="col"><label>Pool Volume (gal)</label><input type="number" id="p-i-bp-gal" placeholder="e.g. 15000" value="" min="0" step="any" inputmode="decimal"></div>
-                    <div class="col"><label>Chlorine Source</label><select id="p-i-bp-source">
+                    <div class="col"><label for="p-i-bp-source">Chlorine Source</label><select id="p-i-bp-source">
                         <option value="65">Calcium Hypochlorite (65%)</option>
                         <option value="10">Liquid Chlorine (~10%)</option>
                     </select></div>
@@ -1139,8 +1139,8 @@
 
 
         <div class="row-cya-conv" id="p-row-ph-input">
-            <div class="col"><label>Current pH</label><input type="number" id="p-i-curpH" placeholder="e.g. 7.6" value="7.6" min="0" max="14" step="0.1" inputmode="decimal"></div>
-            <div class="col"><label>Target pH</label><input type="number" id="p-i-tarpH" placeholder="e.g. 7.2" value="7.2" min="0" max="14" step="0.1" inputmode="decimal"></div>
+            <div class="col"><label for="p-i-curpH">Current pH</label><input type="number" id="p-i-curpH" placeholder="e.g. 7.6" value="7.6" min="0" max="14" step="0.1" inputmode="decimal"></div>
+            <div class="col"><label for="p-i-tarpH">Target pH</label><input type="number" id="p-i-tarpH" placeholder="e.g. 7.2" value="7.2" min="0" max="14" step="0.1" inputmode="decimal"></div>
         </div>
         <button class="btn btn-calc" id="p-btn-dose">Calculate Dosage</button>
         <div class="result-box" id="p-d-res">Enter volume & target</div>
@@ -1148,16 +1148,16 @@
         <h3 style="margin-top:15px;">TA & pH Correction Check</h3>
         <div style="font-size:0.8em;color:#aaa;margin-bottom:8px;">Enter your water test results below. This check recommends dosing to bring TA into the 60–120 ppm range and flags when simultaneous pH/TA correction is needed (low TA + high pH requires a two-step process).</div>
         <div class="row">
-            <div class="col"><label>Measured TA (ppm as CaCO₃)</label><input type="number" id="p-i-measTA" placeholder="Enter your test result (e.g. 90)" value=""></div>
-            <div class="col"><label>pH (from test kit)</label><input type="number" id="p-i-pH" placeholder="e.g. 7.5" value="7.5"></div>
+            <div class="col"><label for="p-i-measTA">Measured TA (ppm as CaCO₃)</label><input type="number" id="p-i-measTA" placeholder="Enter your test result (e.g. 90)" value=""></div>
+            <div class="col"><label for="p-i-pH">pH (from test kit)</label><input type="number" id="p-i-pH" placeholder="e.g. 7.5" value="7.5"></div>
         </div>
         <div class="row">
-            <div class="col"><label>CYA (ppm)</label><input type="number" id="p-i-cya" placeholder="e.g. 40" value="45"></div>
-            <div class="col"><label>Borates (ppm, optional)</label><input type="number" id="p-i-borates" placeholder="e.g. 0" value="0"></div>
+            <div class="col"><label for="p-i-cya">CYA (ppm)</label><input type="number" id="p-i-cya" placeholder="e.g. 40" value="45"></div>
+            <div class="col"><label for="p-i-borates">Borates (ppm, optional)</label><input type="number" id="p-i-borates" placeholder="e.g. 0" value="0"></div>
         </div>
         <div class="row">
-            <div class="col"><label>Calcium Hardness (ppm)</label><input type="number" id="p-i-ch" placeholder="e.g. 300" value="300"></div>
-            <div class="col"><label>Salt (ppm)</label><input type="number" id="p-i-salt" placeholder="e.g. 3200" value="3200"></div>
+            <div class="col"><label for="p-i-ch">Calcium Hardness (ppm)</label><input type="number" id="p-i-ch" placeholder="e.g. 300" value="300"></div>
+            <div class="col"><label for="p-i-salt">Salt (ppm)</label><input type="number" id="p-i-salt" placeholder="e.g. 3200" value="3200"></div>
         </div>
         <button class="btn btn-calc" id="p-btn-tacorr">Check Alkalinity</button>
         <div class="result-box" id="p-d-tacorr">Enter TA & pH</div>
@@ -1169,8 +1169,8 @@
         </details>
         <h3 style="margin-top:15px;">Chlorine Shock (Rule of Thumb)</h3>
         <div class="row">
-            <div class="col"><label>Free Chlorine (ppm)</label><input type="number" id="p-i-fc" placeholder="e.g. 4" value="2.5"></div>
-            <div class="col"><label>Total Chlorine (ppm)</label><input type="number" id="p-i-tc" placeholder="e.g. 4" value="4"></div>
+            <div class="col"><label for="p-i-fc">Free Chlorine (ppm)</label><input type="number" id="p-i-fc" placeholder="e.g. 4" value="2.5"></div>
+            <div class="col"><label for="p-i-tc">Total Chlorine (ppm)</label><input type="number" id="p-i-tc" placeholder="e.g. 4" value="4"></div>
         </div>
         <button class="btn btn-calc" id="p-btn-demand">Calculate Shock Level</button>
         <div class="result-box" id="p-d-demand">Enter FC & TC readings</div>
@@ -1188,17 +1188,17 @@
     <div id="view-magic8ball" class="view">
         <nav class="calc-nav">
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="scalc">S</button>
-                <button class="calc-nav-btn" data-view="wcalc">W</button>
-                <button class="calc-nav-btn" data-view="acalc">A</button>
-                <button class="calc-nav-btn" data-view="tcalc">T</button>
+                <button class="calc-nav-btn" data-view="scalc" title="Servo Torque" aria-label="Servo Torque">S</button>
+                <button class="calc-nav-btn" data-view="wcalc" title="Welding Heat Input" aria-label="Welding Heat Input">W</button>
+                <button class="calc-nav-btn" data-view="acalc" title="Boolean Logic" aria-label="Boolean Logic">A</button>
+                <button class="calc-nav-btn" data-view="tcalc" title="Tire Sizing" aria-label="Tire Sizing">T</button>
             </div>
             <div class="calc-nav-row">
-                <button class="calc-nav-btn" data-view="pcalc">P</button>
-                <button class="calc-nav-btn" data-view="bcalc">B</button>
-                <button class="calc-nav-btn" data-view="dcalc">D</button>
-                <button class="calc-nav-btn" data-view="solar">PV</button>
-                <button class="calc-nav-btn" data-view="magic8ball">?</button>
+                <button class="calc-nav-btn" data-view="pcalc" title="Pool Chemistry" aria-label="Pool Chemistry">P</button>
+                <button class="calc-nav-btn" data-view="bcalc" title="Ballistics & FPE" aria-label="Ballistics & FPE">B</button>
+                <button class="calc-nav-btn" data-view="dcalc" title="Drilling & Inserts" aria-label="Drilling & Inserts">D</button>
+                <button class="calc-nav-btn" data-view="solar" title="Solar Yield" aria-label="Solar Yield">PV</button>
+                <button class="calc-nav-btn" data-view="magic8ball" title="Magic 8-Ball / Coin" aria-label="Magic 8-Ball / Coin">?</button>
             </div>
         </nav>
         <div class="eightball-container">
@@ -1235,6 +1235,35 @@ function showToast(msg) {
     clearTimeout(t._timer);
     t._timer = setTimeout(function() { t.style.display = 'none'; }, 2000);
 }
+// P1-3: clipboard with file:// fallback (navigator.clipboard is undefined there).
+function copyText(text, successMsg) {
+    function done(ok) { showToast(ok ? (successMsg || 'Copied!') : 'Copy failed — check permissions.'); }
+    function fallback() {
+        var ok = false;
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, ta.value.length);
+            ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+        done(ok);
+    }
+    if (typeof navigator !== 'undefined' && typeof window !== 'undefined' &&
+        navigator.clipboard && window.isSecureContext) {
+        try {
+            var r = navigator.clipboard.writeText(text);
+            if (r && typeof r.then === 'function') { r.then(function() { done(true); }, fallback); return; }
+        } catch (e) { /* fall through to execCommand fallback */ }
+    }
+    fallback();
+}
 function gv(id) {
     var el = dcache(id);
     if (!el) return NaN;
@@ -1242,6 +1271,31 @@ function gv(id) {
     return isNaN(v) ? NaN : v;
 }
 function gs(id) { var el = dcache(id); return (el && el.value !== '') ? el.value : ''; }
+
+// Escape user-derived text before any innerHTML sink (A-CALC + P-CALC).
+function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function(ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+}
+// P1-2 validation helpers: strict numeric reads (empty / 'abc' / Infinity -> NaN).
+function num(id) {
+    var el = dcache(id);
+    if (!el) return NaN;
+    var raw = String(el.value).trim();
+    if (raw === '') return NaN;
+    var v = Number(raw);
+    return isFinite(v) ? v : NaN;
+}
+function pos(id) { var v = num(id); return (isFinite(v) && v > 0) ? v : NaN; }
+function range(id, min, max) { var v = num(id); return (isFinite(v) && v >= min && v <= max) ? v : NaN; }
+// Write a uniform invalid-field error, optionally hiding a stale results panel.
+function badField(resId, label, req, clearId) {
+    var el = gbyId(resId);
+    if (el) el.innerHTML = '⚠ Invalid: ' + label + ' must be ' + req;
+    if (clearId) { var c = gbyId(clearId); if (c) c.style.display = 'none'; }
+    return null;
+}
 function gbyId(id) { return dcache(id); }
 
 // DOM cache for frequently accessed elements
@@ -1251,19 +1305,7 @@ function dcache(id) { if (!_dom[id]) _dom[id] = document.getElementById(id); ret
 // Debounce utility
 function debounce(fn, ms) { var t; return function() { var ctx = this, args = arguments; clearTimeout(t); t = setTimeout(function() { fn.apply(ctx, args); }, ms); }; }
 
-// Safe expression evaluator (uses Function constructor for boolean expressions)
-function fnEval(code) {
-    var c = code.replace(/\btrue\b/g, '1').replace(/\bfalse\b/g, '0');
-    // Strict allowlist: only boolean vars (A-Z), operators (&, `, ^, ->, !, '), digits, parens, whitespace
-    if (!/^[A-Za-z&`\^>'!()\s01-]+$/.test(c)) {
-        throw new Error('Invalid characters in expression');
-    }
-    var fn = new Function('return (' + c.replace(/\b\d+\s*\^\s*\d+/g, function(m) {
-        // JS ^ is bitwise XOR; for boolean truth-table work this is fine since 0/1
-        return m;
-    }) + ')');
-    return fn();
-}
+// Expression evaluator removed in v1.8 P0-1: truth tables now use evalTree() on the parsed AST.
 
 // === QUIEN-MCCLUSKEY ALGORITHM (DNF simplification) ===
 var QM = {
@@ -1452,6 +1494,15 @@ function switchView(viewId) {
         if (wrap) wrap.scrollTop = 0;
     }
     currentView = viewId;
+
+    // P3-1: sync the active state across all 9 nav bars.
+    var navBtns = document.querySelectorAll('.calc-nav-btn[data-view]');
+    for (var n = 0; n < navBtns.length; n++) {
+        var isCurrent = navBtns[n].getAttribute('data-view') === viewId;
+        navBtns[n].classList.toggle('active', isCurrent);
+        if (isCurrent) navBtns[n].setAttribute('aria-current', 'page');
+        else navBtns[n].removeAttribute('aria-current');
+    }
 }
 
 // Direct navigation via nav buttons at top of each view
@@ -1486,23 +1537,48 @@ function _interp(xv, xv0, xv1, yv0, yv1) {
 }
 
 function _cdAtVel(vel, bcModel) {
+    // Input validation
+    if (isNaN(vel) || !isFinite(vel)) return 0;
+    
     var vTab, cTab;
-    if (bcModel === 'g7') { vTab = _G7V; cTab = _G7Cd; }
-    else { vTab = _G1V; cTab = _G1Cd; }
+    if (bcModel === 'g7') { 
+        vTab = _G7V; 
+        cTab = _G7Cd; 
+    }
+    else { 
+        vTab = _G1V; 
+        cTab = _G1Cd; 
+    }
+    
+    // Check if velocity is outside the lookup table range
     if (vel <= vTab[0]) return cTab[0];
     if (vel >= vTab[vTab.length - 1]) return cTab[cTab.length - 1];
+    
+    // Linear interpolation within the lookup table
     for (var i = 0; i < vTab.length - 1; i++) {
         if (vel >= vTab[i] && vel <= vTab[i + 1]) {
             return _interp(vel, vTab[i], vTab[i + 1], cTab[i], cTab[i + 1]);
         }
     }
+    
+    // Fallback in case of unexpected values
     return cTab[cTab.length - 1];
 }
 
-function _decel(vel, wt_grains, dia_in, bcVal, bcModel, dRatio) {
+function _decel(vel, wt_grains, bcVal, bcModel, dRatio) {
     if (wt_grains <= 0 || vel < 1) return 0;
+    if (isNaN(vel) || isNaN(wt_grains) || isNaN(bcVal) || !isFinite(vel) || !isFinite(wt_grains) || !isFinite(bcVal)) {
+        return 0;
+    }
+    
     var rho = 0.002378 * (dRatio || 1.0);
     var cd = _cdAtVel(vel, bcModel);
+    
+    // Prevent division by zero in the calculation
+    if (bcVal === 0) {
+        return 0;
+    }
+    
     // Correct physics: a = 0.5 * rho_air * v² * Cd_actual * A / m_slugs
     // With BC = SD/i where i = formFactor, Cd_actual = i * Cd_ref(v)
     // Simplified: a = rho_air * v² * Cd_ref(v) / BC * K
@@ -1512,39 +1588,128 @@ function _decel(vel, wt_grains, dia_in, bcVal, bcModel, dRatio) {
 }
 
 function bCalc_calc(){
-    var wt = gv('b-i-wt'); var vel = gv('b-i-vel');
-    if (isNaN(wt) || isNaN(vel)) { gbyId('b-d-res').innerHTML = 'Enter weight & velocity'; _bResult = null; return null; }
+    // Get input values with validation
+    var wt = range('b-i-wt', 1, 1000);
+    if (isNaN(wt)) { badField('b-d-res', 'Weight', 'between 1 and 1000 grains'); _bResult = null; return null; }
+    var vel = range('b-i-vel', 1, 5000);
+    if (isNaN(vel)) { badField('b-d-res', 'Velocity', 'between 1 and 5000 fps'); _bResult = null; return null; }
 
-    var T = gv('b-i-temp'); var P = gv('b-i-press'); var A = gv('b-i-alt'); var H = gv('b-i-hum');
+    // Atmospheric conditions (P1-2: explicit errors, no silent clamping)
+    var T = range('b-i-temp', -40, 140);
+    if (isNaN(T)) { badField('b-d-res', 'Temperature', 'between -40 and 140 °F'); _bResult = null; return null; }
+    var P = range('b-i-press', 20, 32);
+    if (isNaN(P)) { badField('b-d-res', 'Pressure', 'between 20 and 32 inHg'); _bResult = null; return null; }
+    var A = range('b-i-alt', 0, 20000);
+    if (isNaN(A)) { badField('b-d-res', 'Altitude', 'between 0 and 20000 ft'); _bResult = null; return null; }
+    var H = range('b-i-hum', 0, 100);
+    if (isNaN(H)) { badField('b-d-res', 'Humidity', 'between 0 and 100%'); _bResult = null; return null; }
+    
     var effP = P;
-
-    if (!isNaN(A) && (isNaN(P) || P === 0)) { effP = 29.92 * Math.pow(1 - (0.0000068755 * A), 5.255); }
-
-    var ratio = 1.0;
-    if (!isNaN(T) && !isNaN(P)) {
-        var Tk = (T + 459.67) * 5 / 9; var Pk = effP * 3.38639;
-        var sTk = (59 + 459.67) * 5 / 9; var sPk = 29.92 * 3.38639;
-        ratio = (Pk / (287.05 * Tk)) / (sPk / (287.05 * sTk));
-        if (!isNaN(H)) { ratio *= (1 - (H / 100 * 0.003)); }
+    if (!isNaN(A) && (isNaN(P) || P === 0)) { 
+        effP = 29.92 * Math.pow(1 - (0.0000068755 * A), 5.255); 
     }
 
+    // Atmospheric density ratio calculation
+    var ratio = 1.0;
+    
+    // Input validation for atmospheric calculations
+    if (isNaN(T) || isNaN(P) || !isFinite(T) || !isFinite(P)) {
+        ratio = 1.0;
+    } else {
+        var Tk = (T + 459.67) * 5 / 9; 
+        var Pk = effP * 3.38639;
+        var sTk = (59 + 459.67) * 5 / 9; 
+        var sPk = 29.92 * 3.38639;
+        ratio = (Pk / (287.05 * Tk)) / (sPk / (287.05 * sTk));
+        
+        // Additional validation for humidity
+        if (!isNaN(H) && isFinite(H)) { 
+            ratio *= (1 - (H / 100 * 0.003)); 
+        }
+    }
+
+    // Velocity and energy calculations with validation
     var cVel = vel * Math.sqrt(1 / ratio);
+    
+    // Input validation for calculated velocity
+    if (isNaN(cVel) || !isFinite(cVel)) {
+        cVel = vel;
+    }
+    
     var actualFpe = (wt * vel * vel) / 450400;
     var slEquivFpe = (wt * cVel * cVel) / 450400;
+    
+    // Input validation for calculated energies
+    if (isNaN(actualFpe) || !isFinite(actualFpe)) {
+        actualFpe = 0;
+    }
+    
+    if (isNaN(slEquivFpe) || !isFinite(slEquivFpe)) {
+        slEquivFpe = 0;
+    }
 
-    var sightHtIn = parseFloat(gs('b-i-sightht')); if (isNaN(sightHtIn) || sightHtIn <= 0) sightHtIn = 1.75;
-    var zeroYards = parseFloat(gs('b-i-zero')); if (isNaN(zeroYards) || zeroYards < 0) zeroYards = 0;
-    var bcModel = gs('b-i-bcmodel'); if (!bcModel || (bcModel !== 'g7' && bcModel !== 'g1')) bcModel = 'g7';
-    var bcVal = parseFloat(gs('b-i-bc')); if (isNaN(bcVal)) bcVal = 0.2;
+    // Default values for optional inputs with validation
+    var sightHtIn = parseFloat(gs('b-i-sightht')) || 1.75;
+    
+    // Input validation for sight height
+    if (isNaN(sightHtIn) || !isFinite(sightHtIn) || sightHtIn < 0) {
+        sightHtIn = 1.75;
+    }
+    
+    var zeroYards = parseFloat(gs('b-i-zero')) || 0;
+    
+    // Input validation for zero distance
+    if (isNaN(zeroYards) || !isFinite(zeroYards) || zeroYards < 0) {
+        zeroYards = 0;
+    }
+    
+    // BC model validation
+    var bcModel = gs('b-i-bcmodel') || 'g7';
+    if (bcModel !== 'g7' && bcModel !== 'g1') {
+        bcModel = 'g7';
+    }
+    
+    // BC value validation: empty keeps the 0.2 default; an explicit
+    // non-positive / non-finite value is an error, not a silent default.
+    var bcRaw = gs('b-i-bc');
+    var bcVal = bcRaw === '' ? 0.2 : parseFloat(bcRaw);
+    if (bcRaw !== '' && (isNaN(bcVal) || !isFinite(bcVal) || bcVal <= 0)) {
+        gbyId('b-d-res').innerHTML = 'Ballistic Coefficient must be greater than 0';
+        _bResult = null;
+        return null;
+    }
 
-    _bResult = { wt: wt, actualVel: vel, slEquivVel: cVel, actualFpe: actualFpe, slEquivFpe: slEquivFpe, sightHtIn: sightHtIn, zeroYards: zeroYards, bcModel: bcModel, atmoRatio: ratio };
+    // Store result
+    _bResult = { 
+        wt: wt, 
+        actualVel: vel, 
+        slEquivVel: cVel, 
+        actualFpe: actualFpe, 
+        slEquivFpe: slEquivFpe, 
+        sightHtIn: sightHtIn, 
+        zeroYards: zeroYards, 
+        bcModel: bcModel, 
+        atmoRatio: ratio 
+    };
 
-    gbyId('b-d-res').innerHTML =
-        '<b style="font-size:1.3em;">' + actualFpe.toFixed(2) + ' ft-lbs [Actual]</b>' +
-        '<br><span style="font-size:1.1em; color:#a5d6ff;">' + slEquivFpe.toFixed(2) + ' ft-lbs [SL Equiv]</span>' +
-        '<br><span style="font-size:0.85em; color:#aaa;">Actual: ' + vel.toFixed(0) + ' fps | SL Equiv: ' + cVel.toFixed(0) + ' fps</span>' +
-        '<br><span style="font-size:0.85em; color:#aaa;">BC: ' + bcVal.toFixed(3) + ' (' + (bcModel==='g7'?'G7':'G1') + ')</span>' +
-        (zeroYards > 0 ? '<br><span style="font-size:0.85em; color:#aaa;">Sight height: ' + sightHtIn.toFixed(2) + '" | Zero: ' + zeroYards.toFixed(0) + ' yds</span>' : '');
+    // Build result HTML with better formatting and validation
+    var htmlParts = [];
+    
+    // Input validation for display values
+    if (isNaN(actualFpe) || !isFinite(actualFpe)) actualFpe = 0;
+    if (isNaN(slEquivFpe) || !isFinite(slEquivFpe)) slEquivFpe = 0;
+    if (isNaN(cVel) || !isFinite(cVel)) cVel = vel;
+    
+    htmlParts.push('<b style="font-size:1.3em;">' + actualFpe.toFixed(2) + ' ft-lbs [Actual]</b>');
+    htmlParts.push('<br><span style="font-size:1.1em; color:#a5d6ff;">' + slEquivFpe.toFixed(2) + ' ft-lbs [SL Equiv]</span>');
+    htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">Actual: ' + vel.toFixed(0) + ' fps | SL Equiv: ' + cVel.toFixed(0) + ' fps</span>');
+    htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">BC: ' + bcVal.toFixed(3) + ' (' + (bcModel==='g7'?'G7':'G1') + ')</span>');
+    
+    if (zeroYards > 0) {
+        htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">Sight height: ' + sightHtIn.toFixed(2) + '" | Zero: ' + zeroYards.toFixed(0) + ' yds</span>');
+    }
+    
+    gbyId('b-d-res').innerHTML = htmlParts.join('');
 
     return _bResult;
 }
@@ -1552,23 +1717,39 @@ function bCalc_calc(){
 var _el = gbyId('b-btn-calc'); if (_el) _el.addEventListener('click', bCalc_calc);
 
 var _el = gbyId('b-btn-copy'); if (_el) _el.addEventListener('click', function() {
-    var res = _bResult; if (!res) { bCalc_calc(); res = _bResult; }
+    // Get result data, calculate if needed
+    var res = _bResult;
+    if (!res) { 
+        bCalc_calc(); 
+        res = _bResult; 
+    }
     if (!res) return;
 
-    var bc = parseFloat(gs('b-i-bc')); if (isNaN(bc)) bc = 0.2;
-    var bcModel = res.bcModel || 'g7';
-    var text = 'B-CALC v1.7\nWeight: ' + res.wt.toFixed(2) + 'gr\nVel: ' + res.actualVel.toFixed(0) + 'fps (Actual)\nBC: ' + bc + ' (' + (bcModel==='g7'?'G7':'G1') + ')\n\n--- Energy ---\nActual: ' + res.actualFpe.toFixed(2) + ' ft-lbs\nSL Equiv: ' + res.slEquivFpe.toFixed(2) + ' ft-lbs\nSL Equiv Vel: ' + res.slEquivVel.toFixed(0) + ' fps';
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    // Use existing result data instead of re-parsing
+    var bc = res.bcModel === 'g7' || res.bcModel === 'g1' ? parseFloat(gs('b-i-bc')) : 0.2;
+    if (isNaN(bc)) bc = 0.2;
+    
+    var text = 'B-CALC v1.8\nWeight: ' + res.wt.toFixed(2) + 'gr\nVel: ' + res.actualVel.toFixed(0) + 'fps (Actual)\nBC: ' + bc + ' (' + (res.bcModel==='g7'?'G7':'G1') + ')\n\n--- Energy ---\nActual: ' + res.actualFpe.toFixed(2) + ' ft-lbs\nSL Equiv: ' + res.slEquivFpe.toFixed(2) + ' ft-lbs\nSL Equiv Vel: ' + res.slEquivVel.toFixed(0) + ' fps';
+    copyText(text);
 });
 
 var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
     var data = _bResult; if (!data) { bCalc_calc(); data = _bResult; }
     if (!data) return;
-    var maxYards = parseInt(gs('b-i-range')); if (isNaN(maxYards)) maxYards = 500;
+    var maxYards = parseInt(gs('b-i-range'));
+    if (isNaN(maxYards) || !isFinite(maxYards) || maxYards < 10 || maxYards > 2000) {
+        gbyId('b-d-res').innerHTML = 'Range must be between 10 and 2000 yards';
+        return;
+    }
     var g = 32.174; var container = gbyId('b-traj-container');
     var step = maxYards < 50 ? Math.max(1, Math.floor(maxYards / 5)) : 10;
         var bcModel = gs('b-i-bcmodel'); if (!bcModel || (bcModel !== 'g7' && bcModel !== 'g1')) bcModel = 'g7';
-    var bcVal = parseFloat(gs('b-i-bc')); if (isNaN(bcVal)) bcVal = 0.2;
+    var bcRawT = gs('b-i-bc');
+    var bcVal = bcRawT === '' ? 0.2 : parseFloat(bcRawT);
+    if (bcRawT !== '' && (isNaN(bcVal) || !isFinite(bcVal) || bcVal <= 0)) {
+        gbyId('b-d-res').innerHTML = 'Ballistic Coefficient must be greater than 0';
+        return;
+    }
     var sightHtIn = data.sightHtIn;
     var zeroYards = data.zeroYards;
     var sightHtFt = sightHtIn / 12.0;
@@ -1576,26 +1757,40 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
     var maxDistFt = maxYards * 3;
 
     // Integrate horizontal velocity + cumulative time (1-ft steps)
-    var dia_in = parseFloat(gs('b-i-dia')); if (isNaN(dia_in) || dia_in <= 0) dia_in = 0.224;
     var vxPts = [{ d: 0, vx: data.actualVel, t: 0 }];
     var curVx = data.actualVel;
     var cumT = 0;
-    for (var i = 1; i <= maxDistFt; i++) {
-        var decelAtI = _decel(curVx, data.wt, dia_in, bcVal, bcModel, data.atmoRatio);
-        var vxAfter = curVx - decelAtI / curVx;
+    for (var i = 1; i <= maxDistFt && i < 50000; i++) {
+        var decelAtI = _decel(curVx, data.wt, bcVal, bcModel, data.atmoRatio);
+        var vxAfter = curVx - decelAtI / (curVx || 1);
         var vxAvg = (curVx + Math.max(vxAfter, 0.001)) / 2;
         var dt = 1.0 / vxAvg;
         cumT += dt;
         curVx = Math.max(vxAfter, 0);
         vxPts.push({ d: i, vx: curVx, t: cumT });
+        
+        // Safety check to prevent infinite loops
+        if (vxPts.length > 100000) break;
     }
 
     // Linear interpolation for time at any foot distance
     function _cumT(ft) {
         ft = Math.max(0, ft);
+        
+        // Input validation
+        if (isNaN(ft) || !isFinite(ft)) return 0;
+        
+        // Prevent out-of-bounds access
+        if (vxPts.length === 0) return 0;
+        
         var i = Math.min(Math.floor(ft), vxPts.length - 1);
         if (i >= vxPts.length - 1) return vxPts[vxPts.length - 1].t;
-        if (i <= 0 && ft < 1) return vxPts[ft] ? vxPts[ft].t : 0;
+        
+        // Prevent accessing undefined elements
+        if (i <= 0 && ft < 1) {
+            return vxPts[Math.floor(ft)] ? vxPts[Math.floor(ft)].t : 0;
+        }
+        
         var frac = ft - i;
         return vxPts[i].t + frac * (vxPts[Math.min(i+1, vxPts.length-1)].t - vxPts[i].t);
     }
@@ -1609,7 +1804,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
 
         var prevAbove = (v0y * _cumT(0) - 0.5 * g * _cumT(0) * _cumT(0) - sightHtFt) > 0;
         var firstCrossYards = 0, secondCrossYards = 0;
-        for (var y2 = 1; y2 <= maxYards; y2++) {
+        for (var y2 = 1; y2 <= maxYards && y2 < 50000; y2++) {
             var d2 = y2 * 3;
             if (d2 > vxPts.length - 1) break;
             var t2 = _cumT(d2);
@@ -1654,7 +1849,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
 
         var summaryRows = {};
 
-        for (var y3 = 0; y3 <= maxYards; y3 += step) {
+        for (var y3 = 0; y3 <= maxYards && y3 < 50000; y3 += step) {
             var d3 = y3 * 3;
             if (d3 > vxPts.length - 1) break;
             var velAtDist = Math.max(vxPts[d3].vx, 0);
@@ -1704,15 +1899,15 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
             trajParts.push('<table class="traj-table" style="margin-top:8px;"><thead><tr>');
             trajParts.push('<th>Summary</th><th>FPE</th><th>Velocity</th><th>TOF</th>');
             trajParts.push('</tr></thead><tbody>');
-            for (var sy of [100, 200, 300]) {
-                if (summaryRows[sy]) {
-                    var sr = summaryRows[sy];
-                    trajParts.push('<tr><td>' + sy + ' yds</td>');
-                    trajParts.push('<td>' + sr.fpe.toFixed(1) + '</td>');
-                    trajParts.push('<td>' + sr.vel.toFixed(0) + ' fps</td>');
-                    trajParts.push('<td>' + tofFmt(sr.tof) + '</td></tr>');
-                }
+        for (var sy of [100, 200, 300]) {
+            if (summaryRows[sy] && sy <= maxYards) {
+                var sr = summaryRows[sy];
+                trajParts.push('<tr><td>' + sy + ' yds</td>');
+                trajParts.push('<td>' + sr.fpe.toFixed(1) + '</td>');
+                trajParts.push('<td>' + sr.vel.toFixed(0) + ' fps</td>');
+                trajParts.push('<td>' + tofFmt(sr.tof) + '</td></tr>');
             }
+        }
             trajParts.push('</tbody></table>');
         }
 
@@ -1727,7 +1922,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
 
         // Build full-resolution trajectory data (1-ft steps) for graph
         var trajPoints = [];
-        for (var fi = 0; fi <= vxPts.length - 1; fi++) {
+        for (var fi = 0; fi <= vxPts.length - 1 && fi < 50000; fi++) {
             var ftYards = fi / 3;
             if (ftYards > maxYards) break;
             var tFt = _cumT(fi);
@@ -1738,7 +1933,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
 
         // Render SVG trajectory graph
         (function() {
-            var graphDiv = document.getElementById('b-traj-graph');
+            var graphDiv = gbyId('b-traj-graph');
             if (!graphDiv || trajPoints.length < 2) return;
 
             var W = 500, H = 180;
@@ -1772,7 +1967,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
                 var yPos = yMap(dVal).toFixed(1);
                 svgParts.push('<line x1="' + padL + '" y1="' + yPos + '" x2="' + (W - padR) + '" y2="' + yPos + '" stroke="#333" stroke-width="0.5"/>');
                 var label = dVal >= 0 ? '+' + dVal.toFixed(1) : dVal.toFixed(1);
-                svgParts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(yPos) + 4) + '" fill="#888" font-size="9" text-anchor="end">' + label + '"</text>');
+                svgParts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(yPos) + 4) + '" fill="#a8a8a8" font-size="9" text-anchor="end">' + label + '"</text>');
             }
 
             var xTicks = Math.min(maxDist / 50, 6);
@@ -1780,7 +1975,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
                 var ydVal = Math.round(j * maxDist / xTicks);
                 var xPos = xMap(ydVal).toFixed(1);
                 svgParts.push('<line x1="' + xPos + '" y1="' + padT + '" x2="' + xPos + '" y2="' + (H - padB) + '" stroke="#333" stroke-width="0.5"/>');
-                svgParts.push('<text x="' + parseFloat(xPos) + '" y="' + (H - padB + 14) + '" fill="#888" font-size="9" text-anchor="middle">' + ydVal + 'y</text>');
+                svgParts.push('<text x="' + parseFloat(xPos) + '" y="' + (H - padB + 14) + '" fill="#a8a8a8" font-size="9" text-anchor="middle">' + ydVal + 'y</text>');
             }
 
             // Zero line (sight height reference)
@@ -1835,7 +2030,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
         gravParts.push('<th style="width:18%">Velocity</th><th style="width:16%">TOF</th>');
         gravParts.push('</tr></thead><tbody>');
 
-        for (var y4 = 0; y4 <= maxYards; y4 += step) {
+        for (var y4 = 0; y4 <= maxYards && y4 < 50000; y4 += step) {
             var d4 = y4 * 3;
             if (d4 > vxPts.length - 1) break;
             var velAtDist = Math.max(vxPts[d4].vx, 0);
@@ -1854,11 +2049,11 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
 
         // Render SVG gravity drop graph
         (function() {
-            var graphDiv = document.getElementById('b-traj-graph');
+            var graphDiv = gbyId('b-traj-graph');
             if (!graphDiv) return;
 
             var gravPoints = [];
-            for (var gi = 0; gi <= vxPts.length - 1; gi++) {
+            for (var gi = 0; gi <= vxPts.length - 1 && gi < 50000; gi++) {
                 var gYards = gi / 3;
                 if (gYards > maxYards) break;
                 var gT = _cumT(gi);
@@ -1892,7 +2087,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
                 var yPos = yMap(dVal).toFixed(1);
                 svgParts.push('<line x1="' + padL + '" y1="' + yPos + '" x2="' + (W - padR) + '" y2="' + yPos + '" stroke="#333" stroke-width="0.5"/>');
                 var label = dVal >= 0 ? '+' + dVal.toFixed(1) : dVal.toFixed(1);
-                svgParts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(yPos) + 4) + '" fill="#888" font-size="9" text-anchor="end">' + label + '"</text>');
+                svgParts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(yPos) + 4) + '" fill="#a8a8a8" font-size="9" text-anchor="end">' + label + '"</text>');
             }
 
             var xTicks = Math.min(maxDist / 50, 6);
@@ -1900,7 +2095,7 @@ var _el = gbyId('b-btn-go'); if (_el) _el.addEventListener('click', function() {
                 var ydVal = Math.round(j * maxDist / xTicks);
                 var xPos = xMap(ydVal).toFixed(1);
                 svgParts.push('<line x1="' + xPos + '" y1="' + padT + '" x2="' + xPos + '" y2="' + (H - padB) + '" stroke="#333" stroke-width="0.5"/>');
-                svgParts.push('<text x="' + parseFloat(xPos) + '" y="' + (H - padB + 14) + '" fill="#888" font-size="9" text-anchor="middle">' + ydVal + 'y</text>');
+                svgParts.push('<text x="' + parseFloat(xPos) + '" y="' + (H - padB + 14) + '" fill="#a8a8a8" font-size="9" text-anchor="middle">' + ydVal + 'y</text>');
             }
 
             var sampleStep = gravPoints.length > 300 ? Math.ceil(gravPoints.length / 300) : 1;
@@ -1953,67 +2148,54 @@ function solarCalc() {
     var errEl = gbyId('solar-error');
     if (errEl) errEl.innerHTML = '';
 
-    var panelW = parseFloat(gs('s-i-panelW'));
-    var qty = parseInt(gs('s-i-qty'));
-    var tempCoeff = parseFloat(gs('s-i-tempCoeff'));
-    var inverterEff = parseFloat(gs('s-i-inverterEff'));
+    var panelW = range('s-i-panelW', 0.001, 10000);
+    if (isNaN(panelW)) { badField('solar-error', 'Panel wattage', 'between 0 and 10000 W', 'solar-results'); return null; }
+    var qty = num('s-i-qty');
+    if (isNaN(qty) || qty <= 0 || Math.floor(qty) !== qty) { badField('solar-error', 'Panel quantity', 'a whole number greater than 0', 'solar-results'); return null; }
+    var tempCoeff = num('s-i-tempCoeff');
+    var inverterEff = range('s-i-inverterEff', 1, 100);
+    if (isNaN(inverterEff)) { badField('solar-error', 'Inverter efficiency', 'between 1 and 100%', 'solar-results'); return null; }
     var mount = gs('s-i-mount');
-    var tilt = parseFloat(gs('s-i-tilt')) || 30; // degrees from horizontal, default 30°
-    var ambientTemp = parseFloat(gs('s-i-ambientTemp'));
+    var tilt = num('s-i-tilt'); if (isNaN(tilt)) tilt = 30; // degrees from horizontal, default 30°
+    var ambientTemp = num('s-i-ambientTemp');
 
     // Convert F to C if needed
     if (tempUnit === 'F') {
         ambientTemp = fToC(ambientTemp);
     }
 
-    var wiringLoss = parseFloat(gs('s-i-wiringLoss'));
-    var battKwh = parseFloat(gs('s-i-battKwh'));
-    var dod = parseFloat(gs('s-i-dod'));
-    var elevation = parseFloat(gs('s-i-elevation')) || 0;
-    var dailyDrawKwh = parseFloat(gs('s-i-dailyDraw')) || 5.0;
+    var wiringLoss = num('s-i-wiringLoss');
+    var battKwh = num('s-i-battKwh');
+    var dod = range('s-i-dod', 1, 100);
+    if (isNaN(dod)) { badField('solar-error', 'Depth of Discharge', 'between 1 and 100%', 'solar-results'); return null; }
+    var elevation = num('s-i-elevation'); if (isNaN(elevation)) elevation = 0;
+    var dailyDrawKwh = num('s-i-dailyDraw'); if (isNaN(dailyDrawKwh)) dailyDrawKwh = 5.0;
     var soilingOverride = gbyId('s-i-soiling').value;
 
-    if (isNaN(panelW) || isNaN(qty) || isNaN(tempCoeff) || isNaN(inverterEff) ||
-        isNaN(ambientTemp) || isNaN(wiringLoss) || isNaN(battKwh) || isNaN(dod)) {
-        if (errEl) errEl.innerHTML = '⚠️ Please fill in all fields.';
-        return null;
-    }
-
-    if (panelW <= 0 || qty <= 0) {
-        if (errEl) errEl.innerHTML = '⚠️ Panel wattage and quantity must be positive.';
-        return null;
-    }
-    if (inverterEff <= 0 || inverterEff > 100) {
-        if (errEl) errEl.innerHTML = '⚠️ Inverter efficiency must be between 0 and 100%.';
-        return null;
-    }
-    if (dod <= 0 || dod > 100) {
-        if (errEl) errEl.innerHTML = '⚠️ Depth of Discharge must be between 0 and 100%.';
+    if (isNaN(tempCoeff) || isNaN(ambientTemp) || isNaN(wiringLoss) || isNaN(battKwh)) {
+        badField('solar-error', 'Required fields', 'all fields filled with numbers', 'solar-results');
         return null;
     }
 
     var preset = regionPresets[activeRegion];
-    var season = seasonFactors[activeSeason];
 
-    var psh, tempPenaltyPct, soilingPct;
+    var basePsh, baseTempPenaltyPct, soilingPct;
     if (activeRegion === 'custom') {
-        psh = parseFloat(gs('s-i-psp-custom')) || 5.0;
-        tempPenaltyPct = parseFloat(gs('s-i-tempPenalty')) || 10;
+        basePsh = parseFloat(gs('s-i-psp-custom')) || 5.0;
+        baseTempPenaltyPct = parseFloat(gs('s-i-tempPenalty')) || 10;
         var customSoilEl = dcache('s-i-soiling-custom');
         soilingPct = customSoilEl && customSoilEl.value !== '' ? parseFloat(customSoilEl.value) : 3;
     } else {
-        psh = parseFloat(gs('s-i-psp')) || preset.psh;
-        tempPenaltyPct = preset.tempPenalty + (season.tempAddC > 0 ? season.tempAddC * 0.5 : Math.abs(season.tempAddC) * 0.3);
+        // #s-i-psp is the base (summer) PSH and is never mutated by season toggles.
+        basePsh = parseFloat(gs('s-i-psp')) || preset.psh;
+        baseTempPenaltyPct = preset.tempPenalty;
         soilingPct = soilingOverride ? parseFloat(soilingOverride) : preset.soilingPct;
     }
 
     var arrayW = panelW * qty;
 
-    // Tilt PSH factor: optimal tilt ≈ 30° for mid-latitudes, 90° = vertical wall
-    var tiltDeviation = Math.abs(tilt - 30);
-    var tiltPshFactor = Math.max(0.75, 1 - (tiltDeviation / 90) * 0.25);
-
-    // Elevation bonus — thinner air = better panel cooling & more irradiance
+    // Elevation bonus — thinner air = better panel cooling & more irradiance.
+    // Use the user's #s-i-elevation, falling back to the region preset if unset.
     function elevationMult(ft) {
         if (ft <= 1000) return 1.00;
         if (ft <= 3000) return 1.01;
@@ -2021,45 +2203,49 @@ function solarCalc() {
         if (ft <= 7000) return 1.05;
         return 1.07; // 7k–10k+ ft
     }
-    var elevMult = elevationMult(preset.elevation);
+    var userElevation = parseFloat(gs('s-i-elevation'));
+    if (isNaN(userElevation)) userElevation = preset.elevation;
+    var elevMult = elevationMult(userElevation);
 
-    // Raw energy from PSH adjusted for tilt
-    var rawEnergy = arrayW * psh / 1000 * tiltPshFactor; // kWh
+    // Daily yield for one season. basePsh is always the summer PSH;
+    // the season factor scales PSH and adds its temperature adjustment.
+    function computeDaily(basePshIn, season) {
+        var pshEff = basePshIn * season.pshMult;
+        var tempPenaltyPct = baseTempPenaltyPct + (season.tempAddC > 0 ? season.tempAddC * 0.5 : Math.abs(season.tempAddC) * 0.3);
+        var tiltDeviation = Math.abs(tilt - 30);
+        var tiltPshFactor = Math.max(0.75, 1 - (tiltDeviation / 90) * 0.25);
+        var rawEnergy = arrayW * pshEff / 1000 * tiltPshFactor; // kWh
+        var tiltCooling = (tilt - 30) / 90 * 2; // +2°C at 90° tilt (cooler), -2°C at 0°
+        var panelTemp = ambientTemp + tempPenaltyPct / 100 * (ambientTemp - 25) + mountPenalties[mount] / 10 - tiltCooling;
+        var tempDelta = panelTemp - 25; // °C above STC
+        var tempLossPct = Math.max(0, -tempDelta * (tempCoeff || -0.35));
+        var thermalAdj = rawEnergy * (1 - tempLossPct / 100);
+        var inverterFactor = inverterEff / 100;
+        var acYield = thermalAdj * inverterFactor;
+        acYield *= (1 - soilingPct / 100);
+        acYield *= (1 - wiringLoss / 100);
+        acYield *= elevMult;
+        var daily = Math.max(0, acYield);
+        return {
+            daily: daily,
+            rawEnergy: rawEnergy,
+            tempLossPct: tempLossPct,
+            sysEff: arrayW > 0 ? (daily / rawEnergy * 100) : 0
+        };
+    }
 
-    // Thermal derate — tilt affects convective cooling: vertical panels run cooler
-    var tiltCooling = (tilt - 30) / 90 * 2; // +2°C at 90° tilt (cooler), -2°C at 0°
-    var panelTemp = ambientTemp + tempPenaltyPct / 100 * (ambientTemp - 25) + mountPenalties[mount] / 10 - tiltCooling;
-    var tempDelta = panelTemp - 25; // °C above STC
-    var tempLossPct = Math.max(0, -tempDelta * (tempCoeff || -0.35));
-    var thermalAdj = rawEnergy * (1 - tempLossPct / 100);
-
-    // Inverter loss
+    var summerResult = computeDaily(basePsh, seasonFactors.summer);
+    var winterResult = computeDaily(basePsh, seasonFactors.winter);
+    var activeResult = activeSeason === 'winter' ? winterResult : summerResult;
+    var dailyYield = activeResult.daily;
+    var rawEnergy = activeResult.rawEnergy;
+    var tempLossPct = activeResult.tempLossPct;
+    var sysEff = activeResult.sysEff;
     var inverterFactor = inverterEff / 100;
-    var acYield = thermalAdj * inverterFactor;
 
-    // Soiling loss
-    var soilingLossPct = soilingPct / 100;
-    acYield *= (1 - soilingLossPct);
-
-    // Wiring loss
-    var wiringFactor = 1 - (wiringLoss / 100);
-    acYield *= wiringFactor;
-
-    // Elevation bonus
-    acYield *= elevMult;
-
-    // Final daily yield (for currently selected season, WITH elevation bonus)
-    var dailyYield = Math.max(0, acYield);
-
-    // System efficiency: current-season yield vs raw energy (matches loss breakdown)
-    var sysEff = arrayW > 0 ? (dailyYield / rawEnergy * 100) : 0;
-
-    // Monthly (blended) / Annual (weighted seasonal blend)
-
-    // Annual: weighted by actual day counts — summer/winter peak + shoulder averaging (total kWh/year)
-    var otherSeason = activeSeason === 'summer' ? seasonFactors.winter : seasonFactors.summer;
-    var otherDailyYield = dailyYield * otherSeason.pshMult;
-    var annualYield = 92 * dailyYield + 90 * otherDailyYield + 183 * (dailyYield + otherDailyYield) / 2;
+    // Annual: weighted by actual day counts — summer/winter peak + shoulder
+    // averaging (total kWh/year). Independent of which season is active.
+    var annualYield = 92 * summerResult.daily + 90 * winterResult.daily + 183 * (summerResult.daily + winterResult.daily) / 2;
 
     // Monthly (blended)
     var monthlyYield = annualYield / 12;
@@ -2115,44 +2301,11 @@ function solarCalc() {
     gbyId('solar-battFill').style.width = Math.min(100, autonomyDays * 25) + '%';
     gbyId('solar-battText').textContent = autonomyDays.toFixed(1) + ' days autonomy';
 
-    // Season comparison — calculate both
-
-    var seasons = ['summer', 'winter'];
-    var resultsMap = {};
-    var customSoilEl2 = activeRegion === 'custom' ? dcache('s-i-soiling-custom') : null;
-    for (var s = 0; s < seasons.length; s++) {
-        var se = seasonFactors[seasons[s]];
-        var sp = activeRegion === 'custom' ? regionPresets.custom : regionPresets[activeRegion];
-        var spsh = sp.psh * se.pshMult;
-
-        // Tilt PSH factor — same as main calc
-        var tiltDeviation = Math.abs(tilt - 30);
-        var tiltPshFactor = Math.max(0.75, 1 - (tiltDeviation / 90) * 0.25);
-        var tiltCooling = (tilt - 30) / 90 * 2;
-
-        var spshAdj = spsh * tiltPshFactor;
-        var sTempPen = sp.tempPenalty + (se.tempAddC > 0 ? se.tempAddC * 0.5 : Math.abs(se.tempAddC) * 0.3);
-        var sSoiling = soilingOverride ? parseFloat(soilingOverride) : (activeRegion === 'custom' && customSoilEl2 && customSoilEl2.value !== '' ? parseFloat(customSoilEl2.value) : sp.soilingPct);
-
-        var sRaw = arrayW * spshAdj / 1000;
-        var sPanelTemp = ambientTemp + sTempPen / 100 * (ambientTemp - 25) + mountPenalties[mount] / 10 - tiltCooling;
-        var sTempDelta = sPanelTemp - 25;
-        var sTempLossPct = Math.max(0, -sTempDelta * (tempCoeff || -0.35));
-        var sThermal = sRaw * (1 - sTempLossPct / 100);
-        var sInvFac = inverterEff / 100;
-        var sAC = sThermal * sInvFac;
-        sAC *= (1 - sSoiling / 100);
-        sAC *= (1 - wiringLoss / 100);
-        sAC *= elevationMult(sp.elevation);
-
-        resultsMap[seasons[s]] = {
-            daily: Math.max(0, sAC),
-            monthly: Math.max(0, sAC) * 30,
-            annual: Math.max(0, sAC) * 365,
-            eff: arrayW > 0 ? (Math.max(0, sAC) / sRaw * 100) : 0
-        };
-    }
-
+    // Season comparison — both seasons already computed via computeDaily.
+    var resultsMap = {
+        summer: { daily: summerResult.daily, monthly: summerResult.daily * 30, eff: summerResult.sysEff },
+        winter: { daily: winterResult.daily, monthly: winterResult.daily * 30, eff: winterResult.sysEff }
+    };
     gbyId('cmp-summer-daily').textContent = resultsMap.summer.daily.toFixed(2) + ' kWh';
     gbyId('cmp-winter-daily').textContent = resultsMap.winter.daily.toFixed(2) + ' kWh';
     gbyId('cmp-summer-monthly').textContent = resultsMap.summer.monthly.toFixed(2) + ' kWh';
@@ -2197,7 +2350,7 @@ if (regionSelect) {
             '<div style="padding:4px 0;">Peak Sun Hours: <span style="color:#a5d6ff;font-weight:bold;">' + regionPresets[activeRegion].psh.toFixed(1) + 'h</span></div>' +
             '<div style="padding:4px 0;">Temperature Penalty: <span style="color:#a5d6ff;font-weight:bold;">' + regionPresets[activeRegion].tempPenalty.toFixed(0) + '%</span></div>' +
             '<div style="padding:4px 0;">Soiling Loss: <span style="color:#a5d6ff;font-weight:bold;">' + regionPresets[activeRegion].soilingPct.toFixed(0) + '%</span></div>' +
-            '<div style="padding:6px 0;margin-top:4px;font-style:italic;color:#888;">' + (regionDetails[activeRegion] || '') + '</div>';
+            '<div style="padding:6px 0;margin-top:4px;font-style:italic;color:#a8a8a8;">' + (regionDetails[activeRegion] || '') + '</div>';
         regionDetailsEl.open = true;
     }
 });
@@ -2220,6 +2373,21 @@ if (regionSelect) {
                       dailyDrawEl.addEventListener('change', function() { try { solarCalc(); } catch(e) {} }); }
     if (pshEl) { pshEl.addEventListener('input', debounce(function() { try { solarCalc(); } catch(e) {} }, 200));
                 pshEl.addEventListener('change', function() { try { solarCalc(); } catch(e) {} }); }
+})();
+
+// P3-4: live recalc (250ms debounce) for remaining numeric inputs; change for selects.
+(function() {
+    var liveIds = ['s-i-panelW', 's-i-qty', 's-i-tempCoeff', 's-i-inverterEff',
+                   's-i-tilt', 's-i-ambientTemp', 's-i-wiringLoss', 's-i-battKwh',
+                   's-i-dod', 's-i-elevation'];
+    for (var i = 0; i < liveIds.length; i++) {
+        (function(id) {
+            var el = gbyId(id);
+            if (el) el.addEventListener('input', debounce(function() { try { solarCalc(); } catch(e) {} }, 250));
+        })(liveIds[i]);
+    }
+    var mountEl = gbyId('s-i-mount');
+    if (mountEl) mountEl.addEventListener('change', function() { try { solarCalc(); } catch(e) {} });
 })();
 
 // Season toggle & temp unit toggle logic — isolated to solar section only
@@ -2262,20 +2430,10 @@ if (regionSelect) {
             e.target.classList.add('active');
             var newSeason = e.target.getAttribute('data-season');
 
-            // Update PSH input bidirectionally
-            var pspEl = gbyId('s-i-psp');
-            if (pspEl && activeRegion !== 'custom') {
-                var currentPsh = parseFloat(pspEl.value);
-                if (!isNaN(currentPsh) && currentPsh > 0) {
-                    if (newSeason === 'winter') {
-                        pspEl.value = (currentPsh * seasonFactors.winter.pshMult).toFixed(2);
-                    } else {
-                        pspEl.value = (currentPsh / seasonFactors.winter.pshMult).toFixed(2);
-                    }
-                }
-            }
-
+            // #s-i-psp holds the base (summer) PSH and is never mutated by
+            // season toggles; computeDaily() applies the season factor instead.
             activeSeason = newSeason;
+            try { solarCalc(); } catch(e) {}
         }
     }, false); // bubble phase — standard event delegation, won't interfere with other calculators
 
@@ -2295,9 +2453,9 @@ var _el = gbyId('solar-btn-copy'); if (_el) _el.addEventListener('click', functi
     var regionStr = activeRegion === 'custom' ? gv('s-i-psp-custom') + ' PSH, Temp Penalty: ' + gv('s-i-tempPenalty') + '%' : region;
     var soiling = gv('s-i-soiling');
     if (!soiling) soiling = 'Default (region preset)';
-    else { var soilingOpts = document.getElementById('s-i-soiling').options; for(var i=0;i<soilingOpts.length;i++){if(soilingOpts[i].value===soiling){soiling=soilingOpts[i].text;break;}}}
+    else { var soilingOpts = dcache('s-i-soiling').options; for(var i=0;i<soilingOpts.length;i++){if(soilingOpts[i].value===soiling){soiling=soilingOpts[i].text;break;}}}
     var customSoil = gv('s-i-soiling-custom');
-    if (activeRegion === 'custom' && customSoil) { var csOpts = document.getElementById('s-i-soiling-custom').options; for(var j=0;j<csOpts.length;j++){if(csOpts[j].value===customSoil){customSoil=csOpts[j].text;break;}}}
+    if (activeRegion === 'custom' && customSoil) { var csOpts = dcache('s-i-soiling-custom').options; for(var j=0;j<csOpts.length;j++){if(csOpts[j].value===customSoil){customSoil=csOpts[j].text;break;}}}
 
     var text = 'PV-CALC v1.0 — Solar Yield Report\n' +
         '═══════════════════════════════════════\n\n' +
@@ -2345,9 +2503,7 @@ var _el = gbyId('solar-btn-copy'); if (_el) _el.addEventListener('click', functi
         'Blended Annual: ' + gv('cmp-annual-blended') + '\n' +
         '\n═══════════════════════════════════════';
 
-    navigator.clipboard.writeText(text).then(function() {
-        showToast('PV report copied!');
-    }).catch(function() { showToast('Copy failed — check permissions.'); });
+    copyText(text, 'PV report copied!');
 });
 
 })(); // end PV-CALC IIFE
@@ -2363,6 +2519,8 @@ var TOK = { VAR:'v', IMPLIES:'->', XOR:'^', XORKW:'XOR', AND:'&', NOTPRE: 'n', O
 var FUNC_KEYWORDS = ['NAND', 'NOR', 'XNOR', 'XOR', 'AND', 'OR', 'IMP'];
 var IS_UPPER = /^[A-Za-z]$/;
 
+    // escapeHtml is defined globally in SHARED UTILS (used by A-CALC + P-CALC).
+
 function tokenize(expr) {
     var tokens = [];
     var expr = expr.replace(/\s/g, '');
@@ -2376,7 +2534,7 @@ function tokenize(expr) {
         }
         if (ch === '^') { tokens.push({ type: TOK.XOR, val: '^', pos: i }); i++; continue; }
         if (ch === '&') { tokens.push({ type: TOK.AND, val: '&', pos: i }); i++; continue; }
-        if (ch === '`') { tokens.push({ type: TOK.OR, val: '`', pos: i }); i++; continue; }
+        if (ch === '`' || ch === '|') { tokens.push({ type: TOK.OR, val: ch, pos: i }); i++; continue; }
         if (ch === "'") { tokens.push({ type: TOK.APOS, val: "'", pos: i }); i++; continue; }
 
         if (ch === '!' || ch === '~') {
@@ -2646,17 +2804,16 @@ function parseFunctionCall(funcName, expectedArgs) {
     }
 }
 
-function compileTree(tree) {
-    if (!tree) return 'false';
-
-    switch (tree.op) {
-        case 'VAR': return tree.name;
-        case 'AND': return '(' + compileTree(tree.l) + '&' + compileTree(tree.r) + ')';
-        case 'OR': return '(' + compileTree(tree.l) + '|' + compileTree(tree.r) + ')';
-        case 'XOR': return '(' + compileTree(tree.l) + '^' + compileTree(tree.r) + ')';
-        case 'NOT': return '(' + '!(' + compileTree(tree.l) + '))';
-        case 'IMPLIES': return '(' + '!(' + compileTree(tree.l) + ')' + '|' + compileTree(tree.r) + ')';
-        default: return 'false';
+function evalTree(node, env) {
+    if (!node) return false;
+    switch (node.op) {
+        case 'VAR': return !!env[node.name];
+        case 'NOT': return !evalTree(node.l, env);
+        case 'AND': return evalTree(node.l, env) && evalTree(node.r, env);
+        case 'OR': return evalTree(node.l, env) || evalTree(node.r, env);
+        case 'XOR': return evalTree(node.l, env) !== evalTree(node.r, env);
+        case 'IMPLIES': return !evalTree(node.l, env) || evalTree(node.r, env);
+        default: return false;
     }
 }
 
@@ -2668,24 +2825,6 @@ function extractVarsFromTree(tree, vars) {
     } else {
         extractVarsFromTree(tree.l, vars);
         if (tree.r) extractVarsFromTree(tree.r, vars);
-    }
-}
-
-function evalCompiled(compiledStr, varValues) {
-    try {
-        // Replace variable names with boolean literals (true/false) before fnEval
-        var substituted = compiledStr;
-        var sortedKeys = Object.keys(varValues).sort(function(a, b) { return b.length - a.length; });
-        for (var i = 0; i < sortedKeys.length; i++) {
-            var key = sortedKeys[i];
-            var val = varValues[key] ? 'true' : 'false';
-            var regex = new RegExp('\\b' + key.toUpperCase() + '\\b', 'g');
-            substituted = substituted.replace(regex, val);
-        }
-        var evaluated = !!fnEval(substituted);  // Now receives "( ( true ) & ( false ) )" not raw vars
-        return evaluated ? 1 : 0;
-    } catch (e) {
-        return -1;
     }
 }
 
@@ -2742,7 +2881,6 @@ function evaluateSingleExpression(exprStr) {
     }
     if (vars.length > 8) return { error: "Maximum 8 variables supported", vars: [] };
 
-    var compiled = compileTree(tree);
     var numRows = Math.pow(2, vars.length);
     var tableData = [];
     var minterms = 0;
@@ -2753,17 +2891,14 @@ function evaluateSingleExpression(exprStr) {
             values[vars[vIdx]] = !!(i & (1 << (vars.length - 1 - vIdx)));
         }
 
-        var result = evalCompiled(compiled, values);
-        if (result === -1) return { error: "Invalid Expression", vars: [] };
-
-        var isTrue = result === 1;
+        var isTrue = evalTree(tree, values);
         tableData.push({ values: values, result: isTrue });
         if (isTrue) minterms |= (1 << i);
     }
 
     var _t = [];
     _t.push('<table class="truth-table"><thead><tr>');
-    vars.forEach(function(v) { _t.push('<th>' + v + '</th>'); });
+    vars.forEach(function(v) { _t.push('<th>' + escapeHtml(v) + '</th>'); });
     _t.push('<th>Result</th></tr></thead><tbody>');
 
     tableData.forEach(function(row) {
@@ -2831,7 +2966,7 @@ function evaluateMultiOutput(parts) {
             return { error: "Maximum 8 variables supported", vars: [] };
         }
 
-        parsedTrees[eIdx] = { tree: tree, compiled: compileTree(tree), vars: vars };
+        parsedTrees[eIdx] = { tree: tree, vars: vars };
 
         for (var v = 0; v < vars.length; v++) {
             if (globalVars.indexOf(vars[v]) === -1) globalVars.push(vars[v]);
@@ -2843,8 +2978,8 @@ function evaluateMultiOutput(parts) {
     var numRows = Math.pow(2, globalVars.length);
     var _t2 = [];
     _t2.push('<table class="truth-table"><thead><tr>');
-    globalVars.forEach(function(v) { _t2.push('<th>' + v + '</th>'); });
-    outputLabels.forEach(function(label) { _t2.push('<th>' + label + '</th>'); });
+    globalVars.forEach(function(v) { _t2.push('<th>' + escapeHtml(v) + '</th>'); });
+    outputLabels.forEach(function(label) { _t2.push('<th>' + escapeHtml(label) + '</th>'); });
     _t2.push('</tr></thead><tbody>');
 
     for (var i = 0; i < numRows; i++) {
@@ -2859,9 +2994,8 @@ function evaluateMultiOutput(parts) {
         for (var eIdx = 0; eIdx < parsedTrees.length; eIdx++) {
             if (!parsedTrees[eIdx]) { _t2.push('<td style="color:#ff6b6b">Error</td>'); continue; }
 
-            var result = evalCompiled(parsedTrees[eIdx].compiled, values);
-            if (result === -1) { _t2.push('<td style="color:#ff6b6b">Error</td>'); }
-            else { _t2.push('<td>' + (result === 1 ? 'T' : 'F') + '</td>'); }
+            var result = evalTree(parsedTrees[eIdx].tree, values);
+            _t2.push('<td>' + (result ? 'T' : 'F') + '</td>');
         }
 
         _t2.push('</tr>');
@@ -3049,10 +3183,12 @@ function analyzeCircuit(exprStr, vars) {
     return parts.join('');
 }
 
-function displayPrimeImplicants(exprStr, vars) {
+// P2-1: takes the already-parsed/evaluated result from triggerEval — no second
+// parse. QM runs once on minterms here and once on maxterms in computeCNF().
+function displayPrimeImplicants(result) {
+    var vars = result ? result.vars : null;
     if (!vars || vars.length === 0) return;
 
-    var result = evaluateSingleExpression(exprStr);
     if (!result || !result.minterms) {
         gbyId('a-d-simp').innerHTML = '';
         gbyId('a-d-cnf').innerHTML = '';
@@ -3076,7 +3212,7 @@ function displayPrimeImplicants(exprStr, vars) {
         var pi = qmResult.primes[i];
         var expr = QM._maskToExpr(pi.mask, pi.dontCare, vars);
         var isEssential = pi.essential ? ' <span style="color:#ff6b6b;">★ Essential</span>' : '';
-        parts.push('<div class="prime-imp">' + expr + isEssential + '</div>');
+        parts.push('<div class="prime-imp">' + escapeHtml(expr) + isEssential + '</div>');
     }
 
     var selectedExprs = [];
@@ -3086,10 +3222,10 @@ function displayPrimeImplicants(exprStr, vars) {
     }
 
     var dnfExpr = selectedExprs.join(' | ');
-    gbyId('a-d-simp').innerHTML = '<b>DNF:</b> ' + dnfExpr;
+    gbyId('a-d-simp').innerHTML = '<b>DNF:</b> ' + escapeHtml(dnfExpr);
 
     var cnfExpr = computeCNF(result.minterms, vars.length, vars);
-    gbyId('a-d-cnf').innerHTML = '<b>CNF:</b> ' + cnfExpr;
+    gbyId('a-d-cnf').innerHTML = '<b>CNF:</b> ' + escapeHtml(cnfExpr);
 
     var gateCounts = countSimplifiedGates(dnfExpr, cnfExpr);
     gbyId('a-simp-gates').innerHTML =
@@ -3239,15 +3375,9 @@ function renderCircuitDiagram(exprStr, tree) {
     var nodeMemo = {};
     var nodeIdCounter = 0;
 
-    function treeKey(node) {
-        if (!node) return 'null';
-        if (node.op === 'VAR') return 'V:' + node.name;
-        var inner = treeKey(node.l);
-        if (node.op === 'NOT') return '!(' + inner + ')';
-        var right = treeKey(node.r);
-        return '(' + inner + node.op[0] + right + ')';
-    }
-
+    // P2-2: keys are built bottom-up in buildTree() from child keys, so each
+    // node pays O(1) string work instead of re-walking its whole subtree.
+    // buildTree() returns [id, key]; nodeMemo dedupes shared subtrees as before.
     var nodes = [];
     var nodeMap = {};
 
@@ -3259,75 +3389,67 @@ function renderCircuitDiagram(exprStr, tree) {
     }
 
     function buildTree(node) {
-        if (!node) return -1;
-
-        var key = treeKey(node);
-        if (key in nodeMemo) return nodeMemo[key];
+        if (!node) return [-1, 'null'];
 
         if (node.op === 'VAR') {
+            var key = 'V:' + node.name;
+            if (key in nodeMemo) return [nodeMemo[key], key];
             var id = registerNode(node, 'input', node.name);
             nodeMemo[key] = id;
-            return id;
+            return [id, key];
         }
 
         // NAND/NOR/XNOR expand to AND/OR/XOR + NOT
-        if (node.op === 'NOT' && node.l && !node.r) {
+        if (node.op === 'NOT' && node.l && !node.r &&
+            (node.l.op === 'AND' || node.l.op === 'OR' || node.l.op === 'XOR')) {
             var inner = node.l;
-            if (inner.op === 'AND') {
-                // NAND = NOT(AND)
-                var andId = registerNode(inner, 'gate', 'AND');
-                nodeMap[andId].leftId = buildTree(inner.l);
-                nodeMap[andId].rightId = buildTree(inner.r);
-                var notId = registerNode(node, 'gate', 'NOT');
-                nodeMap[notId].childId = andId;
-                nodeMemo[key] = notId;
-                return notId;
+            var L = buildTree(inner.l);
+            var R = buildTree(inner.r);
+            var innerKey = '(' + L[1] + inner.op[0] + R[1] + ')';
+            var innerId;
+            if (innerKey in nodeMemo) {
+                innerId = nodeMemo[innerKey];
+            } else {
+                innerId = registerNode(inner, 'gate', inner.op);
+                nodeMap[innerId].leftId = L[0];
+                nodeMap[innerId].rightId = R[0];
+                nodeMemo[innerKey] = innerId;
             }
-            if (inner.op === 'OR') {
-                // NOR = NOT(OR)
-                var orId = registerNode(inner, 'gate', 'OR');
-                nodeMap[orId].leftId = buildTree(inner.l);
-                nodeMap[orId].rightId = buildTree(inner.r);
-                var notId = registerNode(node, 'gate', 'NOT');
-                nodeMap[notId].childId = orId;
-                nodeMemo[key] = notId;
-                return notId;
-            }
-            if (inner.op === 'XOR') {
-                // XNOR = NOT(XOR)
-                var xorId = registerNode(inner, 'gate', 'XOR');
-                nodeMap[xorId].leftId = buildTree(inner.l);
-                nodeMap[xorId].rightId = buildTree(inner.r);
-                var notId = registerNode(node, 'gate', 'NOT');
-                nodeMap[notId].childId = xorId;
-                nodeMemo[key] = notId;
-                return notId;
-            }
+            var key2 = '!(' + innerKey + ')';
+            if (key2 in nodeMemo) return [nodeMemo[key2], key2];
+            var notId = registerNode(node, 'gate', 'NOT');
+            nodeMap[notId].childId = innerId;
+            nodeMemo[key2] = notId;
+            return [notId, key2];
         }
 
         if (node.op === 'NOT') {
-            var childId = buildTree(node.l);
-            var notId = registerNode(node, 'gate', 'NOT');
-            nodeMap[notId].childId = childId;
-            nodeMemo[key] = notId;
-            return notId;
+            var C = buildTree(node.l);
+            var key3 = '!(' + C[1] + ')';
+            if (key3 in nodeMemo) return [nodeMemo[key3], key3];
+            var nid = registerNode(node, 'gate', 'NOT');
+            nodeMap[nid].childId = C[0];
+            nodeMemo[key3] = nid;
+            return [nid, key3];
         }
 
         if (node.op === 'AND' || node.op === 'OR' || node.op === 'XOR' ||
             node.op === 'IMPLIES') {
-            var leftId = buildTree(node.l);
-            var rightId = buildTree(node.r);
-            var gateId = registerNode(node, 'gate', node.op);
-            nodeMap[gateId].leftId = leftId;
-            nodeMap[gateId].rightId = rightId;
-            nodeMemo[key] = gateId;
-            return gateId;
+            var L2 = buildTree(node.l);
+            var R2 = buildTree(node.r);
+            var key4 = '(' + L2[1] + node.op[0] + R2[1] + ')';
+            if (key4 in nodeMemo) return [nodeMemo[key4], key4];
+            var gid = registerNode(node, 'gate', node.op);
+            nodeMap[gid].leftId = L2[0];
+            nodeMap[gid].rightId = R2[0];
+            nodeMemo[key4] = gid;
+            return [gid, key4];
         }
 
-        return -1;
+        return [-1, 'null'];
     }
 
-    var rootId = buildTree(tree);
+    var rootId = buildTree(tree)[0];
     if (rootId < 0) return '';
 
     // Compute depth for each node (topological level)
@@ -3390,7 +3512,7 @@ function renderCircuitDiagram(exprStr, tree) {
             var row = i % maxPerRow;
             layout[id] = {
                 x: d * (gateW + hGap) + 40,
-                y: row * vGap + 25 - col * 16 // slight tilt for diagonal alignment
+                y: Math.max(25, row * vGap + 25) // P2-3: no -col tilt; y is clamped >= 25 so no node clips above the viewBox
             };
         }
     }
@@ -3508,7 +3630,7 @@ function renderCircuitDiagram(exprStr, tree) {
 
         if (n2.type === 'input') {
             parts.push('<rect x="' + pos.x + '" y="' + pos.y + '" width="' + inputW + '" height="' + inputH + '" rx="6" fill="#16213e" stroke="#4a90d9" stroke-width="2"/>');
-            parts.push('<text x="' + (pos.x + inputW / 2) + '" y="' + (pos.y + inputH / 2 + 5) + '" text-anchor="middle" fill="#a5d6ff" font-size="14" font-weight="bold">' + n2.label + '</text>');
+            parts.push('<text x="' + (pos.x + inputW / 2) + '" y="' + (pos.y + inputH / 2 + 5) + '" text-anchor="middle" fill="#a5d6ff" font-size="14" font-weight="bold">' + escapeHtml(n2.label) + '</text>');
         } else {
             var color = gateColors[n2.label] || '#3498db';
 
@@ -3519,7 +3641,7 @@ function renderCircuitDiagram(exprStr, tree) {
                 parts.push('<text x="' + cx + '" y="' + (pos.y - 6) + '" text-anchor="middle" fill="' + color + '" font-size="10" font-weight="bold">NOT</text>');
             } else {
                 parts.push('<rect x="' + pos.x + '" y="' + pos.y + '" width="' + gateW + '" height="' + gateH + '" rx="8" fill="' + color + '" stroke="' + color + '" stroke-width="1.5" opacity="0.85"/>');
-                parts.push('<text x="' + (pos.x + gateW / 2) + '" y="' + (pos.y + gateH / 2 + 4) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">' + n2.label + '</text>');
+                parts.push('<text x="' + (pos.x + gateW / 2) + '" y="' + (pos.y + gateH / 2 + 4) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">' + escapeHtml(n2.label) + '</text>');
             }
         }
     }
@@ -3559,20 +3681,30 @@ function triggerEval() {
 
         if (!expr) { clearAll(); return; }
 
+        if (expr.length > 200) {
+            clearAll();
+            var tooLong = '<span style="color:#ff6b6b;">Expression too long (max 200 characters)</span>';
+            gbyId('a-d-simp').innerHTML = tooLong;
+            gbyId('a-d-res').innerHTML = tooLong;
+            return;
+        }
+
         var result;
         try {
             result = evaluateTruthTable(expr);
         } catch(e) {
-            gbyId('a-d-simp').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>';
+            clearAll();
+            gbyId('a-d-simp').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>';
             gbyId('a-d-res').innerHTML = '<span style="color:#ff6b6b;">Error</span>';
-            clearAll(); return;
+            return;
         }
 
         if (!result || !result.vars || result.vars.length === 0) {
-            var errorMsg = result && result.error ? '<span style="color:#ff6b6b;">' + result.error + '</span>' : 'Enter expression';
+            var errorMsg = result && result.error ? '<span style="color:#ff6b6b;">' + escapeHtml(result.error) + '</span>' : 'Enter expression';
+            clearAll();
             gbyId('a-d-simp').innerHTML = errorMsg;
             gbyId('a-d-res').innerHTML = errorMsg;
-            clearAll(); return;
+            return;
         }
 
         gbyId('a-d-res').innerHTML = 'Table Generated';
@@ -3581,14 +3713,14 @@ function triggerEval() {
         var isMultiOutput = !result.tableData && !result.minterms;
 
         if (!isMultiOutput) {
-            try { gbyId('a-complexity').innerHTML = computeComplexity(expr, result.vars, result.tableData); } catch(e) { console.error('computeComplexity error:', e); gbyId('a-complexity').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>'; }
-            try { gbyId('a-circuit').innerHTML = analyzeCircuit(expr, result.vars); } catch(e) { console.error('analyzeCircuit error:', e); gbyId('a-circuit').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>'; }
+            try { gbyId('a-complexity').innerHTML = computeComplexity(expr, result.vars, result.tableData); } catch(e) { console.error('computeComplexity error:', e); gbyId('a-complexity').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>'; }
+            try { gbyId('a-circuit').innerHTML = analyzeCircuit(expr, result.vars); } catch(e) { console.error('analyzeCircuit error:', e); gbyId('a-circuit').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>'; }
 
-            try { displayPrimeImplicants(expr, result.vars); } catch(e) { console.error('displayPrimeImplicants error:', e); gbyId('a-prime-implicants').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>'; }
+            try { displayPrimeImplicants(result); } catch(e) { console.error('displayPrimeImplicants error:', e); gbyId('a-prime-implicants').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>'; }
 
-            try { var kmapHtml = renderKMap(result.minterms, result.vars.length); if (kmapHtml) gbyId('a-kmap-container').innerHTML = kmapHtml; } catch(e) { console.error('renderKMap error:', e); gbyId('a-kmap-container').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>'; }
+            try { var kmapHtml = renderKMap(result.minterms, result.vars.length); if (kmapHtml) gbyId('a-kmap-container').innerHTML = kmapHtml; } catch(e) { console.error('renderKMap error:', e); gbyId('a-kmap-container').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>'; }
 
-            try { var circuitHtml = renderCircuitDiagram(expr, result.tree); if (circuitHtml) gbyId('a-circuit-container').innerHTML = circuitHtml; } catch(e) { console.error('renderCircuitDiagram error:', e); gbyId('a-circuit-container').innerHTML = '<span style="color:#ff6b6b;">Error: ' + e.message + '</span>'; }
+            try { var circuitHtml = renderCircuitDiagram(expr, result.tree); if (circuitHtml) gbyId('a-circuit-container').innerHTML = circuitHtml; } catch(e) { console.error('renderCircuitDiagram error:', e); gbyId('a-circuit-container').innerHTML = '<span style="color:#ff6b6b;">Error: ' + escapeHtml(e.message) + '</span>'; }
         } else {
             gbyId('a-complexity').innerHTML = 'Multi-output expression — complexity analysis available for single expressions';
             gbyId('a-circuit').innerHTML = '';
@@ -3615,7 +3747,7 @@ var _el = gbyId('a-btn-copy'); if (_el) _el.addEventListener('click', function()
     var primesText = gbyId('a-prime-implicants') ? gbyId('a-prime-implicants').innerText : '';
 
     var lines = [];
-    lines.push('A-CALC v1.7');
+    lines.push('A-CALC v1.8');
     lines.push('--- Expression ---');
     lines.push(expr);
     if (simp) {
@@ -3644,7 +3776,7 @@ var _el = gbyId('a-btn-copy'); if (_el) _el.addEventListener('click', function()
     }
 
     var text = lines.join('\n');
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    copyText(text);
 });
 
 })(); // end A-CALC IIFE
@@ -3656,10 +3788,16 @@ var _tResult = [null, null];
 
 function tCalc_get(prefix) {
     var widthRaw = gs('t-i-width' + prefix);
-    var a = gv('t-i-aspect' + prefix);
-    if (isNaN(a)) return null;
-    var r = gv('t-i-rim' + prefix);
-    if (isNaN(r)) return null;
+    var a = num('t-i-aspect' + prefix);
+    if (isNaN(a) || (a !== 0 && (a < 15 || a > 90))) {
+        if (prefix === '') badField('t-d-res', 'Aspect ratio', 'between 15 and 90, or 0 (AT)');
+        return null;
+    }
+    var r = pos('t-i-rim' + prefix);
+    if (isNaN(r)) {
+        if (prefix === '') badField('t-d-res', 'Rim diameter', 'greater than 0');
+        return null;
+    }
 
     var totalDia, tireWidthMM;
 
@@ -3668,10 +3806,17 @@ function tCalc_get(prefix) {
     if (atMatch) {
         totalDia = parseFloat(atMatch[1]);
         tireWidthMM = parseFloat(atMatch[2]) * 25.4; // store width in mm for label
+        if (!(totalDia > 0 && totalDia <= 100) || !(parseFloat(atMatch[2]) > 0 && parseFloat(atMatch[2]) <= 100)) {
+            if (prefix === '') badField('t-d-res', 'Tire width', 'greater than 0');
+            return null;
+        }
         a = null; // aspect ratio not used for AT tires
     } else {
-        tireWidthMM = gv('t-i-width' + prefix); // original mm width
-        if (isNaN(tireWidthMM)) return null;
+        tireWidthMM = num('t-i-width' + prefix); // original mm width
+        if (isNaN(tireWidthMM) || tireWidthMM <= 0 || tireWidthMM > 2000) {
+            if (prefix === '') badField('t-d-res', 'Tire width', 'between 0 and 2000 mm');
+            return null;
+        }
         if (a != null && a >= 20 && a <= 85) {
             var sidewall_in = (tireWidthMM * a / 100) / 25.4;
             totalDia = (2 * sidewall_in) + r;
@@ -3793,7 +3938,7 @@ var _el = gbyId('t-btn-copy'); if (_el) _el.addEventListener('click', function()
         text += '\n\n--- Prospect ---\nSize: ' + t2.label + '\nDia: ' + t2.dia.toFixed(2) + '"\nCirc: ' + t2.circ.toFixed(2) + '"\nRev/Mi: ' + Math.round(t2.revs);
         text += '\n\n--- Delta ---\nDia: ' + (delta.dia > 0 ? '+' : '') + delta.dia.toFixed(2) + '" (' + (delta.perc > 0 ? '+' : '') + delta.perc.toFixed(1) + '%)\nRev/Mi: ' + (delta.rev > 0 ? '+' : '') + delta.rev.toFixed(2);
     }
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    copyText(text);
 });
 
 })(); // end T-CALC IIFE
@@ -3832,12 +3977,10 @@ var PLA_LAYER_ADHESION_FACTOR = 0.5; // conservative: ~50% of bulk strength
 var _sResult = null;
 
 function sCalc_calc() {
-    var torque = gv('s-i-torque');
-    var arm = gv('s-i-arm');
-
-    if (isNaN(torque) || isNaN(arm)) {
-        gbyId('s-d-res').innerHTML = 'Enter torque & arm'; _sResult = null; return null;
-    }
+    var torque = pos('s-i-torque');
+    if (isNaN(torque)) { badField('s-d-res', 'Torque', 'greater than 0'); _sResult = null; return null; }
+    var arm = pos('s-i-arm');
+    if (isNaN(arm)) { badField('s-d-res', 'Arm length', 'greater than 0'); _sResult = null; return null; }
 
     var contTorque = gv('s-i-contTorque'); // continuous torque (optional)
     var ma = gv('s-i-ma');
@@ -3856,13 +3999,8 @@ function sCalc_calc() {
     var momentRating = gv('s-i-momentRating');
     var sModulus = gv('s-i-smod');
 
-    // Auto-fill bending moment if user entered 0
-    var bendMoment;
-    if (isNaN(bendMomentInput) || bendMomentInput === 0) {
-        bendMoment = jointMoment; // F × r at horn root equals servo torque
-    } else {
-        bendMoment = bendMomentInput;
-    }
+    // Empty = auto (jointMoment); any explicit number, including 0, is respected.
+    var bendMoment = isNaN(bendMomentInput) ? jointMoment : bendMomentInput;
 
     // Continuous torque design check (SF ≥ 2 vs stall)
     var contDesignOK = true;
@@ -3940,13 +4078,14 @@ function sCalc_calc() {
     }
 
     // === LAYER 3: Structural stress modes ===
+    var bendStressPsi = 0, vonMisesStressPsi = 0, sfVonMises = 0, yieldPsi = 0, hasSModulus = false;
     var structLines = [];
     var matKey = null;
     if (matSel && !isNaN(crossSec) && crossSec > 0) {
         matKey = matSel.value || 'titanium';
         var matData = MATERIAL_DATA[matKey];
         if (matData) {
-            var yieldPsi = matData.yield;
+            yieldPsi = matData.yield;
             var printFactors = '';
             if (matKey === 'pla') {
                 var infillPct = gv('s-i-infill');
@@ -3986,22 +4125,22 @@ function sCalc_calc() {
                 }
             }
 
-            var hasSModulus = !isNaN(sModulus) && sModulus > 0;
+            hasSModulus = !isNaN(sModulus) && sModulus > 0;
 
             // Compute all stress values
-            var bendStressPsi = hasSModulus ? (bendMoment / sModulus) : 0;
+            bendStressPsi = hasSModulus ? (bendMoment / sModulus) : 0;
             var shearStressPsi = forceLb / crossSec;
             var axialStressPsi = forceLb / crossSec;
 
             // von Mises equivalent stress for ductile materials: σ_vm = sqrt(σ_b² + 3τ²)
             // This is the physically correct combination for yielding prediction in ductile materials
-            var vonMisesStressPsi = hasSModulus ? Math.sqrt(bendStressPsi * bendStressPsi + 3 * shearStressPsi * shearStressPsi) : 0;
+            vonMisesStressPsi = hasSModulus ? Math.sqrt(bendStressPsi * bendStressPsi + 3 * shearStressPsi * shearStressPsi) : 0;
 
             // Direct addition (conservative upper bound — both are normal stresses at outer fiber)
             var combinedStressPsi = hasSModulus ? (bendStressPsi + axialStressPsi) : 0;
 
             // von Mises safety factor (primary — physically correct for ductile materials)
-            var sfVonMises = hasSModulus ? (yieldPsi / vonMisesStressPsi) : 0;
+            sfVonMises = hasSModulus ? (yieldPsi / vonMisesStressPsi) : 0;
 
             // Direct-add safety factor (conservative bound)
             var sfCombined = hasSModulus ? (yieldPsi / combinedStressPsi) : 0;
@@ -4029,35 +4168,35 @@ function sCalc_calc() {
 
             // Build table rows
             var tRows = '';
-            tRows += '<tr><td style="color:#888;padding:3px 0;">Material</td><td>' + matData.name + '</td></tr>';
-            tRows += '<tr><td style="color:#888;padding:3px 0;">Cross Section Area</td><td>' + crossSec.toFixed(3) + ' in²</td></tr>';
+            tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Material</td><td>' + matData.name + '</td></tr>';
+            tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Cross Section Area</td><td>' + crossSec.toFixed(3) + ' in²</td></tr>';
             if (hasSModulus) {
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Section Modulus (S)</td><td>' + sModulus.toFixed(4) + ' in³</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Section Modulus (S)</td><td>' + sModulus.toFixed(4) + ' in³</td></tr>';
             } else {
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Section Modulus (S)</td><td style="color:#ff6b6b;">Not entered</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Section Modulus (S)</td><td style="color:#ff6b6b;">Not entered</td></tr>';
             }
 
             if (hasSModulus) {
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Applied bending moment (M)</td><td>' + bendMoment.toFixed(2) + ' in·lbf' + (bendMomentInput && !isNaN(bendMomentInput) && bendMomentInput !== 0 ? ' (user override)' : '') + '</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Bending stress (σ = M/S)</td><td>' + (bendStressPsi / 1000).toFixed(2) + ' ksi (' + bendStressPsi.toFixed(0) + ' psi)</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Shear stress (τ = F/A)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi (' + shearStressPsi.toFixed(0) + ' psi)</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Axial stress (σ = F/A)</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi (' + axialStressPsi.toFixed(0) + ' psi)</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">von Mises stress (σ = √(σ_b² + 3τ²))</td><td style="font-weight:bold;">' + (vonMisesStressPsi / 1000).toFixed(2) + ' ksi</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Direct-add (σ_b + σ_a, conservative)</td><td>' + (combinedStressPsi / 1000).toFixed(2) + ' ksi</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Safety factor (von Mises)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfVonMises.toFixed(2) + '</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Safety factor (direct-add, conservative)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfCombined.toFixed(2) + '</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Utilization (M_applied/M_allow)</td><td>' + (utilRatio * 100).toFixed(1) + '%</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Max working load (SF=3)</td><td>' + recommendedMaxForce.toFixed(1) + ' lbf</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Applied bending moment (M)</td><td>' + bendMoment.toFixed(2) + ' in·lbf' + (!isNaN(bendMomentInput) ? ' (user override)' : '') + '</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Bending stress (σ = M/S)</td><td>' + (bendStressPsi / 1000).toFixed(2) + ' ksi (' + bendStressPsi.toFixed(0) + ' psi)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Shear stress (τ = F/A)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi (' + shearStressPsi.toFixed(0) + ' psi)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Axial stress (σ = F/A)</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi (' + axialStressPsi.toFixed(0) + ' psi)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">von Mises stress (σ = √(σ_b² + 3τ²))</td><td style="font-weight:bold;">' + (vonMisesStressPsi / 1000).toFixed(2) + ' ksi</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Direct-add (σ_b + σ_a, conservative)</td><td>' + (combinedStressPsi / 1000).toFixed(2) + ' ksi</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Safety factor (von Mises)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfVonMises.toFixed(2) + '</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Safety factor (direct-add, conservative)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfCombined.toFixed(2) + '</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Utilization (M_applied/M_allow)</td><td>' + (utilRatio * 100).toFixed(1) + '%</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Max working load (SF=3)</td><td>' + recommendedMaxForce.toFixed(1) + ' lbf</td></tr>';
                 if (sfVonMises > 15) {
-                    tRows += '<tr><td style="color:#888;padding:3px 0;">Note</td><td style="color:#ffd43b;font-size:0.85em;">⚙ Material significantly over-specified (FoS: ' + sfVonMises.toFixed(1) + '). Consider lighter materials (Aluminum/ABS) to reduce weight if mass is a concern.</td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Note</td><td style="color:#ffd43b;font-size:0.85em;">⚙ Material significantly over-specified (FoS: ' + sfVonMises.toFixed(1) + '). Consider lighter materials (Aluminum/ABS) to reduce weight if mass is a concern.</td></tr>';
                 } else if (sfVonMises > 8) {
-                    tRows += '<tr><td style="color:#888;padding:3px 0;">Note</td><td style="color:#ffd43b;font-size:0.85em;">⚙ High FoS (' + sfVonMises.toFixed(1) + ') — material may be heavier than necessary for this load.</td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Note</td><td style="color:#ffd43b;font-size:0.85em;">⚙ High FoS (' + sfVonMises.toFixed(1) + ') — material may be heavier than necessary for this load.</td></tr>';
                 }
             } else {
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Bending stress</td><td style="color:#ff6b6b;">UNKNOWN — enter S above</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Shear stress (τ = F/A)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi (' + shearStressPsi.toFixed(0) + ' psi)</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Axial stress (σ = F/A)</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi (' + axialStressPsi.toFixed(0) + ' psi)</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:3px 0;">Safety factor (von Mises)</td><td style="color:#ffd43b;">N/A — bending unknown (dominant mode)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Bending stress</td><td style="color:#ff6b6b;">UNKNOWN — enter S above</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Shear stress (τ = F/A)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi (' + shearStressPsi.toFixed(0) + ' psi)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Axial stress (σ = F/A)</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi (' + axialStressPsi.toFixed(0) + ' psi)</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Safety factor (von Mises)</td><td style="color:#ffd43b;">N/A — bending unknown (dominant mode)</td></tr>';
             }
 
             // Add individual FoS summary table
@@ -4068,14 +4207,14 @@ function sCalc_calc() {
                 var vonMisesFosColor = hasSModulus ? (sfVonMises >= 4 ? '#40c057' : (sfVonMises >= 2 ? '#ffd43b' : '#ff6b6b')) : '#888';
                 var combinedFosColor2 = hasSModulus ? (sfCombined >= 4 ? '#40c057' : (sfCombined >= 2 ? '#ffd43b' : '#ff6b6b')) : '#888';
                 tRows += '<tr><td colspan="2" style="padding-top:8px;color:#aaa;font-size:0.8em;">Failure Mode Summary (FoS vs estimated printed yield):</td></tr>';
-                tRows += '<tr><td style="color:#888;padding:2px 0;">Axial</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + axialFosColor + ';font-weight:bold;">' + axialFoS.toFixed(1) + '</span></td></tr>';
-                tRows += '<tr><td style="color:#888;padding:2px 0;">Shear (approx. ductile shear yield)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + shearFosColor + ';font-weight:bold;">' + shearFoS.toFixed(1) + '</span></td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Axial</td><td>' + (axialStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + axialFosColor + ';font-weight:bold;">' + axialFoS.toFixed(1) + '</span></td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Shear (approx. ductile shear yield)</td><td>' + (shearStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + shearFosColor + ';font-weight:bold;">' + shearFoS.toFixed(1) + '</span></td></tr>';
                 if (hasSModulus) {
-                    tRows += '<tr><td style="color:#888;padding:2px 0;">Bending</td><td>' + (bendStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + bendFosColor + ';font-weight:bold;">' + bendingFoS.toFixed(1) + '</span></td></tr>';
-                    tRows += '<tr><td style="color:#888;padding:2px 0;">Combined (von Mises, σ = √(σ_b² + 3τ²))</td><td>' + (vonMisesStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + vonMisesFosColor + ';font-weight:bold;">' + sfVonMises.toFixed(1) + '</span></td></tr>';
-                    tRows += '<tr><td style="color:#888;padding:2px 0;">Combined (direct-add, conservative)</td><td>' + (combinedStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + combinedFosColor2 + ';font-weight:bold;">' + sfCombined.toFixed(1) + '</span></td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Bending</td><td>' + (bendStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + bendFosColor + ';font-weight:bold;">' + bendingFoS.toFixed(1) + '</span></td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Combined (von Mises, σ = √(σ_b² + 3τ²))</td><td>' + (vonMisesStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + vonMisesFosColor + ';font-weight:bold;">' + sfVonMises.toFixed(1) + '</span></td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Combined (direct-add, conservative)</td><td>' + (combinedStressPsi / 1000).toFixed(2) + ' ksi → FoS: <span style="color:' + combinedFosColor2 + ';font-weight:bold;">' + sfCombined.toFixed(1) + '</span></td></tr>';
                 } else {
-                    tRows += '<tr><td style="color:#888;padding:2px 0;">Combined (von Mises)</td><td style="color:#ff6b6b;">Unknown — enter S above</td></tr>';
+                    tRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">Combined (von Mises)</td><td style="color:#ff6b6b;">Unknown — enter S above</td></tr>';
                 }
             }
 
@@ -4089,7 +4228,7 @@ function sCalc_calc() {
                         if (eqIdx > 0) {
                             var pfKey = pfLine.substring(0, eqIdx + 1);
                             var pfVal = pfLine.substring(eqIdx + 1).trim();
-                            pfRows += '<tr><td style="color:#888;padding:2px 0;">' + pfKey + '</td><td>' + pfVal + '</td></tr>';
+                            pfRows += '<tr><td style="color:#a8a8a8;padding:2px 0;">' + pfKey + '</td><td>' + pfVal + '</td></tr>';
                         } else {
                             pfRows += '<tr><td colspan="2" style="color:#ffd43b;padding:2px 0;">' + pfLine + '</td></tr>';
                         }
@@ -4115,10 +4254,23 @@ function sCalc_calc() {
                 // For a round rod: S = πd³/32, I = πd⁴/64 → I = S × d / 2
                 // For a rectangle: S = bh²/6, I = bh³/12 → I = S × h / 2
                 // For a tube: S = π(OD⁴-ID⁴)/(32×OD), I = π(OD⁴-ID⁴)/64 → I = S × OD / 2
-                // General: I ≈ S × c where c is the distance from neutral axis to outer fiber
-                // For simplicity, assume c ≈ sqrt(Area/π) for circular-ish sections (conservative)
-                var cEst = Math.sqrt(crossSec / Math.PI); // estimated outer fiber distance
-                var momentOfInertia = sModulus * cEst;
+                // Moment of inertia from selected geometry when available;
+                // fall back to the sqrt(Area/pi) estimate only for manual shapes.
+                var momentOfInertia = null;
+                var _shape = gbyId('s-i-shape') ? gbyId('s-i-shape').value : '';
+                if (_shape === 'rect') {
+                    var _b = gv('s-i-rectB'), _h = gv('s-i-rectH');
+                    if (!isNaN(_b) && _b > 0 && !isNaN(_h) && _h > 0) momentOfInertia = _b * Math.pow(_h, 3) / 12;
+                } else if (_shape === 'tube') {
+                    var _od = gv('s-i-tubeOD'), _id = gv('s-i-tubeID');
+                    if (!isNaN(_od) && _od > 0 && !isNaN(_id) && _id >= 0 && _id < _od) momentOfInertia = Math.PI * (Math.pow(_od, 4) - Math.pow(_id, 4)) / 64;
+                } else if (_shape === 'round') {
+                    var _d = gv('s-i-roundD');
+                    if (!isNaN(_d) && _d > 0) momentOfInertia = Math.PI * Math.pow(_d, 4) / 64;
+                }
+                if (!momentOfInertia || !(momentOfInertia > 0)) {
+                    momentOfInertia = sModulus * Math.sqrt(crossSec / Math.PI);
+                }
                 var youngsModulus = matDataDefl.e;
 
                 // Cantilever deflection: δ = F × L³ / (3 × E × I)
@@ -4386,7 +4538,7 @@ function sCalc_calc() {
 
     gbyId('s-d-stats').innerHTML = stressInfoParts.join('\n');
 
-    _sResult = { torque: torque, arm: arm, ma: ma, forceLb: forceLb, jointMoment: jointMoment };
+    _sResult = { torque: torque, arm: arm, ma: ma, forceLb: forceLb, jointMoment: jointMoment, bendMoment: bendMoment, bendStressPsi: bendStressPsi, vonMisesStressPsi: vonMisesStressPsi, sfVonMises: sfVonMises, yieldPsi: yieldPsi, hasSModulus: hasSModulus };
     return _sResult;
 }
 
@@ -4456,10 +4608,12 @@ var _el = gbyId('s-btn-copy'); if (_el) _el.addEventListener('click', function()
         var matKey = matSel.value || 'titanium';
         var matData = MATERIAL_DATA[matKey];
         if (matData) {
-            var stressPsi = result.forceLb / crossSec;
-            var safetyFactor = matData.yield / stressPsi;
-            var sfLabel = safetyFactor >= 4 ? 'Very overbuilt' : (safetyFactor >= 2 ? 'Good margin' : (safetyFactor >= 1.25 ? 'Adequate' : 'Marginal'));
-            stressLine = '\n--- Material Stress ---\n' + matData.name + '\nCross Section: ' + crossSec.toFixed(3) + ' in²\nStress: ' + (stressPsi / 1000).toFixed(2) + ' ksi\nYield: ' + (matData.yield / 1000).toFixed(2) + ' ksi\nSafety Factor: ' + safetyFactor.toFixed(2) + ' (' + sfLabel + ')';
+            if (result.hasSModulus) {
+                var sfLabel = result.sfVonMises >= 4 ? 'Very overbuilt' : (result.sfVonMises >= 2 ? 'Good margin' : (result.sfVonMises >= 1.25 ? 'Adequate' : 'Marginal'));
+                stressLine = '\n--- Material Stress ---\n' + matData.name + '\nCross Section: ' + crossSec.toFixed(3) + ' in²\nBending stress: ' + (result.bendStressPsi / 1000).toFixed(2) + ' ksi\nvon Mises stress: ' + (result.vonMisesStressPsi / 1000).toFixed(2) + ' ksi\nYield: ' + (result.yieldPsi / 1000).toFixed(2) + ' ksi\nSafety Factor (von Mises): ' + result.sfVonMises.toFixed(2) + ' (' + sfLabel + ')';
+            } else {
+                stressLine = '\n--- Material Stress ---\n' + matData.name + '\nCross Section: ' + crossSec.toFixed(3) + ' in²\nBending unknown — no section modulus (S) entered';
+            }
             if (matKey === 'pla') {
                 var infillPct = gv('s-i-infill');
                 var infillType = gbyId('s-i-infillType') ? gbyId('s-i-infillType').value : 'grid';
@@ -4471,8 +4625,8 @@ var _el = gbyId('s-btn-copy'); if (_el) _el.addEventListener('click', function()
         }
     }
 
-    var text = 'S-CALC v1.7\n--- Servo Stall ---\nTorque: ' + result.torque.toFixed(0) + ' in-lbf\nArm Length: ' + result.arm.toFixed(2) + '"\nLinkage Ratio: ' + result.ma.toFixed(2) + '\n\n--- Output Force ---\nBase force (direct): ' + (result.torque / result.arm).toFixed(1) + ' lbf\nEffective force (×' + result.ma.toFixed(2) + '): ' + result.forceLb.toFixed(2) + ' lbf\nContinuous (est. 25% stall): ~' + ((result.torque * 0.25 / result.arm) * result.ma).toFixed(0) + ' lbf' + stressLine;
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    var text = 'S-CALC v1.8\n--- Servo Stall ---\nTorque: ' + result.torque.toFixed(0) + ' in-lbf\nArm Length: ' + result.arm.toFixed(2) + '"\nLinkage Ratio: ' + result.ma.toFixed(2) + '\n\n--- Output Force ---\nBase force (direct): ' + (result.torque / result.arm).toFixed(1) + ' lbf\nEffective force (×' + result.ma.toFixed(2) + '): ' + result.forceLb.toFixed(2) + ' lbf\nContinuous (est. 25% stall): ~' + ((result.torque * 0.25 / result.arm) * result.ma).toFixed(0) + ' lbf' + stressLine;
+    copyText(text);
 });
 
 })(); // end S-CALC IIFE
@@ -4574,18 +4728,21 @@ function getTravelSpeedInfo(speed) {
 }
 
 function wCalc_heat() {
-    var volts = gv('w-i-volts');
-    var amps = gv('w-i-amps');
-    var speed = gv('w-i-speed');
-    var eff = gv('w-i-eff');
+    var volts = range('w-i-volts', 5, 50);
+    if (isNaN(volts)) { badField('w-d-res', 'Voltage', 'between 5 and 50 V'); _wResult = null; return null; }
+    var amps = range('w-i-amps', 10, 400);
+    if (isNaN(amps)) { badField('w-d-res', 'Amperage', 'between 10 and 400 A'); _wResult = null; return null; }
+    var speed = range('w-i-speed', 1, 120);
+    if (isNaN(speed)) { badField('w-d-res', 'Travel speed', 'between 1 and 120 in/min'); _wResult = null; return null; }
 
-    if (isNaN(volts) || isNaN(amps) || isNaN(speed)) {
-        gbyId('w-d-res').innerHTML = 'Enter V, A & speed'; _wResult = null; return null;
-    }
-
-    if (isNaN(eff) || eff <= 0) {
+    var eff = num('w-i-eff');
+    if (isNaN(eff)) {
+        // Blank = auto from process; an explicit out-of-range value is an error.
+        if (gs('w-i-eff') !== '') { badField('w-d-res', 'Efficiency', 'between 0.1 and 1.0'); _wResult = null; return null; }
         var proc = gs('w-i-process') || 'mig';
         eff = WELD_EFF_DEFAULTS[proc] || 0.8;
+    } else if (eff < 0.1 || eff > 1.0) {
+        badField('w-d-res', 'Efficiency', 'between 0.1 and 1.0'); _wResult = null; return null;
     }
 
     // Heat input in J/in: HI = (60 * V * A * η) / travel_speed(in/min)
@@ -4779,11 +4936,11 @@ var _el = gbyId('w-btn-copy'); if (_el) _el.addEventListener('click', function()
     // Get burn-through status from stats display
     var statsHTML = gbyId('w-d-stats').innerHTML;
 
-    var text = 'W-CALC v1.7\n--- Heat Input ---\nProcess: ' + (proc === 'mig' ? 'MIG/GMAW' : proc === 'stick' ? 'Stick/SMAW' : proc === 'tig' ? 'TIG/GTAW' : 'Flux-Core/FCAW') + '\nVoltage: ' + res.volts.toFixed(0) + ' V\nAmperage: ' + res.amps.toFixed(0) + ' A\nTravel Speed: ' + res.speed.toFixed(1) + '"/min | η: ' + res.eff.toFixed(2) + '\n\n' +
+    var text = 'W-CALC v1.8\n--- Heat Input ---\nProcess: ' + (proc === 'mig' ? 'MIG/GMAW' : proc === 'stick' ? 'Stick/SMAW' : proc === 'tig' ? 'TIG/GTAW' : 'Flux-Core/FCAW') + '\nVoltage: ' + res.volts.toFixed(0) + ' V\nAmperage: ' + res.amps.toFixed(0) + ' A\nTravel Speed: ' + res.speed.toFixed(1) + '"/min | η: ' + res.eff.toFixed(2) + '\n\n' +
         res.heatInputKJPerIn.toFixed(1) + ' kJ/in\n' + res.heatInputBTUPerIn.toFixed(1) + ' BTU/in' +
         '\n\nMaterial: ' + matKey + (isNaN(thick) ? '' : ' | Thick: ' + thick.toFixed(3) + '"') +
         '\n\n' + statsHTML.replace(/<[^>]+>/g, '');
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    copyText(text);
 });
 })(); // end W-CALC IIFE
 
@@ -5184,7 +5341,7 @@ function pCalc_dose() {
         statsInfoParts.push('<br><b>Side Effects</b><br>');
         var effects = sideEffects.split(', ');
         for (let i = 0; i < effects.length; i++) {
-            statsInfoParts.push('&nbsp;&nbsp;' + effects[i] + '<br>');
+            statsInfoParts.push('&nbsp;&nbsp;' + escapeHtml(effects[i]) + '<br>');
         }
     }
 
@@ -5204,7 +5361,7 @@ function pCalc_dose() {
     }
 
     gbyId('p-d-res').innerHTML = display +
-        '<br><span style="font-size:1.1em; color:#a5d6ff;">' + chemName + '</span>' +
+        '<br><span style="font-size:1.1em; color:#a5d6ff;">' + escapeHtml(chemName) + '</span>' +
         targetLine +
         '<br><span style="font-size:0.9em; color:#aaa;">Goal: ' + goalText + '</span>' +
         (bpActive && bpData ? '<br><span style="font-size:0.85em; color:#fab005;">CC=' + bpData.cc.toFixed(1) + ' ppm | Breakpoint target: ' + bpData.breakpointPPM.toFixed(1) + ' ppm</span>' : '');
@@ -5234,25 +5391,35 @@ function pCalc_dose() {
 
 var _el = gbyId('p-btn-dose'); if (_el) _el.addEventListener('click', pCalc_dose);
 
-// Show/hide CYA conversion row based on chemical selection
+// P3-4: live dose recalc (200ms debounce); the Calculate button remains.
+['p-i-gal', 'p-i-target', 'p-i-cyaconv'].forEach(function(id) {
+    var el = gbyId(id);
+    if (el) el.addEventListener('input', debounce(function() { try { pCalc_dose(); } catch(e) {} }, 200));
+});
+
+// P3-2: chem change only updates placeholder + disabled state. The user's
+// target value is preserved; defaults are applied once on initial dispatch
+// (guarded by _pChemInitialized) so switching chem no longer clobbers it.
+var _pChemInitialized = false;
 var _el = gbyId('p-i-chem'); if (_el) _el.addEventListener('change', function() {
     var type = this.options[this.selectedIndex].getAttribute('data-type');
     var targetInput = gbyId('p-i-target');
+    var firstInit = !_pChemInitialized;
+    _pChemInitialized = true;
 
-    // Set sensible defaults based on chemical type
     if (type === 'ph_up') {
-        targetInput.value = 0.2; // pH points, not ppm — 10 would be catastrophic
+        if (firstInit) targetInput.value = 0.2; // pH points, not ppm
         targetInput.placeholder = 'pH points (e.g. 0.2)';
         targetInput.disabled = false;
     } else if (type === 'ph_control') {
         targetInput.placeholder = 'Use current/target pH inputs below instead';
         targetInput.disabled = true;
     } else if (type === 'cya_custom') {
-        targetInput.value = 50; // CYA ppm
+        if (firstInit) targetInput.value = 50; // CYA ppm
         targetInput.placeholder = 'ppm (default 50)';
         targetInput.disabled = false;
     } else {
-        targetInput.value = 10; // ppm for most chemicals
+        if (firstInit) targetInput.value = 10; // ppm for most chemicals
         targetInput.placeholder = 'ppm (e.g. 10)';
         targetInput.disabled = false;
     }
@@ -5290,7 +5457,6 @@ var _el = gbyId('p-i-breakpoint'); if (_el) _el.addEventListener('change', funct
 var _el = gbyId('p-i-bp-mult'); if (_el) _el.addEventListener('change', function() { pCalc_calcBreakpointPreview(); });
 var _el = gbyId('p-i-bp-fc'); if (_el) _el.addEventListener('input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); }, 200));
 var _el = gbyId('p-i-bp-tc'); if (_el) _el.addEventListener('input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); }, 200));
-var _el = gbyId('p-i-bp-gal'); if (_el) _el.addEventListener('input', debounce(function() { pCalc_calcBreakpointPreview(); }, 200));
 var _el = gbyId('p-i-bp-source'); if (_el) _el.addEventListener('change', function() { pCalc_calcBreakpointPreview(); });
 
 
@@ -5318,7 +5484,7 @@ function pCalc_calcBreakpointPreview() {
     var fc = Number(gv('p-i-bp-fc'));
     var tc = Number(gv('p-i-bp-tc'));
     var mult = parseFloat(gbyId('p-i-bp-mult').value) || 10;
-    var gal = Number(gv('p-i-bp-gal'));
+    var gal = Number(gv('p-i-gal')); // single pool volume (shared with pCalc_dose)
     var chlorStrength = parseFloat(gbyId('p-i-bp-source').value) || 65;
 
     if (isNaN(fc) || isNaN(tc)) {
@@ -5490,19 +5656,14 @@ function pCalc_taCorrection() {
     // - TA target for low-TA correction (80 ppm = lower end of ideal range)
     // - pH target for simultaneous dosing (7.5 = mid-range ideal pH)
     //
-    // Formula derived from mass balance:
-    //   final_TA = measTA + sodaPPM - acidDropTA
-    //   pH_spike = f(sodaPPM, measTA)
-    //   acidDropTA = g(pH_spike - pH_target, measTA)
-    //   Overshoot_TA = (measTA × TA_factor + pH_delta × TA_per_pH / sodaPPM_per_lb)
-    //                 / (1 - pH_delta × TA_per_pH × sodaPH_factor / sodaPPM_per_lb)
+    // Heuristic two-step estimate only: Step 1 raises TA to TA_TARGET (80 ppm),
+    // Step 2 is retest-driven — dose acid to reach pH ~7.5 after retesting.
+    // No closed-loop final-TA prediction is claimed; retest after each step.
     var TA_TARGET = 80; // target TA ppm for low-TA correction (lower end of ideal range)
     var pH_TARGET = 7.5; // target pH for simultaneous dosing (mid-range ideal)
     var sodaPPM_per_lb = 7.14; // per lb/10k gal
-    var sodaPH_factor = 0.018 / 7.14; // pH rise per lb/10k gal (baking soda, 80ppm TA → +0.2 pH per TFP)
     var acidTA_per_pH = 16.0; // TA drop per pH point (TFP wiki: 8 ppm TA / 0.5 pH = 16)
     var acidPH_per_oz = 0.017; // pH drop per fl oz/10k gal (≈6 fl oz per −0.1 pH, standard rule)
-    var TA_factor = sodaPPM_per_lb / (sodaPPM_per_lb + acidTA_per_pH * sodaPH_factor);
     var dosingHTML = '';
 
     // --- STATS (basic recommendations + action items) ---
@@ -5533,7 +5694,7 @@ function pCalc_taCorrection() {
                 statsLines.push('    After step 1: TA → ~' + overshootTA + ' ppm');
                 statsLines.push('    Wait 4–6 hrs, circulate, retest both TA and pH');
                 statsLines.push('  Step 2 (after retesting): Add ~' + totalAcidOz.toFixed(1) + ' fl oz muriatic acid');
-                statsLines.push('    Adjust dose based on retested pH. Target: pH ~7.5, TA ~' + finalTA + ' ppm');
+                statsLines.push('    Adjust dose based on retested pH. Heuristic target: pH ~7.5 (retest-driven; final TA varies)');
                 statsLines.push('    (Start with half this dose, wait 4–6 hrs, retest pH, add more if needed.)');
                 statsLines.push('');
                 dosingHTML = '<b style="color:#fab005; font-size:1.2em;">⚠ Two-Step Correction Required</b><br>';
@@ -5543,7 +5704,7 @@ function pCalc_taCorrection() {
                 dosingHTML += '<span style="font-size:0.85em; color:#9e9e9e;">  After step 1: TA → ~' + overshootTA + ' ppm | Wait 4–6 hrs, circulate, retest</span><br>';
                 dosingHTML += '<hr style="border:none; border-top:1px solid #424242; margin:8px 0;">';
                 dosingHTML += '<span style="color:#4fc3f7; font-weight:bold;">Step 2 — After retest:</span> <b style="color:#e0e0e0;">' + totalAcidOz.toFixed(1) + ' fl oz muriatic acid</b><br>';
-                dosingHTML += '<span style="font-size:0.85em; color:#9e9e9e;">  Target: pH ~7.5, TA ~' + finalTA + ' ppm (start with half dose)</span><br>';
+                dosingHTML += '<span style="font-size:0.85em; color:#9e9e9e;">  Heuristic target: pH ~7.5 after retest (start with half dose; final TA varies)</span><br>';
                 dosingHTML += '<hr style="border:none; border-top:1px solid #424242; margin:8px 0;">';
                 dosingHTML += '<span style="font-size:0.85em; color:#ff6b6b;">⚠ Do NOT add both at once — they cancel each other out.</span><br>';
                 dosingHTML += '<span style="font-size:0.85em; color:#bdbdbd;">Rule: ~6 fl oz 31.45% muriatic acid per 10k gal → −0.1 pH</span>';
@@ -5760,7 +5921,7 @@ var _el = gbyId('p-btn-copy'); if (_el) _el.addEventListener('click', function()
     } else {
         dosageStr = res.lbsNeeded >= 1 ? res.lbsNeeded.toFixed(2) + ' lbs' : res.ozNeeded.toFixed(2) + ' oz';
     }
-    var text = `P-CALC v1.7\nVolume: ${res.gal.toFixed(0)} gallons\nChemical: ${res.chemName}\nTarget Change: ${res.target.toFixed(1)}\n\n--- Dosage ---\n${dosageStr}`;
+    var text = `P-CALC v1.8\nVolume: ${res.gal.toFixed(0)} gallons\nChemical: ${res.chemName}\nTarget Change: ${res.target.toFixed(1)}\n\n--- Dosage ---\n${dosageStr}`;
     
     // Include breakpoint chlorination data from cached _pResult if present
     if (res.bpFc !== undefined) {
@@ -5773,7 +5934,7 @@ var _el = gbyId('p-btn-copy'); if (_el) _el.addEventListener('click', function()
         else if (res.lbsNeeded > 0) { text += '\nDosage: ' + res.lbsNeeded.toFixed(2) + ' lb cal-hypo (65%)'; }
     }
     
-    navigator.clipboard.writeText(text).then(function() { showToast('Copied!'); }).catch(function() { showToast('Copy failed — check permissions.'); });
+    copyText(text);
 });
 
 // === P-CALC: Water Quality Alerts ===
@@ -6191,6 +6352,7 @@ var _el = gbyId('p-btn-alerts'); if (_el) _el.addEventListener('click', function
         '9/16-12': '9/16"', '5/8-11': '5/8"',
         '11/16-12': '11/16"', '3/4-10': '3/4"',
         '7/8-9': '7/8"', '1-8': '1"',
+        '1-1/8-7': '1-1/8"', '1-1/4-7': '1-1/4"', '1-1/2-6': '1-1/2"',
         '1/8-NPT': '1/8-NPT', '1/4-NPT': '1/4-NPT',
         '3/8-NPT': '3/8-NPT', '1/2-NPT': '1/2-NPT',
         '3/4-NPT': '3/4-NPT', '1-NPT': '1-NPT'
@@ -6538,24 +6700,23 @@ var _el = gbyId('p-btn-alerts'); if (_el) _el.addEventListener('click', function
 
             var label = gbyId('d-i-insert-type').options[gbyId('d-i-insert-type').selectedIndex].text;
             var bitSet = _metricBitSet;
-
-            // For imperial inserts, use fractional set
-            if (insertType.indexOf('helicoil_') === 0) {
-                var parts = insertType.split('_');
-                var suffix = parts.length > 2 ? parts[2] : (parts.length > 1 ? parts[1] : '');
-                if (suffix.indexOf('-') !== -1) {
-                    bitSet = _fractionalBitSet;
-                }
+            var isImperial = insertType.indexOf('helicoil_') === 0 && insertType.indexOf('helicoil_m') !== 0;
+            if (isImperial) {
+                bitSet = _fractionalBitSet;
             }
+            // _insertLookup values are always mm. Convert imperial targets before
+            // comparing against the fractional (inches) bit set.
+            var targetIn = isImperial ? mmToIn(target) : target;
+            var lookupTarget = isImperial ? targetIn : target;
 
-            var result = getBitSuggestions(target, bitSet);
+            var result = getBitSuggestions(lookupTarget, bitSet);
             if (!result) { gbyId('d-d-insert').innerHTML = 'No bit set available'; return; }
 
             var unitLabel = (bitSet === _fractionalBitSet) ? 'in' : 'mm';
             var bitSetLabel = (bitSet === _fractionalBitSet) ? 'Fractional' : 'Metric standard';
 
             var parts = [];
-            var targetStr = (bitSet === _fractionalBitSet) ? target + '"' : target + ' mm';
+            var targetStr = isImperial ? (target + ' mm (' + targetIn.toFixed(3) + '")') : (target + ' mm');
             parts.push('<b>Target drill size:</b> ' + targetStr + '<br>');
             if (bitSet === _fractionalBitSet) {
                 parts.push('<b>Closest fractional:</b> ' + formatFraction(result.closest) + '" (' + result.closest.toFixed(4) + '" )');
@@ -6564,7 +6725,7 @@ var _el = gbyId('p-btn-alerts'); if (_el) _el.addEventListener('click', function
             }
             if (!result.isExactMatch) {
                 var diffUnit = (bitSet === _fractionalBitSet) ? '"' : ' mm';
-                parts.push(' (diff: ' + Math.abs(result.closest - target).toFixed(4) + diffUnit + ')');
+                parts.push(' (diff: ' + Math.abs(result.closest - lookupTarget).toFixed(4) + diffUnit + ')');
             } else {
                 parts.push(' (exact match!)');
             }
@@ -6578,7 +6739,7 @@ var _el = gbyId('p-btn-alerts'); if (_el) _el.addEventListener('click', function
             statsHtml += '<b>Method:</b> Helicoil insert drill lookup (larger than standard tap drill)<br>';
             statsHtml += '<b>Bit set:</b> ' + bitSetLabel;
             if (bitSet === _fractionalBitSet) {
-                statsHtml += '<br><i style="color:#888;">For larger sizes, verify against insert manufacturer\'s chart</i>';
+                statsHtml += '<br><i style="color:#a8a8a8;">For larger sizes, verify against insert manufacturer\'s chart</i>';
             }
             gbyId('d-d-insert-stats').innerHTML = statsHtml;
         });
