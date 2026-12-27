@@ -1,4 +1,4 @@
-<!-- STATE 12/26/2026 - SWAT CALC v1.19 -->
+<!-- STATE 12/27/2026 - SWAT CALC v1.20 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +82,7 @@
         /* === MAGIC 8-BALL VIEW === */
         .eightball-hint { color: #a8a8a8; font-size: 0.95em; text-align: center; margin: 12px auto 20px; }
         .eightball-container { display: flex; justify-content: center; margin: 20px auto; }
-        .eightball { width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4a5c, #1a1a2e 70%); border: 3px solid rgba(179,136,255,0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.2s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 20px rgba(179,136,255,0.2); }
+        .eightball { width: min(340px, 92vw); height: min(340px, 92vw); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4a5c, #1a1a2e 70%); border: 3px solid rgba(179,136,255,0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.2s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 20px rgba(179,136,255,0.2); }
         .eightball:active { transform: scale(0.95); }
         .eightball.shaking { animation: eightBallShake 0.6s ease-in-out; }
         @keyframes eightBallShake { 10%,90%{transform:translate3d(-2px,0,0) rotate(-1deg)} 20%,80%{transform:translate3d(4px,0,0) rotate(2deg)} 30%,70%{transform:translate3d(-6px,0,0) rotate(-3deg)} 40%,60%{transform:translate3d(6px,0,0) rotate(3deg)} }
@@ -90,7 +90,7 @@
         .eightball-triangle { width: 120px; height: 120px; position: relative; opacity: 0; transition: opacity 0.5s ease 0.3s; }
         .eightball-triangle.visible { opacity: 1; }
         .eightball-triangle::before { content: ''; position: absolute; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-top: 104px solid rgba(179,136,255,0.18); bottom: 0; left: 0; }
-        .eightball-answer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -95%); color: #e0b0ff; font-size: 0.6em; font-weight: bold; text-align: center; width: 85px; line-height: 1.4; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-line; }
+        .eightball-answer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -95%); color: #e0b0ff; font-size: 13px; font-weight: bold; text-align: center; width: 110px; line-height: 1.4; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-line; }
 
         /* Coin toss */
         .toss-section { margin-top: 50px; text-align: center; }
@@ -169,13 +169,13 @@
     <!-- B-CALC -->
     <div id="view-bcalc" class="view active">
         <nav class="calc-nav" data-nav></nav>
-        <h2>B-CALC v1.19 Ballistics & FPE</h2>
+        <h2>B-CALC v1.20 Ballistics & FPE</h2>
         <button class="btn btn-copy" id="b-btn-copy">Copy Result</button>
         <div class="row"><div class="col"><label for="b-i-wt">Weight (gr)</label><input type="number" id="b-i-wt" inputmode="decimal" value="35"></div><div class="col"><label for="b-i-vel">Velocity (fps)</label><input type="number" id="b-i-vel" inputmode="decimal" value="4000"></div></div>
         <h3 style="margin-top:15px;">Atmosphere</h3>
         <div class="row">
             <div class="col"><label for="b-i-temp">Temp (°F)</label><input type="number" id="b-i-temp" value="70" inputmode="decimal"></div>
-            <div class="col"><label for="b-i-press">Press (inHg)</label><input type="number" id="b-i-press" value="29.89" inputmode="decimal"></div>
+            <div class="col"><label for="b-i-press">Press (inHg, optional)</label><input type="number" id="b-i-press" value="" placeholder="ISA from altitude" inputmode="decimal"></div>
         </div>
         <div class="row">
             <div class="col"><label for="b-i-alt">Alt (ft)</label><input type="number" id="b-i-alt" value="4600" inputmode="decimal"></div>
@@ -204,7 +204,7 @@
     <!-- PV-CALC -->
     <div id="view-solar" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>PV-CALC v1.19 Solar Yield</h2>
+        <h2>PV-CALC v1.20 Solar Yield</h2>
         <button class="btn btn-copy" id="solar-btn-copy">Copy Report</button>
 
         <h3 style="margin-top:15px;">☀️ Region Presets</h3>
@@ -416,7 +416,7 @@
     <!-- A-CALC -->
     <div id="view-acalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>A-CALC v1.19 Boolean Logic</h2>
+        <h2>A-CALC v1.20 Boolean Logic</h2>
         <button class="btn btn-copy" id="a-btn-copy">Copy Result</button>
         <div class="row"><div class="col"><label for="a-i-expr">Expression (e.g. AB AND A | B OR !A)</label><input type="text" id="a-i-expr" placeholder="AB AND A ^ B OR !A"></div></div>
         <h3 style="margin-top:15px;">Syntax Reference (per grammar)</h3>
@@ -429,7 +429,7 @@
                 <tr><td>4</td><td>NOT (postfix)</td><td style="color:#a5d6ff">A'</td><td>unary := primary "'"</td></tr>
                 <tr><td>5</td><td>AND (explicit)</td><td style="color:#a5d6ff">A &amp; B, A AND B</td><td>and_expr := unary ("&" | AND) unary</td></tr>
                 <tr><td>6</td><td>AND (implicit)</td><td style="color:#a5d6ff">AB</td><td>and_expr := unary unary (adjacent)</td></tr>
-                <tr><td>7</td><td>XOR</td><td style="color:#a5d6ff">A ^ B, XOR(A,B)</td><td>xor_expr := and_expr "^" and_expr</td></tr>
+                <tr><td>7</td><td>XOR</td><td style="color:#a5d6ff">A ^ B, A XOR B, XOR(A,B)</td><td>xor_expr := and_expr "^" and_expr</td></tr>
                 <tr><td>8</td><td>OR</td><td style="color:#a5d6ff">A | B, A ∨ B, A OR B</td><td>or_expr := xor_expr ("|" | "∨" | OR) xor_expr</td></tr>
                 <tr><td>9</td><td>Implication</td><td style="color:#a5d6ff">A -> B (right-assoc)</td><td>implication := or_expr "->" implication</td></tr>
                 <tr><td>10</td><td>Functions</td><td style="color:#a5d6ff">NAND(A,B), NOR(A,B)</td><td>primary := FUNCTION</td></tr>
@@ -466,7 +466,7 @@
     <!-- T-CALC -->
     <div id="view-tcalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>T-CALC v1.19 Tire Sizing</h2>
+        <h2>T-CALC v1.20 Tire Sizing</h2>
         <button class="btn btn-copy" id="t-btn-copy">Copy Data</button>
         <div class="row"><div class="col"><label for="t-i-width">Tire Width (mm or inches) — e.g., 265/75-17 or 37x13.5x17</label><input type="text" id="t-i-width" placeholder='35 or 33x12.5' value='275'></div></div>
         <div class="row"><div class="col"><label for="t-i-aspect">Aspect Ratio (%)</label><input type="number" id="t-i-aspect" placeholder='0 for AT' value='70' min="0" max="90" step="any"></div></div>
@@ -495,7 +495,7 @@
     <!-- S-CALC -->
     <div id="view-scalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>S-CALC v1.19 Servo Torque & Stress</h2>
+        <h2>S-CALC v1.20 Servo Torque & Stress</h2>
         <button class="btn btn-copy" id="s-btn-copy">Copy Result</button>
         <h3 style="margin-top:15px;">Servo Torque</h3>
         <div class="row">
@@ -506,6 +506,9 @@
         <div class="row">
             <div class="col"><label for="s-i-contTorque">Continuous Torque<br>(in-lbf, optional)</label><input type="number" id="s-i-contTorque" placeholder="e.g. 80 (leave blank if unknown)" value=""></div>
             <div class="col"><label for="s-i-ma">Mechanical Advantage<br>(output force ÷ torque/arm; 1 = direct drive)</label><input type="number" id="s-i-ma" placeholder="e.g. 1 (direct drive)" value="1"></div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="s-i-opTorque">Operating Torque<br>(in-lbf, optional — actual load)</label><input type="number" id="s-i-opTorque" placeholder="e.g. 40 (leave blank to use stall)" value=""></div>
         </div>
         <h3 style="margin-top:15px;">Horn / Bracket Rating</h3>
         <div class="row">
@@ -568,7 +571,7 @@
     <!-- W-CALC -->
     <div id="view-wcalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>W-CALC v1.19 Welding Heat Input</h2>
+        <h2>W-CALC v1.20 Welding Heat Input</h2>
         <button class="btn btn-copy" id="w-btn-copy">Copy Heat Input</button>
         <h3 style="margin-top:15px;">Weld Heat Input</h3>
         <div class="row">
@@ -687,7 +690,7 @@
     <!-- D-CALC -->
     <div id="view-dcalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>D-CALC v1.19 Drilling &amp; Inserts</h2>
+        <h2>D-CALC v1.20 Drilling &amp; Inserts</h2>
         <nav class="calc-nav" style="margin-bottom:12px;">
             <div class="calc-nav-row">
                 <button class="calc-nav-btn active" data-subview="tapping">Tapping</button>
@@ -702,9 +705,9 @@
             <h3 style="margin-top:0;">Thread Tap Drill Size</h3>
             <div class="row">
                 <div class="col"><label for="d-i-tap-profile">Profile</label><select id="d-i-tap-profile">
-                    <option value="metric_coarse" selected>Metric Coarse (ISO)</option>
+                    <option value="metric_coarse">Metric Coarse (ISO)</option>
                     <option value="metric_fine">Metric Fine (M10×1, etc.)</option>
-                    <option value="imperial_std">Imperial (UNC/UNF)</option>
+                    <option value="imperial_std" selected>Imperial (UNC/UNF)</option>
                     <option value="manual">Manual Entry</option>
                 </select></div>
             </div>
@@ -761,13 +764,9 @@
                     <option value="M24×2">M24 × 2</option>
                     <option value="M27×2">M27 × 2</option>
                     <option value="M30×2">M30 × 2</option>
-                    <option value="M30×3.5">M30 × 3.5</option>
                     <option value="M36×2">M36 × 2</option>
-                    <option value="M36×4">M36 × 4</option>
                     <option value="M42×2">M42 × 2</option>
-                    <option value="M42×4.5">M42 × 4.5</option>
                     <option value="M48×3">M48 × 3</option>
-                    <option value="M48×5">M48 × 5</option>
                 </select></div>
             </div>
             <div class="row" id="d-tap-imperial-row" style="display:none;">
@@ -974,7 +973,7 @@
 <!-- P-CALC -->
     <div id="view-pcalc" class="view">
         <nav class="calc-nav" data-nav></nav>
-        <h2>P-CALC v1.19 Pool Chemistry</h2>
+        <h2>P-CALC v1.20 Pool Chemistry</h2>
         <button class="btn btn-copy" id="p-btn-copy">Copy Result</button>
         <h3 style="margin-top:15px;">Pool Chemical Dosage</h3>
         <div class="row"><div class="col"><label for="p-i-gal">Pool Volume (gallons)</label><input type="number" id="p-i-gal" placeholder="e.g. 15000" value="24000"></div></div>
@@ -987,12 +986,12 @@
                 <option value="muriatic" data-type="ph_control" data-sideeffects="Lowers pH and TA immediately">Muriatic Acid (lower pH)</option>
                 <option value="baking" data-type="ta_ppm" data-factor="7.14" data-sideeffects="Slight pH increase; strong TA increase">Baking Soda (raise TA by X ppm)</option>
                 <option value="chlor" data-type="lb_ppm" data-factor="8.0" data-sideeffects="Raises calcium hardness (~0.7 ppm CH per 1 ppm FC added)">Calcium Hypochlorite (1 lb → ~8ppm)</option>
-                <option value="dichlor" data-type="oz_ppm" data-factor="2.0" data-sideeffects="Adds CYA (~0.375 ppm per oz per 10k gal)">Dichlor (raises CYA, ~2 oz/10k gal → +1 ppm FC)</option>
+                <option value="dichlor" data-type="oz_ppm" data-factor="2.38" data-sideeffects="Adds CYA (~0.375 ppm per oz per 10k gal)">Dichlor (raises CYA, ~2 oz/10k gal → +1 ppm FC)</option>
                 <option value="liquid" data-type="oz_ppm" data-factor="13.0" data-sideeffects="Adds small amount of salt over time">Liquid Chlorine 10% (~13 fl oz/10k gal → +1 ppm FC)</option>
                 <option value="sodcarbonate" data-type="ph_up" data-factor="0.2" data-sideeffects="Raises pH rapidly; also raises TA significantly">Soda Ash (raise pH by X points)</option>
             </select></div>
         </div>
-        <div class="row" id="p-row-cya-conv">
+        <div class="row-cya-conv" id="p-row-cya-conv">
             <div class="col"><label for="p-i-cyaconv">Conversion (oz per 10k gal → +50 ppm CYA)</label><input type="number" id="p-i-cyaconv" placeholder="e.g. 67" value="67" min="0.01" step="any" inputmode="decimal"></div>
         </div>
         <div class="row">
@@ -1002,7 +1001,7 @@
         <div id="p-row-breakpoint" style="display:none;">
             <div class="row" style="align-items:center; margin-bottom:8px;">
                 <label style="margin:0; display:flex; align-items:center; gap:8px; cursor:pointer;">
-                    <input type="checkbox" id="p-i-breakpoint" style="-webkit-appearance:none; width:20px; height:20px; border-radius:4px; border:1px solid #555; background:#2a2a2a; cursor:pointer; position:relative;">
+                    <input type="checkbox" id="p-i-breakpoint" style="-webkit-appearance:none; width:28px; height:28px; border-radius:4px; border:1px solid #555; background:#2a2a2a; cursor:pointer; position:relative;">
                     <span style="color:#74c0fc;">Shock / Breakpoint Chlorination</span>
                 </label>
             </div>
@@ -1084,7 +1083,7 @@
                     <div class="eightball-window">
                         <div class="eightball-triangle" id="eb-triangle"></div>
                     </div>
-                    <div class="eightball-answer" id="eb-answer"></div>
+                    <div class="eightball-answer" id="eb-answer" aria-live="polite"></div>
                 </div>
             </div>
         </div>
@@ -1438,12 +1437,12 @@ document.querySelectorAll('.calc-nav-btn').forEach(function(btn) {
     });
 });
 
-// === INPUT PERSISTENCE (P2, v1.19) ===
+// === INPUT PERSISTENCE (P2, v1.20) ===
 // Saves input/select values to localStorage (debounced 500 ms) and restores
 // them before the calculator IIFEs run their load-time dispatches. Results
 // divs are never serialized; no reset UI. Storage failures are ignored.
 ;(function() {
-    var PERSIST_KEY = 'swatcalc-v1.19-inputs';
+    var PERSIST_KEY = 'swatcalc-v1.20-inputs';
     function persistCollect() {
         var data = {};
         var els = document.querySelectorAll('input[id], select[id]');
@@ -1486,57 +1485,47 @@ document.querySelectorAll('.calc-nav-btn').forEach(function(btn) {
 
 var _bResult = null;
 
-// ---- G7 Reference Drag Coefficients (Cd) at reference velocities (fps) ----
-var _G7V = [1000, 2000, 3000, 4000, 5000, 6000];
-var _G7Cd = [0.1214, 0.1085, 0.1039, 0.09598, 0.08246, 0.06315];
-// ---- G1 Reference Drag Coefficients (Cd) at reference velocities (fps) ----
-var _G1V = [2000, 3000, 4000, 5000, 6000];
-var _G1Cd = [0.284, 0.269, 0.257, 0.236, 0.184];
+// v1.20: G7/G1 reference Cd indexed by MACH (BRL/JBM form-factor curves),
+// not fps — speed of sound varies with temperature, so fps-only tables
+// misplace the transonic peak. Subsonic/transonic peak is now modeled.
+var _G7M = [0.5, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5];
+var _G7Cd = [0.132, 0.137, 0.148, 0.265, 0.355, 0.36, 0.375, 0.345, 0.31, 0.285, 0.245, 0.215, 0.19, 0.165, 0.145, 0.13, 0.118];
+var _G1M = [0.5, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5];
+var _G1Cd = [0.305, 0.33, 0.38, 0.53, 0.60, 0.62, 0.66, 0.615, 0.565, 0.535, 0.52, 0.50, 0.47, 0.44, 0.42, 0.40, 0.39];
 
 function _interp(xv, xv0, xv1, yv0, yv1) {
     var t = (xv - xv0) / (xv1 - xv0);
     return yv0 + t * (yv1 - yv0);
 }
 
-function _cdAtVel(vel, bcModel) {
-    // Input validation
+function _speedOfSoundFps(tempF) {
+    var t = isNaN(tempF) ? 59 : tempF;
+    return 49.02 * Math.sqrt(Math.max(0, t + 459.67));
+}
+function _cdAtVel(vel, bcModel, tempF) {
     if (isNaN(vel) || !isFinite(vel)) return 0;
-    
-    var vTab, cTab;
-    if (bcModel === 'g7') { 
-        vTab = _G7V; 
-        cTab = _G7Cd; 
-    }
-    else { 
-        vTab = _G1V; 
-        cTab = _G1Cd; 
-    }
-    
-    // Outside the tabulated supersonic range Cd is clamped to the nearest
-    // table endpoint (G7: 1000–6000 fps; G1: 2000–6000 fps) — subsonic and
-    // transonic Cd are not modeled here.
-    if (vel <= vTab[0]) return cTab[0];
-    if (vel >= vTab[vTab.length - 1]) return cTab[cTab.length - 1];
-    
-    // Linear interpolation within the lookup table
-    for (var i = 0; i < vTab.length - 1; i++) {
-        if (vel >= vTab[i] && vel <= vTab[i + 1]) {
-            return _interp(vel, vTab[i], vTab[i + 1], cTab[i], cTab[i + 1]);
+    var mTab, cTab;
+    if (bcModel === 'g7') { mTab = _G7M; cTab = _G7Cd; }
+    else { mTab = _G1M; cTab = _G1Cd; }
+    var mach = vel / _speedOfSoundFps(tempF);
+    if (mach <= mTab[0]) return cTab[0];
+    if (mach >= mTab[mTab.length - 1]) return cTab[cTab.length - 1];
+    for (var i = 0; i < mTab.length - 1; i++) {
+        if (mach >= mTab[i] && mach <= mTab[i + 1]) {
+            return _interp(mach, mTab[i], mTab[i + 1], cTab[i], cTab[i + 1]);
         }
     }
-    
-    // Fallback in case of unexpected values
     return cTab[cTab.length - 1];
 }
 
-function _decel(vel, wt_grains, bcVal, bcModel, dRatio) {
+function _decel(vel, wt_grains, bcVal, bcModel, dRatio, tempF) {
     if (wt_grains <= 0 || vel < 1) return 0;
     if (isNaN(vel) || isNaN(wt_grains) || isNaN(bcVal) || !isFinite(vel) || !isFinite(wt_grains) || !isFinite(bcVal)) {
         return 0;
     }
     
     var rho = 0.002378 * (dRatio || 1.0);
-    var cd = _cdAtVel(vel, bcModel);
+    var cd = _cdAtVel(vel, bcModel, tempF);
     
     // Prevent division by zero in the calculation
     if (bcVal === 0) {
@@ -1558,27 +1547,25 @@ function computeBCalc(){
     // Get input values with validation
     var wt = range('b-i-wt', 1, 1000);
     if (isNaN(wt)) { badField('b-d-res', 'Weight', 'between 1 and 1000 grains'); _bResult = null; return null; }
-    var vel = range('b-i-vel', 1, 5000);
-    if (isNaN(vel)) { badField('b-d-res', 'Velocity', 'between 1 and 5000 fps'); _bResult = null; return null; }
+    var vel = range('b-i-vel', 1, 6000);
+    if (isNaN(vel)) { badField('b-d-res', 'Velocity', 'between 1 and 6000 fps'); _bResult = null; return null; }
 
     // Atmospheric conditions (P1-2: explicit errors, no silent clamping)
     var T = range('b-i-temp', -40, 140);
     if (isNaN(T)) { badField('b-d-res', 'Temperature', 'between -40 and 140 °F'); _bResult = null; return null; }
-    // v1.17: pressure is optional — leave blank to derive it from altitude
-    // with the ISA troposphere formula. An explicit value must be 20–32 inHg.
+    // v1.20: altitude always drives density (ISA troposphere). The pressure
+    // field is validated when entered but does not override altitude, so
+    // changing altitude always changes the math.
     var A = range('b-i-alt', 0, 20000);
     if (isNaN(A)) { badField('b-d-res', 'Altitude', 'between 0 and 20000 ft'); _bResult = null; return null; }
     var H = range('b-i-hum', 0, 100);
     if (isNaN(H)) { badField('b-d-res', 'Humidity', 'between 0 and 100%'); _bResult = null; return null; }
     var pressRaw = gs('b-i-press');
-    var P, effP;
-    if (pressRaw === '') {
-        effP = 29.92 * Math.pow(1 - (0.0000068755 * A), 5.255); // ISA, inHg
-    } else {
-        P = range('b-i-press', 20, 32);
-        if (isNaN(P)) { badField('b-d-res', 'Pressure', 'between 20 and 32 inHg'); _bResult = null; return null; }
-        effP = P;
+    if (pressRaw !== '') {
+        var Pchk = range('b-i-press', 20, 32);
+        if (isNaN(Pchk)) { badField('b-d-res', 'Pressure', 'between 20 and 32 inHg'); _bResult = null; return null; }
     }
+    var effP = 29.92 * Math.pow(1 - (0.0000068755 * A), 5.255); // ISA, inHg
 
     // Atmospheric density ratio calculation
     var ratio = 1.0;
@@ -1628,16 +1615,14 @@ function computeBCalc(){
     if (isNaN(sightHtIn)) sightHtIn = 1.75;
     
     // Input validation for sight height
-    if (isNaN(sightHtIn) || !isFinite(sightHtIn) || sightHtIn < 0) {
-        sightHtIn = 1.75;
+    if (isNaN(sightHtIn) || !isFinite(sightHtIn) || sightHtIn < 0 || sightHtIn > 12) {
+        badField('b-d-res', 'Sight Height', 'between 0 and 12 inches'); _bResult = null; return null;
     }
     
     var zeroYards = num('b-i-zero');
     if (isNaN(zeroYards)) zeroYards = 0;
-    
-    // Input validation for zero distance
-    if (isNaN(zeroYards) || !isFinite(zeroYards) || zeroYards < 0) {
-        zeroYards = 0;
+    if (!isFinite(zeroYards) || (zeroYards !== 0 && (zeroYards < 1 || zeroYards > 2000))) {
+        badField('b-d-res', 'Zero Distance', '0 (off) or between 1 and 2000 yards'); _bResult = null; return null;
     }
     
     // BC model validation
@@ -1650,8 +1635,8 @@ function computeBCalc(){
     // non-positive / non-finite value is an error, not a silent default.
     var bcRaw = gs('b-i-bc');
     var bcVal = bcRaw === '' ? 0.2 : num('b-i-bc');
-    if (bcRaw !== '' && (isNaN(bcVal) || !isFinite(bcVal) || bcVal <= 0)) {
-        gbyId('b-d-res').textContent = 'Ballistic Coefficient must be greater than 0';
+    if (bcRaw !== '' && (isNaN(bcVal) || !isFinite(bcVal) || bcVal <= 0 || bcVal > 3)) {
+        gbyId('b-d-res').textContent = 'Ballistic Coefficient must be between 0 and 3';
         _bResult = null;
         return null;
     }
@@ -1667,7 +1652,7 @@ function computeBCalc(){
         zeroYards: zeroYards, 
         bcModel: bcModel, 
         bcVal: bcVal,
-        atmoRatio: ratio 
+        atmoRatio: ratio, tempF: T, effPressure: effP, altitudeFt: A
     };
     return _bResult;
 }
@@ -1677,7 +1662,7 @@ function renderBCalc(res) {
     htmlParts.push('<b style="font-size:1.3em;">' + res.actualFpe.toFixed(2) + ' ft·lbf [Actual]</b>');
     htmlParts.push('<br><span style="font-size:1.1em; color:#a5d6ff;">' + res.slEquivFpe.toFixed(2) + ' ft·lbf [SL Equiv]</span>');
     htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">Actual: ' + res.actualVel.toFixed(0) + ' fps | SL Equiv: ' + res.slEquivVel.toFixed(0) + ' fps</span>');
-    htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">BC: ' + res.bcVal.toFixed(3) + ' (' + (res.bcModel === 'g7' ? 'G7' : 'G1') + ', supersonic Cd table only)</span>');
+    htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">BC: ' + res.bcVal.toFixed(3) + ' (' + (res.bcModel === 'g7' ? 'G7' : 'G1') + ', Mach-indexed Cd)</span>');
     htmlParts.push('<br><span style="font-size:0.8em; color:#8899aa;">SL Equiv = energy-equivalent velocity at sea-level density (v / √σ), not a trajectory.</span>');
     if (res.zeroYards > 0) {
         htmlParts.push('<br><span style="font-size:0.85em; color:#aaa;">Sight height: ' + res.sightHtIn.toFixed(2) + '" | Zero: ' + res.zeroYards.toFixed(0) + ' yards</span>');
@@ -1688,6 +1673,10 @@ function renderBCalc(res) {
 function bCalc_calc() {
     var res = computeBCalc();
     if (res) renderBCalc(res);
+    else {
+        var tc = gbyId('b-traj-container'); if (tc) tc.innerHTML = '';
+        var tg = gbyId('b-traj-graph'); if (tg) tg.innerHTML = '';
+    }
     return res;
 }
 
@@ -1702,7 +1691,7 @@ bind('b-btn-copy', 'click', function() {
     // Use the bcVal stored by the fresh calc, never re-read the field.
     var bc = res.bcVal;
     
-    var text = 'B-CALC v1.19\nWeight: ' + res.wt.toFixed(2) + 'gr\nVel: ' + res.actualVel.toFixed(0) + 'fps (Actual)\nBC: ' + bc + ' (' + (res.bcModel==='g7'?'G7':'G1') + ')\n\n--- Energy ---\nActual: ' + res.actualFpe.toFixed(2) + ' ft·lbf\nSL Equiv: ' + res.slEquivFpe.toFixed(2) + ' ft·lbf\nSL Equiv Vel: ' + res.slEquivVel.toFixed(0) + ' fps';
+    var text = 'B-CALC v1.20\nWeight: ' + res.wt.toFixed(2) + 'gr\nVel: ' + res.actualVel.toFixed(0) + 'fps (Actual)\nBC: ' + bc + ' (' + (res.bcModel==='g7'?'G7':'G1') + ')\n\n--- Energy ---\nActual: ' + res.actualFpe.toFixed(2) + ' ft·lbf\nSL Equiv: ' + res.slEquivFpe.toFixed(2) + ' ft·lbf\nSL Equiv Vel: ' + res.slEquivVel.toFixed(0) + ' fps';
     copyText(text);
 });
 
@@ -1734,7 +1723,7 @@ function computeBTrajectory() {
     var curVx = data.actualVel;
     var cumT = 0;
     for (var i = 1; i <= maxDistFt && i < 50000; i++) {
-        var decelAtI = _decel(curVx, data.wt, bcVal, bcModel, data.atmoRatio);
+        var decelAtI = _decel(curVx, data.wt, bcVal, bcModel, data.atmoRatio, data.tempF);
         var vxAfter = curVx - decelAtI / (curVx || 1);
         var vxAvg = (curVx + Math.max(vxAfter, 0.001)) / 2;
         var dt = 1.0 / vxAvg;
@@ -1768,6 +1757,10 @@ function computeBTrajectory() {
         return vxPts[i].t + frac * (vxPts[Math.min(i+1, vxPts.length-1)].t - vxPts[i].t);
     }
 
+    if (zeroYardsActual > maxYards) {
+        gbyId('b-d-res').textContent = 'Zero distance must be within the computed range (max ' + maxYards + ' yards)';
+        return null;
+    }
     if (zeroYardsActual > 0) {
         var zeroFt = zeroYardsActual * 3;
         var tZero = _cumT(zeroFt);
@@ -1811,12 +1804,10 @@ function renderBTrajectory(traj) {
     var sightHtIn = traj.sightHtIn, zeroYardsActual = traj.zeroYardsActual;
     var sightHtFt = traj.sightHtFt, v0y = traj.v0y;
     var firstCrossYards = traj.firstCrossYards, secondCrossYards = traj.secondCrossYards;
-    // v1.19: Cd tables are supersonic only (G7 floor 1000 fps, G1 floor
-    // 2000 fps); below the floor, _decel clamps to the endpoint Cd.
-    var cdFloor = data.bcModel === 'g1' ? 2000 : 1000;
+    // v1.20: Mach-indexed Cd (0.5–5.5); outside, endpoint Cd is clamped.
     var finalVel = vxPts.length ? Math.max(vxPts[vxPts.length - 1].vx, 0) : 0;
-    var subsonicHtml = finalVel < cdFloor
-        ? '<div style="margin-top:8px;color:#fab005;font-size:0.9em;">⚠ Velocity falls below ' + cdFloor + ' fps (Cd table floor) — subsonic/transonic drag not modeled; drop/FPE beyond this point are clamped extrapolations.</div>'
+    var subsonicHtml = finalVel < 0.5 * _speedOfSoundFps(data.tempF)
+        ? '<div style="margin-top:8px;color:#fab005;font-size:0.9em;">⚠ Final velocity below Mach 0.5 — Cd clamped to the Mach 0.5 endpoint; drop/FPE beyond this point are extrapolations.</div>'
         : '';
     var container = gbyId('b-traj-container');
     if (zeroYardsActual > 0) {
@@ -2131,12 +2122,26 @@ var regionPresets = {
     custom: { psh: 5.0, tempPenalty: 10, soilingPct: 3, desc: 'Custom', elevation: 4500 }
 };
 
+// v1.20: per-region winter factors (summer is always 1.0 / +5 °C).
+// winterPsh / winterTempAddC are keyed by region preset; custom falls
+// back to the previous universal 0.65 / -10.
 var seasonFactors = {
-    summer: { pshMult: 1.0, tempAddC: 5 },
-    winter: { pshMult: 0.65, tempAddC: -10 }
+    summer: { pshMult: 1.0, tempAddC: 5 }
 };
+var winterFactors = {
+    sw:         { pshMult: 0.82, tempAddC: -8 },
+    saintdavid: { pshMult: 0.70, tempAddC: -12 },
+    se:         { pshMult: 0.72, tempAddC: -8 },
+    midwest:    { pshMult: 0.55, tempAddC: -15 },
+    pnw:        { pshMult: 0.47, tempAddC: -5 },
+    custom:     { pshMult: 0.65, tempAddC: -10 }
+};
+function seasonFactorFor(region, season) {
+    if (season === 'winter') return winterFactors[region] || winterFactors.custom;
+    return seasonFactors.summer;
+}
 
-// v1.19: mount penalties are degrees C (cell-temperature offsets), not /10.
+// v1.20: mount penalties are degrees C (cell-temperature offsets), not /10.
 var mountPenalties = { roof: 3.0, ground: 0, carport: 1.5 };
 
 var activeRegion = 'saintdavid';
@@ -2146,7 +2151,7 @@ var tempUnit = 'F'; // default to Fahrenheit
 function fToC(f) { return (f - 32) * 5 / 9; }
 
 function elevationMult(ft) {
-    // v1.19: continuous — 1.00 at <=1000 ft, +1% per 1000 ft, cap 1.07 at 8000 ft.
+    // v1.20: continuous — 1.00 at <=1000 ft, +1% per 1000 ft, cap 1.07 at 8000 ft.
     return 1 + Math.min(0.07, Math.max(0, (ft - 1000) / 1000) * 0.01);
 }
 
@@ -2155,7 +2160,7 @@ function computeDaily(basePshIn, season, ctx) {
     var tiltDeviation = Math.abs(ctx.tilt - 30);
     var tiltPshFactor = Math.max(0.75, 1 - (tiltDeviation / 90) * 0.25);
     var rawEnergy = ctx.arrayW * pshEff / 1000 * tiltPshFactor; // kWh
-    // v1.19: additive-baseline thermal model. The preset/custom
+    // v1.20: additive-baseline thermal model. The preset/custom
     // tempPenalty is a baseline loss at a 25 °C reference; the NOCT term
     // adds only the delta from the standard-condition cell temp
     // (25 + (NOCT-20)*1000/800 = 56.25 °C, ground mount, 30° tilt).
@@ -2167,13 +2172,16 @@ function computeDaily(basePshIn, season, ctx) {
     var cellRefStd = 25 + (NOCT - 20) * 1000 / 800; // 56.25 °C
     var ambientSeasonal = ctx.ambientTemp + (season.tempAddC || 0);
     var mountPenaltyC = (ctx.mount && !isNaN(mountPenalties[ctx.mount])) ? mountPenalties[ctx.mount] : 0;
-    var cellTemp = ambientSeasonal + (NOCT - 20) * (1000 / 800)
+    // v1.20: scale the NOCT rise by daily-mean irradiance (PSH/24 of peak
+    // 1000 W/m², capped at 1.0) instead of full 1000 W/m² heating all day.
+    var gScale = Math.min(1, Math.max(0, pshEff / 24));
+    var cellTemp = ambientSeasonal + (NOCT - 20) * (1000 / 800) * gScale
         + mountPenaltyC - (ctx.tilt - 30) / 90 * 2;
     // v1.9: explicit 0 coeff is honoured (was silently replaced by -0.35 via ||).
     var tempCoeffUse = isNaN(ctx.tempCoeff) ? -0.35 : ctx.tempCoeff;
     var tempBaselinePct = isNaN(ctx.baseTempPenaltyPct) ? 10 : ctx.baseTempPenaltyPct;
     var tempDeltaPct = -(cellTemp - cellRefStd) * tempCoeffUse;
-    var tempLossPct = tempBaselinePct + tempDeltaPct;
+    var tempLossPct = Math.max(0, tempBaselinePct + tempDeltaPct); // no negative loss (gain vs STC is not a loss)
     var thermalAdj = rawEnergy * (1 - tempLossPct / 100);
     var inverterFactor = ctx.inverterEff / 100;
     var acYield = thermalAdj * inverterFactor;
@@ -2192,7 +2200,7 @@ function computeDaily(basePshIn, season, ctx) {
         tempDeltaPct: tempDeltaPct,
         cellTempC: cellTemp,
         ambientSeasonalC: ambientSeasonal,
-        sysEff: (ctx.arrayW > 0 && rawEnergy > 0) ? Math.min(100, Math.max(0, dailyPreElev / rawEnergy * 100)) : 0
+        sysEff: (ctx.arrayW > 0 && rawEnergy > 0) ? Math.min(100, Math.max(0, daily / rawEnergy * 100)) : 0 // includes elevation bonus: daily = rawEnergy * sysEff
     };
 }
 
@@ -2205,9 +2213,7 @@ function computeSolar() {
     var qty = num('s-i-qty');
     if (isNaN(qty) || qty <= 0 || Math.floor(qty) !== qty) { badField('solar-error', 'Panel quantity', 'a whole number greater than 0', 'solar-results'); return null; }
     var tempCoeff = num('s-i-tempCoeff');
-    // v1.17: temperature coefficient must be ≤ 0 (%/°C); a positive value
-    // would make hotter cells more efficient.
-    if (!isNaN(tempCoeff) && tempCoeff > 0) { badField('solar-error', 'Temp Coeff', 'negative, e.g. -0.35 %/°C', 'solar-results'); return null; }
+    if (!isNaN(tempCoeff) && (tempCoeff > 0 || tempCoeff < -1.5)) { badField('solar-error', 'Temp Coeff', 'between -1.5 and 0 %/°C, e.g. -0.35', 'solar-results'); return null; }
     var inverterEff = range('s-i-inverterEff', 1, 100);
     if (isNaN(inverterEff)) { badField('solar-error', 'Inverter efficiency', 'between 1 and 100%', 'solar-results'); return null; }
     var mount = gs('s-i-mount');
@@ -2215,7 +2221,10 @@ function computeSolar() {
     if (!isNaN(tilt) && (tilt < 0 || tilt > 90)) { badField('solar-error', 'Tilt', 'between 0 and 90 degrees', 'solar-results'); return null; }
     if (isNaN(tilt)) tilt = 30; // degrees from horizontal, default 30°
     var ambientTemp = num('s-i-ambientTemp');
-
+    if (!isNaN(ambientTemp)) {
+        var ambF = tempUnit === 'F' ? ambientTemp : ambientTemp * 9 / 5 + 32;
+        if (ambF < -40 || ambF > 130) { badField('solar-error', 'Ambient Temp', 'between -40 and 130 °F', 'solar-results'); return null; }
+    }
     // Convert F to C if needed
     if (tempUnit === 'F') {
         ambientTemp = fToC(ambientTemp);
@@ -2244,6 +2253,7 @@ function computeSolar() {
     if (activeRegion === 'custom') {
         // v1.15 P0-6: strict num() reads (parseFloat('12abc') === 12 bypass).
         var cPsh = num('s-i-psp-custom'); basePsh = isNaN(cPsh) ? 5.0 : cPsh;
+        if (!isNaN(cPsh) && (cPsh <= 0 || cPsh > 14)) { badField('solar-error', 'Peak Sun Hours', 'between 0 and 14 h', 'solar-results'); return null; }
         var cTp = num('s-i-tempPenalty');
         if (!isNaN(cTp) && (cTp < 0 || cTp > 40)) { badField('solar-error', 'Temp Penalty', 'between 0 and 40%', 'solar-results'); return null; }
         baseTempPenaltyPct = isNaN(cTp) ? 10 : cTp;
@@ -2251,6 +2261,7 @@ function computeSolar() {
     } else {
         // #s-i-psp is the base (summer) PSH and is never mutated by season toggles.
         var pspVal = num('s-i-psp'); basePsh = isNaN(pspVal) ? preset.psh : pspVal;
+        if (!isNaN(pspVal) && (pspVal <= 0 || pspVal > 14)) { badField('solar-error', 'Peak Sun Hours', 'between 0 and 14 h', 'solar-results'); return null; }
         baseTempPenaltyPct = preset.tempPenalty;
         var soilVal = num('s-i-soiling'); soilingPct = isNaN(soilVal) ? preset.soilingPct : soilVal;
     }
@@ -2261,6 +2272,7 @@ function computeSolar() {
     // Use the user's #s-i-elevation, falling back to the region preset if unset.
 
     var userElevation = num('s-i-elevation');
+    if (!isNaN(userElevation) && (userElevation < 0 || userElevation > 20000)) { badField('solar-error', 'Elevation', 'between 0 and 20000 ft', 'solar-results'); return null; }
     if (isNaN(userElevation)) userElevation = preset.elevation;
     var elevMult = elevationMult(userElevation);
 
@@ -2269,8 +2281,8 @@ function computeSolar() {
 
 
     var dailyCtx = { tilt: tilt, ambientTemp: ambientTemp, tempCoeff: tempCoeff, baseTempPenaltyPct: baseTempPenaltyPct, arrayW: arrayW, inverterEff: inverterEff, soilingPct: soilingPct, wiringLoss: wiringLoss, elevMult: elevMult, mount: mount };
-    var summerResult = computeDaily(basePsh, seasonFactors.summer, dailyCtx);
-    var winterResult = computeDaily(basePsh, seasonFactors.winter, dailyCtx);
+    var summerResult = computeDaily(basePsh, seasonFactorFor(activeRegion, 'summer'), dailyCtx);
+    var winterResult = computeDaily(basePsh, seasonFactorFor(activeRegion, 'winter'), dailyCtx);
     var activeResult = activeSeason === 'winter' ? winterResult : summerResult;
     var dailyYield = activeResult.daily;
     var rawEnergy = activeResult.rawEnergy;
@@ -2295,7 +2307,7 @@ function computeSolar() {
     var avgDrawWatts = dailyDrawWatts / 24; // average continuous draw
     var battRuntimeHours = avgDrawWatts > 0 ? (usableBattKwh * 1000 / avgDrawWatts) : 0;
     var autonomyDays = dailyDrawKwh > 0 ? (usableBattKwh / dailyDrawKwh) : 0;
-    // v1.19: uncapped — >100% means daily surplus, shown as such.
+    // v1.20: uncapped — >100% means daily surplus, shown as such.
     var coveragePct = dailyYield > 0 && dailyDrawKwh > 0 ? (dailyYield / dailyDrawKwh) * 100 : 0;
     // v1.17: SE AZ monthly table applies only to Arizona presets.
     var isAZ = (activeRegion === 'sw' || activeRegion === 'saintdavid' || activeRegion === 'se');
@@ -2368,7 +2380,7 @@ function renderSolar(res) {
     gbyId('solar-soilLoss').textContent = soilPct.toFixed(2) + '%';
     gbyId('solar-wireLoss').textContent = wirePct.toFixed(2) + '%';
     gbyId('solar-elevBonus').textContent = '+' + ((elevMult - 1) * 100).toFixed(2) + '%';
-    // v1.19: daily surplus vs load draw (— when draw is invalid/0).
+    // v1.20: daily surplus vs load draw (— when draw is invalid/0).
     gbyId('solar-surplus').textContent = (dailyDrawKwh > 0 && isFinite(dailyDrawKwh))
         ? (dailyYield - dailyDrawKwh).toFixed(2) + ' kWh/day' : '—';
 
@@ -2380,7 +2392,7 @@ function renderSolar(res) {
 
     // Season comparison — both seasons already computed via computeDaily.
     var resultsMap = {
-        // v1.19: average month = 365/12 = 30.44 days (main monthly stays annual/12).
+        // v1.20: average month = 365/12 = 30.44 days (main monthly stays annual/12).
         summer: { daily: summerResult.daily, monthly: summerResult.daily * 30.44, eff: summerResult.sysEff },
         winter: { daily: winterResult.daily, monthly: winterResult.daily * 30.44, eff: winterResult.sysEff }
     };
@@ -2425,6 +2437,10 @@ if (regionSelect) {
         customPanel.style.display = 'none';
         var pshInput = gbyId('s-i-psp');
         if (pshInput) pshInput.value = regionPresets[activeRegion].psh;
+        var elevInput = gbyId('s-i-elevation');
+        if (elevInput) elevInput.value = regionPresets[activeRegion].elevation;
+        var soilInput = gbyId('s-i-soiling');
+        if (soilInput) soilInput.value = regionPresets[activeRegion].soilingPct;
     }
 
     // Show region details
@@ -2534,7 +2550,7 @@ bind('solar-btn-copy', 'click', function() {
     function gvs(id) { var el = gbyId(id); return el ? (el.value || el.textContent || '') : ''; }
 
     var region = activeRegion === 'custom' ? 'Custom' : regionPresets[activeRegion].desc;
-    // v1.19: report the selected option's label, not the raw value.
+    // v1.20: report the selected option's label, not the raw value.
     var mount = gvs('s-i-mount');
     { var _mOpts = dcache('s-i-mount').options; for (var _mi = 0; _mi < _mOpts.length; _mi++) { if (_mOpts[_mi].value === mount) { mount = _mOpts[_mi].text; break; } } }
     var tilt = gvs('s-i-tilt') + '°';
@@ -2547,7 +2563,7 @@ bind('solar-btn-copy', 'click', function() {
     var customSoil = gvs('s-i-soiling-custom');
     if (activeRegion === 'custom' && customSoil) { var csOpts = dcache('s-i-soiling-custom').options; for(var j=0;j<csOpts.length;j++){if(csOpts[j].value===customSoil){customSoil=csOpts[j].text;break;}}}
 
-    var text = 'PV-CALC v1.19 — Solar Yield Report\n' +
+    var text = 'PV-CALC v1.20 — Solar Yield Report\n' +
         '═══════════════════════════════════════\n\n' +
         '── INPUTS ──\n' +
         'Region: ' + regionStr + '\n' +
@@ -2666,13 +2682,18 @@ function tokenize(expr) {
             tokens.push({ type: TOK.OR, val: 'OR', pos: i });
             i += 2; continue;
         }
+        if (ch.toUpperCase() === 'X' && expr.substr(i, 3).toUpperCase() === 'XOR' &&
+            !(i + 3 < expr.length && expr[i + 3] === '(')) {
+            tokens.push({ type: TOK.XOR, val: 'XOR', pos: i });
+            i += 3; continue;
+        }
 
         if (ch === '(') { tokens.push({ type: TOK.LPAREN, val: '(', pos: i }); i++; continue; }
         if (ch === ')') { tokens.push({ type: TOK.RPAREN, val: ')', pos: i }); i++; continue; }
         if (ch === ',') { tokens.push({ type: TOK.COMMA, val: ',', pos: i }); i++; continue; }
         if (/[A-Za-z]/.test(ch)) { tokens.push({ type: TOK.VAR, val: ch.toUpperCase(), pos: i }); i++; continue; }
 
-        i++; // Skip unknown
+        return null; // v1.20: unknown character is an error, not silently dropped
     }
 
     return tokens;
@@ -2840,14 +2861,12 @@ function parseFunctionCall(funcName, expectedArgs) {
     var args = [];
 
     while (pc < tokens.length && !(tokens[pc].type === TOK.RPAREN)) {
-        // v1.16: parse args at implication level so NAND(A->B, C) and
-        // IMP(A,B,C) work; _parseImplication is right-associative.
         var arg = _parseImplication();
-        if (!arg && args.length === 0) return null;
-        if (arg) args.push(arg);
-
+        if (!arg) return null; // v1.20: empty argument (e.g. NAND(A,,B)) is an error
+        args.push(arg);
         if (pc < tokens.length && tokens[pc].type === TOK.COMMA) {
             advance();
+            if (pc >= tokens.length || tokens[pc].type === TOK.RPAREN || tokens[pc].type === TOK.COMMA) return null; // trailing/double comma
         } else break;
     }
 
@@ -2971,7 +2990,7 @@ function evaluateSingleExpression(exprStr) {
     if (!exprStr) return null;
 
     tokens = tokenize(exprStr);
-    if (tokens.length === 0) return null;
+    if (!tokens || tokens.length === 0) return { error: "Invalid character in expression", vars: [] };
 
     pc = 0;
     var tree = parseExpr();
@@ -3039,7 +3058,7 @@ function evaluateMultiOutput(parts) {
         if (!expr) continue;
 
         tokens = tokenize(expr);
-        if (tokens.length === 0) {
+        if (!tokens || tokens.length === 0) {
             return { error: "Invalid expression in multi-output", vars: [] };
         }
 
@@ -3191,7 +3210,7 @@ function analyzeCircuit(tree, vars, exprStr) {
 
     var origNAND = 0, origNOR = 0, origXNOR = 0;
     if (typeof exprStr === 'string' && exprStr) {
-        var _scanTokens = tokenize(exprStr);
+        var _scanTokens = tokenize(exprStr) || [];
         for (var _ti = 0; _ti < _scanTokens.length; _ti++) {
             if (_scanTokens[_ti].type !== TOK.FNKWD) continue;
             if (_scanTokens[_ti].val.indexOf('NAND(') === 0) origNAND++;
@@ -3247,10 +3266,10 @@ function displayPrimeImplicants(result) {
 
     // v1.16: fill the #simp-*-gates placeholders emitted by
     // computeComplexity() (runs just before this).
-    // v1.19: Best = the form with fewer total gates (and+or+not).
+    // v1.20: Best = the form with fewer total gates (and+or+not).
     function fillSimpPlaceholders(gateCounts) {
         var fmt = function (g) { return g ? (g.and + ' AND, ' + g.or + ' OR, ' + g.not + ' NOT') : '—'; };
-        // v1.19 fix: bypass dcache — computeComplexity() replaces #a-complexity's
+        // v1.20 fix: bypass dcache — computeComplexity() replaces #a-complexity's
         // innerHTML on each eval, orphaning the cached simp-*-gates nodes.
         var dnfEl = document.getElementById('simp-dnf-gates'), cnfEl = document.getElementById('simp-cnf-gates'), bestEl = document.getElementById('simp-best-gates');
         if (dnfEl) dnfEl.textContent = fmt(gateCounts && gateCounts.dnf);
@@ -3260,7 +3279,7 @@ function displayPrimeImplicants(result) {
             : '—';
     }
 
-    // v1.19: constants before QM — 0n / all-ones have no prime implicants
+    // v1.20: constants before QM — 0n / all-ones have no prime implicants
     // worth enumerating, and QM.findPrimes on all-ones can return the
     // whole space as one prime; render the constant forms directly.
     if (result && result.minterms !== undefined) {
@@ -3330,7 +3349,7 @@ function displayPrimeImplicants(result) {
         '<b>DNF Gates:</b> ' + gateCounts.dnf.and + ' AND, ' + gateCounts.dnf.or + ' OR, ' + gateCounts.dnf.not + ' NOT | ' +
         '<b>CNF Gates:</b> ' + gateCounts.cnf.and + ' AND, ' + gateCounts.cnf.or + ' OR, ' + gateCounts.cnf.not + ' NOT';
 
-    // v1.19: greedy cover is not guaranteed minimal.
+    // v1.20: greedy cover is not guaranteed minimal.
     gbyId('a-prime-implicants').innerHTML = parts.join('') +
         '<div class="prime-imp" style="color:#aaa;font-size:0.85em;">Cover: essentials + greedy remainder (not guaranteed minimal).</div>';
     return;
@@ -3368,7 +3387,7 @@ function countSimplifiedGates(dnfExpr, cnfExpr) {
     var dnfTotal = dnfGates.and + dnfGates.or + dnfGates.not;
     var cnfTotal = cnfGates.and + cnfGates.or + cnfGates.not;
 
-    // v1.19: Best = form with the lower total gate count (ties -> DNF).
+    // v1.20: Best = form with the lower total gate count (ties -> DNF).
     return {
         dnf: dnfGates,
         cnf: cnfGates,
@@ -3397,7 +3416,7 @@ function countCircuitGates(tree) {
 }
 
 function renderKMap(minterms, numVars, vars) {
-    // v1.19: >4 vars draws no map — say so instead of a blank panel.
+    // v1.20: >4 vars draws no map — say so instead of a blank panel.
     if (numVars > 4) return '<div class="prime-imp">K-Map limited to &lt;=4 variables (current: ' + numVars + '). Truth table above is authoritative.</div>';
     if (numVars < 2) return '';
 
@@ -3433,7 +3452,7 @@ function renderKMap(minterms, numVars, vars) {
     for (var c = 0; c < colCount; c++) {
         var gc = grayCode(c);
         var x = headerSize + c * cellSize;
-        var colVarIdx = rowBits + (colBits > 1 ? Math.floor(c / (1 << (colBits - 1))) : 0);
+        var colVarIdx = rowBits + (colBits > 1 ? Math.floor(c / (1 << (colBits - 1))) : 0); // MSB column var (second half flips it)
         var colVar = allVars[colVarIdx] || '';
         var grayStr = gc.toString(2).padStart(colBits, '0');
         parts.push('<rect x="' + (x + 1) + '" y="0" width="' + (cellSize - 2) + '" height="' + headerSize + '" fill="#16213e" stroke="#0f3460" stroke-width="1"/>');
@@ -3867,7 +3886,7 @@ bind('a-btn-copy', 'click', function() {
     var primesText = gbyId('a-prime-implicants') ? gbyId('a-prime-implicants').innerText : '';
 
     var lines = [];
-    lines.push('A-CALC v1.19');
+    lines.push('A-CALC v1.20');
     lines.push('--- Expression ---');
     lines.push(expr);
     if (simp) {
@@ -3907,9 +3926,10 @@ bind('a-btn-copy', 'click', function() {
 var _tResult = [null, null];
 
 function tCalc_get(prefix) {
+    var _rimCap = function(r) { if (!(r > 0 && r <= 60)) { if (prefix === '') badField('t-d-res', 'Rim diameter', 'between 0 and 60 inches'); return null; } return r; };
     var widthRaw = gs('t-i-width' + prefix);
 
-    // v1.19: detect all spec forms from the width field FIRST. Only the
+    // v1.20: detect all spec forms from the width field FIRST. Only the
     // plain-width form reads the aspect/rim fields, so AT specs like
     // "35x12.5" work with aspect/rim blank.
     // v1.16: three-part AT spec, e.g. "37x13.5x17" (dia x width x rim, in).
@@ -3920,7 +3940,7 @@ function tCalc_get(prefix) {
     var atMatch = widthRaw.match(/^(\d+\.?\d*)\s*x\s*(\d+\.?\d*)$/i);
     var a, r;
     if (threePartMatch) {
-        r = parseFloat(threePartMatch[3]);
+        r = _rimCap(parseFloat(threePartMatch[3])); if (r === null) return null;
         a = null; // aspect ratio not used for AT tires
         if (!(parseFloat(threePartMatch[1]) > 0 && parseFloat(threePartMatch[1]) <= 100) ||
             !(parseFloat(threePartMatch[2]) > 0 && parseFloat(threePartMatch[2]) <= 100) || !(r > 0)) {
@@ -3929,7 +3949,7 @@ function tCalc_get(prefix) {
         }
     } else if (metricMatch) {
         a = parseFloat(metricMatch[2]);
-        r = parseFloat(metricMatch[3]);
+        r = _rimCap(parseFloat(metricMatch[3])); if (r === null) return null;
         if (!(a >= 15 && a <= 90) || !(r > 0)) {
             if (prefix === '') badField('t-d-res', 'Tire size', 'aspect 15–90 and rim > 0');
             return null;
@@ -3938,6 +3958,7 @@ function tCalc_get(prefix) {
         a = null; // aspect ratio not used for AT tires
         r = pos('t-i-rim' + prefix);
         if (isNaN(r)) r = null; // optional — label omits it when blank
+        else if (!(r > 0 && r <= 60)) { if (prefix === '') badField('t-d-res', 'Rim diameter', 'between 0 and 60 inches'); return null; }
     } else {
         a = num('t-i-aspect' + prefix);
         if (isNaN(a) || (a !== 0 && (a < 15 || a > 90))) {
@@ -3945,14 +3966,13 @@ function tCalc_get(prefix) {
             return null;
         }
         r = pos('t-i-rim' + prefix);
-        if (isNaN(r)) {
-            if (prefix === '') badField('t-d-res', 'Rim diameter', 'greater than 0');
+        if (isNaN(r) || !(r > 0 && r <= 60)) {
+            if (prefix === '') badField('t-d-res', 'Rim diameter', 'between 0 and 60 inches');
             return null;
         }
     }
 
     var totalDia, tireWidthMM;
-
     if (threePartMatch) {
         totalDia = parseFloat(threePartMatch[1]);
         tireWidthMM = parseFloat(threePartMatch[2]) * 25.4; // store width in mm for label
@@ -3994,7 +4014,7 @@ function tCalc_get(prefix) {
         } else {
             // Aspect 0 (AT): treat width input as diameter (inches)
             totalDia = tireWidthMM;
-            // v1.19: diameter mode validates 10–100 in (was accepting 265).
+            // v1.20: diameter mode validates 10–100 in (was accepting 265).
             if (!(totalDia >= 10 && totalDia <= 100)) {
                 if (prefix === '') badField('t-d-res', 'Tire diameter', 'between 10 and 100 inches');
                 return null;
@@ -4002,8 +4022,12 @@ function tCalc_get(prefix) {
         }
     }
 
+    // v1.20: rev/mile uses loaded rolling circumference (2.5% deflection,
+    // typical tire deflection under load); the displayed circumference
+    // remains the unloaded πD.
     var circumference = Math.PI * totalDia;
-    var revsPerMile = 63360 / circumference;
+    var rollingCirc = circumference * 0.975;
+    var revsPerMile = 63360 / rollingCirc;
 
     if (prefix === '') {
         // The small-width warning above already wrote t-d-res; only the
@@ -4011,7 +4035,7 @@ function tCalc_get(prefix) {
         if (!(tireWidthMM < 100 && a != null && a >= 15 && a <= 90 && !threePartMatch && !metricMatch && !atMatch)) {
             gbyId('t-d-res').innerHTML = '<b style="font-size:1.5em;">' + totalDia.toFixed(2) + '" Dia (nominal)</b>';
         }
-        gbyId('t-d-stats').textContent = 'Circ: ' + circumference.toFixed(2) + '" | Rev/Mi: ' + Math.round(revsPerMile);
+        gbyId('t-d-stats').textContent = 'Circ: ' + circumference.toFixed(2) + '" (unloaded) | Rev/Mi: ' + Math.round(revsPerMile) + ' (loaded, est.)';
     }
 
     var label;
@@ -4022,7 +4046,7 @@ function tCalc_get(prefix) {
     } else {
         // Preserve a typed "R" (e.g. 265/75R17) instead of always using "-".
         var sep = /[Rr]/.test(widthRaw) ? 'R' : '-';
-        label = tireWidthMM + '/' + (a != null ? a.toFixed(0) : '?') + sep + r;
+        label = (a != null && a >= 15 && a <= 90) ? tireWidthMM + '/' + a.toFixed(0) + sep + r : (a === 0 ? Math.round(tireWidthMM) + '" Dia' : tireWidthMM + '/' + (a != null ? a.toFixed(0) : '?') + sep + r);
     }
 
     return { label: label, dia: totalDia, circ: circumference, revs: revsPerMile, width: tireWidthMM, aspect: a, rim: r };
@@ -4088,12 +4112,12 @@ function runTireCalc() {
     if (t1 && t2) {
         var delta = computeTireDelta(t1, t2);
 
-        gbyId('t-d-res').innerHTML = '<b style="font-size:1.2em;">' + (Math.abs(delta.dia).toFixed(2) + '" ' + (delta.dia > 0 ? '+' : '') + (delta.dia > 0 ? 'Taller' : 'Shorter')) + '</b>';
-        // v1.19: <br> joins — \n collapses inside innerHTML.
+        gbyId('t-d-res').innerHTML = '<b style="font-size:1.2em;">' + (delta.dia === 0 ? 'Same diameter' : Math.abs(delta.dia).toFixed(2) + '" ' + (delta.dia > 0 ? '+' : '-') + (delta.dia > 0 ? ' Taller' : ' Shorter')) + '</b>';
+        // v1.20: <br> joins — \n collapses inside innerHTML.
         gbyId('t-d-stats').innerHTML =
             'Dia: ' + (delta.dia > 0 ? '+' : '') + delta.dia.toFixed(2) + '" (' + (delta.perc > 0 ? '+' : '') + delta.perc.toFixed(1) + '%)<br>' +
             'Circ: ' + (delta.circ > 0 ? '+' : '') + delta.circ.toFixed(2) + '" (' + (delta.circPerc > 0 ? '+' : '') + delta.circPerc.toFixed(1) + '%)<br>' +
-            'Rev/Mi: ' + (delta.rev > 0 ? '+' : '') + delta.rev;
+            'Rev/Mi: ' + (delta.rev > 0 ? '+' : '') + delta.rev.toFixed(1) + ' (from unrounded rev/mile)';
 
         compDiv.innerHTML = 
             '<div class="comp-row"><span class="comp-label">Current Tire</span><span class="comp-value">' + escapeHtml(t1.label) + '</span></div>' +
@@ -4174,18 +4198,20 @@ function computeS() {
     if (isNaN(arm)) { badField('s-d-res', 'Arm length', 'greater than 0'); _sResult = null; return null; }
 
     var contTorque = num('s-i-contTorque'); // continuous torque (optional)
+    var opTorque = num('s-i-opTorque'); // v1.20: actual operating torque (optional)
+    if (!isNaN(opTorque) && opTorque <= 0) opTorque = NaN;
     var ma = num('s-i-ma');
-    if (isNaN(ma) || ma === 0) ma = 1;
+    if (isNaN(ma) || ma <= 0) ma = 1; // v1.20: negative/zero MA falls back to 1
 
     var baseForceLb = torque / arm; // force without linkage ratio (direct drive, 1:1)
     var forceLb = baseForceLb * ma; // output force = base force × MA
-    // v1.17: joint moment is the moment the horn/bracket sees:
-    // output force × its lever arm — horn length when given, else the
-    // servo arm (so MA ≠ 1 no longer leaves jointMoment = raw torque).
-    // MA = 1 with no horn length reduces to the old value (torque).
+    // v1.20: MA is downstream linkage amplification — it multiplies force
+    // only. The shaft/horn moment stays = torque (force × arm = torque
+    // when no separate horn length is given); with a horn length, the
+    // joint moment is base (direct-drive) force × horn length.
     var hornLenJoint = num('s-i-hornLen');
     var jointMoment = (!isNaN(hornLenJoint) && hornLenJoint > 0)
-        ? forceLb * hornLenJoint : forceLb * arm;
+        ? baseForceLb * hornLenJoint : torque;
 
     var contForce = 0;
     var matSel = gbyId('s-i-material');
@@ -4201,10 +4227,10 @@ function computeS() {
     // including 0, is respected.
     var bendMoment, bendSource;
     var hornLenBend = num('s-i-hornLen');
-    if (!isNaN(bendMomentInput)) {
+    if (!isNaN(bendMomentInput) && bendMomentInput > 0) {
         bendMoment = bendMomentInput; bendSource = 'user override';
     } else if (!isNaN(hornLenBend) && hornLenBend > 0) {
-        bendMoment = forceLb * hornLenBend; bendSource = 'auto F×hornLen';
+        bendMoment = baseForceLb * hornLenBend; bendSource = 'auto F(direct)×hornLen';
     } else {
         bendMoment = jointMoment; bendSource = 'auto = torque, no hornLen';
     }
@@ -4241,7 +4267,9 @@ function computeS() {
     sustainLines.push('<br><b>1b. Sustained Load Assessment</b><br>');
     if (!isNaN(contTorque) && contTorque > 0) {
         var sfCont = torque / contTorque;
-        if (forceLb > contForce * 0.8) {
+        var opForce = (!isNaN(opTorque) && opTorque > 0) ? (opTorque / arm) * ma : forceLb;
+        sustainLines.push('Operating load: ' + (!isNaN(opTorque) && opTorque > 0 ? opTorque.toFixed(0) + ' in·lbf (' + opForce.toFixed(1) + ' lbf) — ' + (opForce <= contForce ? 'within' : 'above') + ' continuous rating' : 'not entered — using stall as the load (conservative)') + '<br>');
+        if (opForce > contForce * 0.8) {
             sustainLines.push('⚠ Sustained operation near stall may overheat servo<br>');
         } else {
             sustainLines.push('✓ Force within continuous rating — sustained duty OK<br>');
@@ -4263,7 +4291,7 @@ function computeS() {
     // === LAYER 2: Horn / bracket torque check ===
     var jointLines = [];
     jointLines.push('<b>2. Horn / Bracket Torque Check</b><br>');
-    jointLines.push('Joint moment (output force × horn length, or × arm when no horn length): ' + jointMoment.toFixed(1) + ' in·lbf<br>');
+    jointLines.push('Joint moment (direct-drive force × horn length, or torque when no horn length): ' + jointMoment.toFixed(1) + ' in·lbf<br>');
     if (!isNaN(momentRating) && momentRating > 0) {
         var sfMoment = momentRating / jointMoment;
         var momentSafe = sfMoment >= 1.0;
@@ -4296,7 +4324,7 @@ function computeS() {
                 printFactors += 'Bulk PLA yield: 10.0 ksi → after layer adhesion: ' + (yieldPsi / 1000).toFixed(2) + ' ksi<br>';
 
                 if (!isNaN(infillPct) && infillPct > 0) {
-                    var infillFactor = Math.max(0.1, infillPct / 100);
+                    var infillFactor = Math.min(1, Math.max(0.1, infillPct / 100)); // v1.20: cap at 100%
                     var patternFactor = PLA_INFILL_FACTOR[infillType] || 1.0;
                     yieldPsi *= infillFactor * patternFactor;
                     printFactors += 'Infill: ' + infillPct + '% ' + infillType + ' (×' + patternFactor.toFixed(2) + ')<br>';
@@ -4313,13 +4341,13 @@ function computeS() {
                     var wallArea = null;
                     if (shapeW === 'rect') {
                         var _wb = num('s-i-rectB'), _wh = num('s-i-rectH');
-                        if (!isNaN(_wb) && _wb > 0 && !isNaN(_wh) && _wh > 0) wallArea = 2 * (_wb + _wh) * wt;
+                        if (!isNaN(_wb) && _wb > 0 && !isNaN(_wh) && _wh > 0) wallArea = 2 * (_wb + _wh) * wt * wallCount;
                     } else if (shapeW === 'tube') {
                         var _wod = num('s-i-tubeOD');
-                        if (!isNaN(_wod) && _wod > 0) wallArea = Math.PI * _wod * wt;
+                        if (!isNaN(_wod) && _wod > 0) wallArea = Math.PI * _wod * wt * wallCount;
                     } else if (shapeW === 'round') {
                         var _wd = num('s-i-roundD');
-                        if (!isNaN(_wd) && _wd > 0) wallArea = Math.PI * _wd * wt;
+                        if (!isNaN(_wd) && _wd > 0) wallArea = Math.PI * _wd * wt * wallCount;
                     }
                     var wallContrib, wallLabel;
                     if (wallArea !== null) {
@@ -4349,12 +4377,12 @@ function computeS() {
             bendStressPsi = hasSModulus ? (bendMoment / sModulus) : 0;
             var shearStressPsi = forceLb / crossSec;
             var axialStressPsi = forceLb / crossSec;
-            // v1.19: peak shear factor by section shape (rect 1.5,
+            // v1.20: peak shear factor by section shape (rect 1.5,
             // round/tube 2.0, manual/no shape 1.5). The peak is a
             // conservative upper bound used for shear FoS and von Mises.
             var shapeEl = gbyId('s-i-shape');
             var shearShape = shapeEl ? shapeEl.value : '';
-            var shearPeakFactor = (shearShape === 'round' || shearShape === 'tube') ? 2.0 : 1.5;
+            var shearPeakFactor = (shearShape === 'round' || shearShape === 'tube') ? 4 / 3 : 1.5; // v1.20: round peak shear = 4/3 avg (was 2.0)
             var shearPeakPsi = shearStressPsi * shearPeakFactor;
 
             // von Mises equivalent stress for ductile materials: σ_vm = sqrt((σ_b+σ_a)² + 3τ²)
@@ -4372,8 +4400,8 @@ function computeS() {
             var sfCombined = hasSModulus ? (yieldPsi / combinedStressPsi) : 0;
 
             var mAllowable = hasSModulus ? (yieldPsi * sModulus) : 0;
-            var utilRatio = hasSModulus ? (bendMoment / mAllowable) : 0;
-            // v1.19: only meaningful when the bend moment is derived from
+            var utilRatio = hasSModulus ? (vonMisesStressPsi / yieldPsi) : 0; // v1.20: combined von Mises utilization, not bending-only
+            // v1.20: only meaningful when the bend moment is derived from
             // the load chain — a user override breaks the F↔M link.
             var recommendedMaxForce = (hasSModulus && bendSource !== 'user override') ? (forceLb * sfVonMises / 3) : null;
 
@@ -4391,7 +4419,7 @@ function computeS() {
 
             // Individual failure mode safety factors
             var axialFoS = !isNaN(crossSec) && crossSec > 0 ? (yieldPsi / axialStressPsi) : 0;
-            var shearFoS = !isNaN(crossSec) && crossSec > 0 ? (yieldPsi / 2 / shearPeakPsi) : 0; // approx. ductile shear yield estimate (σ_yield / 2), peak shear
+            var shearFoS = !isNaN(crossSec) && crossSec > 0 ? (yieldPsi / Math.sqrt(3) / shearPeakPsi) : 0; // v1.20: von Mises shear yield σy/√3 (was Tresca σy/2)
             var bendingFoS = hasSModulus ? (yieldPsi / bendStressPsi) : 0;
 
             // Build table rows
@@ -4414,7 +4442,7 @@ function computeS() {
                 tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Direct-add (σ_b + σ_a, conservative)</td><td>' + (combinedStressPsi / 1000).toFixed(2) + ' ksi</td></tr>';
                 tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Safety factor (von Mises)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfVonMises.toFixed(2) + '</td></tr>';
                 tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Safety factor (direct-add, conservative)</td><td style="color:' + sfColor + ';font-weight:bold;">' + sfCombined.toFixed(2) + '</td></tr>';
-                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Utilization (M_applied/M_allow)</td><td>' + (utilRatio * 100).toFixed(1) + '%</td></tr>';
+                tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Utilization (von Mises / yield)</td><td>' + (utilRatio * 100).toFixed(1) + '%</td></tr>';
                 tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Max working load (SF=3)</td><td>' + (recommendedMaxForce === null ? 'N/A — bend moment overridden' : recommendedMaxForce.toFixed(1) + ' lbf') + '</td></tr>';
                 if (sfVonMises > 15) {
                     tRows += '<tr><td style="color:#a8a8a8;padding:3px 0;">Note</td><td style="color:#ffd43b;font-size:0.85em;">⚙ Material significantly over-specified (FoS: ' + sfVonMises.toFixed(1) + '). Consider lighter materials (Aluminum/ABS) to reduce weight if mass is a concern.</td></tr>';
@@ -4498,9 +4526,10 @@ function computeS() {
                     if (!isNaN(_d) && _d > 0) momentOfInertia = Math.PI * Math.pow(_d, 4) / 64;
                 }
                 if (!momentOfInertia || !(momentOfInertia > 0)) {
-                    momentOfInertia = sModulus * Math.sqrt(crossSec / Math.PI);
+                    momentOfInertia = sModulus * Math.sqrt(crossSec / Math.PI); // round-section fallback only
                 }
                 var youngsModulus = matDataDefl.e;
+                if (matKey === 'pla' || matKey === 'abs') youngsModulus *= 0.6; // v1.20: printed parts are softer than bulk resin
 
                 // Cantilever deflection: δ = F × L³ / (3 × E × I)
                 var deflection = (forceLb * Math.pow(hornLen, 3)) / (3 * youngsModulus * momentOfInertia);
@@ -4525,7 +4554,7 @@ function computeS() {
 
                 // PLA/ABS creep warning for deflection
                 if (matKey === 'pla' || matKey === 'abs') {
-                    deflLines.push('<br><span style="color:#ff922b;">⚠ ' + (matKey === 'pla' ? 'PLA' : 'ABS') + ' creeps under sustained load — actual deflection may be 2–5× higher over time</span>');
+                    deflLines.push('<br><span style="color:#ff922b;">⚠ ' + (matKey === 'pla' ? 'PLA' : 'ABS') + ' creeps under sustained load — actual deflection may be 2–5× higher over time; E derated ×0.6 for printed parts</span>');
                 }
             }
         } else {
@@ -4728,7 +4757,8 @@ function computeS() {
         var forcePct;
         var dutyLabel, dutyColor = '#40c057';
         if (!isNaN(contTorque) && contTorque > 0) {
-            forcePct = (forceLb / contForce * 100); // % of continuous
+            var dutyForce = (!isNaN(opTorque) && opTorque > 0) ? (opTorque / arm) * ma : forceLb;
+            forcePct = (dutyForce / contForce * 100); // operating load % of continuous
             if (forcePct <= 80) {
                 dutyLabel = 'Continuous duty acceptable';
             } else if (forcePct <= 100) {
@@ -4801,7 +4831,7 @@ function sCalc_updateSmod() {
         gbyId('s-dim-round').style.display = 'none';
         return;
     }
-    // v1.19: also auto-fill cross-section area; clear both fields when
+    // v1.20: also auto-fill cross-section area; clear both fields when
     // dims are invalid so stale values do not persist.
     var S = 0, area = 0;
     if (shape === 'rect') {
@@ -4833,8 +4863,8 @@ function sCalc_updateSmod() {
         }
     }
     if (S > 0) {
-        smodInput.value = S.toFixed(4);
-        if (area > 0 && crosssecInput) crosssecInput.value = area.toFixed(4);
+        smodInput.value = S.toFixed(6);
+        if (area > 0 && crosssecInput) crosssecInput.value = area.toFixed(6);
     } else {
         smodInput.value = '';
         if (crosssecInput) crosssecInput.value = '';
@@ -4876,7 +4906,7 @@ bind('s-btn-copy', 'click', function() {
         }
     }
 
-    var text = 'S-CALC v1.19\n--- Servo Stall ---\nTorque: ' + result.torque.toFixed(0) + ' in-lbf\nArm Length: ' + result.arm.toFixed(2) + '"\nLinkage Ratio: ' + result.ma.toFixed(2) + '\n\n--- Output Force ---\nBase force (direct): ' + (result.torque / result.arm).toFixed(1) + ' lbf\nEffective force (×' + result.ma.toFixed(2) + '): ' + result.forceLb.toFixed(2) + ' lbf\nContinuous (est. 25% stall): ~' + ((result.torque * 0.25 / result.arm) * result.ma).toFixed(0) + ' lbf' + stressLine;
+    var text = 'S-CALC v1.20\n--- Servo Stall ---\nTorque: ' + result.torque.toFixed(0) + ' in-lbf\nArm Length: ' + result.arm.toFixed(2) + '"\nLinkage Ratio: ' + result.ma.toFixed(2) + '\n\n--- Output Force ---\nBase force (direct): ' + (result.torque / result.arm).toFixed(1) + ' lbf\nEffective force (×' + result.ma.toFixed(2) + '): ' + result.forceLb.toFixed(2) + ' lbf\nContinuous (est. 25% stall): ~' + ((result.torque * 0.25 / result.arm) * result.ma).toFixed(0) + ' lbf' + stressLine;
     copyText(text);
 });
 
@@ -4888,30 +4918,31 @@ bind('s-btn-copy', 'click', function() {
 var _wResult = null;
 
 // Welding process efficiency defaults (η) — ISO 4063 standards
-var WELD_EFF_DEFAULTS = { mig: 0.8, stick: 0.75, tig: 0.65, fluxcore: 0.8 };
+var WELD_EFF_DEFAULTS = { mig: 0.8, stick: 0.8, tig: 0.6, fluxcore: 0.8 }; // AWS: SMAW 0.80, GTAW 0.60
 
 // Material thickness presets for burn-through / distortion risk assessment
 var WELD_THICK_RANGES = {
+    // v1.20: recommended HI is thickness-dependent (per band).
     mildsteel: {
-        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very low heat input required' },
-                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input' },
-                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low' },
-                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low' }],
-        recommendedHI: { min: 0.5, max: 3.0 } // kJ/in typical range
+        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very low heat input required', recHI: { min: 0.3, max: 1.0 } },
+                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input', recHI: { min: 0.5, max: 1.8 } },
+                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low', recHI: { min: 0.8, max: 3.0 } },
+                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low', recHI: { min: 1.5, max: 5.0 } }],
+        recommendedHI: { min: 0.5, max: 3.0 }
     },
     stainless: {
-        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very heat sensitive' },
-                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input' },
-                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low' },
-                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low' }],
-        recommendedHI: { min: 0.4, max: 2.5 } // stainless is more heat-sensitive
+        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very heat sensitive', recHI: { min: 0.3, max: 0.9 } },
+                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input', recHI: { min: 0.4, max: 1.5 } },
+                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low', recHI: { min: 0.6, max: 2.5 } },
+                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low', recHI: { min: 1.0, max: 4.0 } }],
+        recommendedHI: { min: 0.4, max: 2.5 }
     },
     aluminum: {
-        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very heat sensitive' },
-                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input' },
-                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low' },
-                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low' }],
-        recommendedHI: { min: 1.0, max: 5.0 } // aluminum needs more heat
+        thin:  [{ max: 0.0625, label: 'Very thin (<1/16")', burnRisk: 'High — very heat sensitive', recHI: { min: 0.5, max: 1.5 } },
+                { min: 0.0625, max: 0.125, label: 'Thin (1/16"–1/8")', burnRisk: 'Moderate — watch heat input', recHI: { min: 0.8, max: 2.5 } },
+                { min: 0.125, max: 0.25, label: 'Medium (1/8"–1/4")', burnRisk: 'Low', recHI: { min: 1.2, max: 4.0 } },
+                { min: 0.25, label: 'Thick (>1/4")', burnRisk: 'Very low', recHI: { min: 2.0, max: 6.0 } }],
+        recommendedHI: { min: 1.0, max: 5.0 }
     }
 };
 
@@ -4948,8 +4979,8 @@ function toFraction32(inches) {
 // v1.17: sheet gauge is material-dependent (commercial sheet standards).
 // parseInch() itself lives in SHARED UTILS above.
 // Stainless uses the steel table. Returns NaN for non-gauge input.
-var _GAUGE_STEEL = { 22: 0.030, 18: 0.048, 16: 0.060, 14: 0.075, 12: 0.105, 11: 0.120, 10: 0.135 };
-var _GAUGE_ALUMINUM = { 22: 0.032, 18: 0.050, 16: 0.0625, 14: 0.0781, 12: 0.1094, 11: 0.125, 10: 0.1406 };
+var _GAUGE_STEEL = { 30: 0.0124, 28: 0.0156, 26: 0.0179, 24: 0.0238, 22: 0.030, 20: 0.036, 18: 0.048, 16: 0.060, 14: 0.075, 12: 0.105, 11: 0.120, 10: 0.135 };
+var _GAUGE_ALUMINUM = { 30: 0.013, 28: 0.017, 26: 0.020, 24: 0.025, 22: 0.032, 20: 0.0394, 18: 0.050, 16: 0.0625, 14: 0.0781, 12: 0.1094, 11: 0.125, 10: 0.1406 };
 function parseThickness(val, matKey) {
     var m = String(val || '').trim().match(/^(\d+)\s*ga(?:uge)?$/i);
     if (m) {
@@ -4983,7 +5014,7 @@ function getTravelSpeedInfo(speed) {
 
 function wCalc_heat() {
     var volts = range('w-i-volts', 5, 50);
-    if (isNaN(volts)) { badField('w-d-res', 'Voltage', 'between 5 and 50 V'); _wResult = null; return null; }
+    if (isNaN(volts)) { badField('w-d-res', 'Voltage', 'between 5 and 50 V'); var _ws = gbyId('w-d-stats'); if (_ws) _ws.textContent = ''; _wResult = null; return null; }
     var amps = range('w-i-amps', 10, 400);
     if (isNaN(amps)) { badField('w-d-res', 'Amperage', 'between 10 and 400 A'); _wResult = null; return null; }
     var speed = range('w-i-speed', 1, 120);
@@ -5059,8 +5090,12 @@ function wCalc_heat() {
             burnRiskHTML += '<br><span style="color:#fab005; font-size:0.85em;">Thin sheet (≤1/16"): keep HI low and travel fast — burn-through is abrupt; verify against WPS.</span>';
         }
 
-        // Dynamic heat input vs recommended range check
-        var rec = WELD_THICK_RANGES[matKey].recommendedHI;
+        // Dynamic heat input vs recommended range for this thickness band
+        var rec = WELD_THICK_RANGES[matKey].recommendedHI, _matched = null;
+        for (var _ri = 0; _ri < ranges.length; _ri++) {
+            if (ranges[_ri].recHI && thick >= (ranges[_ri].min || 0) && (ranges[_ri].max === undefined || thick <= ranges[_ri].max)) { _matched = ranges[_ri]; break; }
+        }
+        if (_matched) rec = _matched.recHI;
         recRangeStr = ' (guideline: ' + rec.min + '–' + rec.max + ' kJ/in)';
 
         var hiColor = '#40c057';
@@ -5081,7 +5116,7 @@ function wCalc_heat() {
         }
 
     } else {
-        // v1.19: a gauge the table doesn't carry (undefined lookup) gets an
+        // v1.20: a gauge the table doesn't carry (undefined lookup) gets an
         // explicit message instead of a silent skip.
         var _ga = String(gbyId('w-i-thick').value || '').trim().match(/^(\d+)\s*ga(?:uge)?$/i);
         if (_ga) {
@@ -5167,8 +5202,8 @@ function wCalc_wire() {
     var wireDia = num('w-i-wiredia');
     var targetAmps = num('w-i-targetamps');
 
-    if (isNaN(wireDia) || isNaN(targetAmps)) {
-        gbyId('w-d-wfs').textContent = 'Enter wire dia & amps'; return;
+    if (isNaN(wireDia) || isNaN(targetAmps) || wireDia <= 0 || targetAmps <= 0 || targetAmps > 400) {
+        gbyId('w-d-wfs').textContent = 'Enter wire dia (in, >0) & amps (1–400)'; return;
     }
 
     // Realistic MIG WFS: ~2.0 ipm/A for .035 ER70S-6 wire (industry standard)
@@ -5177,9 +5212,9 @@ function wCalc_wire() {
     var diaCorrection = Math.pow(0.035 / wireDia, 0.5);
     var ipm = baseWFS * diaCorrection;
 
-    // Safety: cap at realistic max
-    var maxIPM = 600;
-    if (ipm > maxIPM) ipm = maxIPM;
+    // Safety: cap at realistic max (warn — don't silently clamp)
+    var maxIPM = 600, ipmCapped = false;
+    if (ipm > maxIPM) { ipm = maxIPM; ipmCapped = true; }
 
     var ftMin = ipm / 12;
     var wfsDisplay = '~' + Math.round(ipm) + ' ipm';
@@ -5189,6 +5224,7 @@ function wCalc_wire() {
         '<br><span style="font-size:1.1em; color:#a5d6ff;">' + ftMin.toFixed(1) + ' ft/min</span>' +
         '<br><span style="font-size:0.85em; color:#aaa;">Wire: ' + wireDia.toFixed(3) + '" | Target: ' + targetAmps.toFixed(0) + ' A</span>' +
         '<br><span style="font-size:0.85em; color:#aaa;">ER70S-6 solid wire only — other consumables feed differently</span>' +
+        (ipmCapped ? '<br><span style="font-size:0.85em; color:#fab005;">⚠ Capped at 600 ipm (computed value exceeded machine range)</span>' : '') +
         '<br><span style="font-size:0.85em; color:#aaa;">Scaling sqrt(0.035/dia) is heuristic, not machine-calibrated.</span>' +
         '<br><span style="font-size:0.85em; color:#aaa;">Starting point only — tune by arc sound and bead appearance</span>';
 }
@@ -5208,7 +5244,7 @@ bind('w-btn-copy', 'click', function() {
     // Get burn-through status from stats display
     var statsHTML = gbyId('w-d-stats').innerHTML;
 
-    var text = 'W-CALC v1.19\n--- Heat Input ---\nProcess: ' + (proc === 'mig' ? 'MIG/GMAW' : proc === 'stick' ? 'Stick/SMAW' : proc === 'tig' ? 'TIG/GTAW' : 'Flux-Core/FCAW') + '\nVoltage: ' + res.volts.toFixed(0) + ' V\nAmperage: ' + res.amps.toFixed(0) + ' A\nTravel Speed: ' + res.speed.toFixed(1) + '"/min | η: ' + res.eff.toFixed(2) + '\n\n' +
+    var text = 'W-CALC v1.20\n--- Heat Input ---\nProcess: ' + (proc === 'mig' ? 'MIG/GMAW' : proc === 'stick' ? 'Stick/SMAW' : proc === 'tig' ? 'TIG/GTAW' : 'Flux-Core/FCAW') + '\nVoltage: ' + res.volts.toFixed(0) + ' V\nAmperage: ' + res.amps.toFixed(0) + ' A\nTravel Speed: ' + res.speed.toFixed(1) + '"/min | η: ' + res.eff.toFixed(2) + '\n\n' +
         res.heatInputKJPerIn.toFixed(1) + ' kJ/in\n' + res.heatInputBTUPerIn.toFixed(1) + ' BTU/in' +
         '\n\nMaterial: ' + matKey + (isNaN(thick) ? '' : ' | Thick: ' + thick.toFixed(3) + '"') +
         '\n\n' + statsHTML.replace(/<[^>]+>/g, '');
@@ -5343,7 +5379,7 @@ function computePDose() {
 
     switch (chemType) {
         case 'cya_custom':
-            var cyaConv = num('p-i-cyaconv'); // oz per 10k gal to raise CYA by 50 ppm (TFP wiki: ~13.7 oz dry cyanuric acid)
+            var cyaConv = num('p-i-cyaconv'); // oz per 10k gal to raise CYA by 50 ppm (67 oz dry CYA; ~13.7 oz ≈ +10 ppm)
             if (isNaN(cyaConv) || cyaConv <= 0.1 || cyaConv > 500) {
                 gbyId('p-d-res').textContent = 'Enter valid CYA factor (0.1–500 oz per 10k gal → +50 ppm)'; _pResult = null; return null;
             }
@@ -5410,6 +5446,7 @@ function computePDose() {
             // lbs = (target × gal) / (10000 × factor) — result is in lbs directly
             var salMath = '(' + targetNum.toFixed(0) + ' × ' + gal.toFixed(0) + ') / (10000 × ' + factor.toFixed(2) + ')';
             lbsNeeded = (targetNum * gal) / (10000 * factor);
+            ozNeeded = lbsNeeded * 16; // v1.20: copy fallback for sub-1-lb doses
 
             statsInfoParts.push('<br><b>Formula</b><br>');
             statsInfoParts.push('Factor: ' + factor.toFixed(1) + ' ppm salinity per lb/10k gal<br>');
@@ -5441,6 +5478,7 @@ function computePDose() {
             // factor = 7.14 ppm per lb/10k gal (derived from standard pool chemistry)
             var taMath = '(' + targetNum.toFixed(0) + ' × ' + gal.toFixed(0) + ') / (10000 × ' + factor.toFixed(2) + ')';
             lbsNeeded = (targetNum * gal) / (10000 * factor);
+            ozNeeded = lbsNeeded * 16; // v1.20: copy fallback for sub-1-lb doses
 
             statsInfoParts.push('<br><b>Formula</b><br>');
             statsInfoParts.push('Factor: ' + factor.toFixed(2) + ' ppm TA per lb/10k gal<br>');
@@ -5497,7 +5535,7 @@ function computePDose() {
                 _pResult.unitsNeeded = 'gal';
             } else {
                 lbsNeeded = bpDose ? bpDose.lbsNeeded : (targetNum * gal) / (10000 * effectiveFactor);
-                ozNeeded = 0;
+                ozNeeded = lbsNeeded * 16; // v1.20: copy fallback for sub-1-lb doses
 
                 statsInfoParts.push('<br><b>Formula</b><br>');
                 statsInfoParts.push('Factor: ' + effectiveFactor.toFixed(1) + ' ppm FC per lb/10k gal');
@@ -5558,7 +5596,7 @@ function computePDose() {
             statsInfoParts.push('Math: (ΔpH / 0.1) × (gal/10k) × 6 fl oz<br>');
             statsInfoParts.push('      = (' + phDelta.toFixed(1) + ' / 0.1) × ' + (gal/10000).toFixed(2) + ' × 6<br>');
             statsInfoParts.push('      = ' + ozNeeded.toFixed(1) + ' fl oz (' + lbsNeeded.toFixed(2) + ' lbs)<br>');
-            // v1.19: rule-of-thumb guard — pH-per-ounce depends on TA.
+            // v1.20: rule-of-thumb guard — pH-per-ounce depends on TA.
             statsInfoParts.push('Rule assumes TA 80-120 ppm; retest after 1-2 hrs.<br>');
             var measTAForRule = num('p-i-measTA');
             if (isFinite(measTAForRule) && (measTAForRule < 60 || measTAForRule > 120)) {
@@ -5597,7 +5635,7 @@ function computePDose() {
                 statsInfoParts.push('      = ' + ozNeeded.toFixed(0) + ' oz (' + lbsNeeded.toFixed(1) + ' lbs)<br>');
                 display = '<b style="font-size:1.3em;">' + ozNeeded.toFixed(0) + ' oz</b>';
             } else {
-                // v1.19: Soda Ash ~6 oz (0.375 lb) per 10k gal → +0.2 pH
+                // v1.20: Soda Ash ~6 oz (0.375 lb) per 10k gal → +0.2 pH
                 // (Florida DOH / Swim University rule; the old 0.75 lb
                 // figure over-dosed by ~2x). factor from HTML
                 // data-factor=0.2 (pH points per dose), formula:
@@ -5628,7 +5666,7 @@ function computePDose() {
                 warnings.push('⚠ Retest pH after 6+ hrs — borax effects are gradual');
             }
 
-            // v1.19: rule-of-thumb guard — pH-per-weight depends on TA.
+            // v1.20: rule-of-thumb guard — pH-per-weight depends on TA.
             statsInfoParts.push('Rule assumes TA 80-120 ppm; retest after 1-2 hrs.<br>');
             var measTAForRuleUp = num('p-i-measTA');
             if (isFinite(measTAForRuleUp) && (measTAForRuleUp < 60 || measTAForRuleUp > 120)) {
@@ -5775,11 +5813,11 @@ bind('p-i-chem', 'change', function() {
 dispatch('p-i-chem', 'change');
 
 // Wire up breakpoint toggle and multiplier
-bind('p-i-breakpoint', 'change', function() { pCalc_toggleBreakpoint(); });
-bind('p-i-bp-mult', 'change', function() { pCalc_calcBreakpointPreview(); });
-bind('p-i-bp-fc', 'input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); }, 200));
-bind('p-i-bp-tc', 'input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); }, 200));
-bind('p-i-bp-source', 'change', function() { pCalc_calcBreakpointPreview(); });
+bind('p-i-breakpoint', 'change', function() { pCalc_toggleBreakpoint(); pCalc_dose(); });
+bind('p-i-bp-mult', 'change', function() { pCalc_calcBreakpointPreview(); pCalc_dose(); });
+bind('p-i-bp-fc', 'input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); pCalc_dose(); }, 200));
+bind('p-i-bp-tc', 'input', debounce(function() { pCalc_updateCC(); pCalc_calcBreakpointPreview(); pCalc_dose(); }, 200));
+bind('p-i-bp-source', 'change', function() { pCalc_calcBreakpointPreview(); pCalc_dose(); });
 
 
 // Wire up pH inputs for muriatic acid recalculation
@@ -5945,7 +5983,7 @@ function pCalc_taCorrection() {
             mainHTML += ' <b style="color:#ff6b6b;">(requires two-step process — see below)</b>';
         }
     } else if (effectiveTA < 80) {
-        // v1.19: guard pool volume — unguarded num() produced "NaN lbs".
+        // v1.20: guard pool volume — unguarded num() produced "NaN lbs".
         var tacPoolVol = num('p-i-gal');
         if (!isNaN(tacPoolVol) && tacPoolVol > 0) {
             mainHTML += '<br><span style="font-size:1em; color:#fab005;">→ TA below ideal — consider adding ~' + ((80 - effectiveTA) * tacPoolVol / 10000 / 7.14).toFixed(1) + ' lbs baking soda</span>';
@@ -6011,6 +6049,7 @@ function pCalc_taCorrection() {
                 statsLines.push('    After step 1: TA → ~' + overshootTA + ' ppm');
                 statsLines.push('    Wait 4–6 hrs, circulate, retest both TA and pH');
                 statsLines.push('  Step 2 (after retesting): Add ~' + totalAcidOz.toFixed(1) + ' fl oz muriatic acid');
+                statsLines.push('    Estimated final TA: ~' + finalTA + ' ppm (heuristic; retest confirms)');
                 statsLines.push('    Adjust dose based on retested pH. Heuristic target: pH ~7.5 (retest-driven; final TA varies)');
                 statsLines.push('    (Start with half this dose, wait 4–6 hrs, retest pH, add more if needed.)');
                 statsLines.push('');
@@ -6059,6 +6098,7 @@ function pCalc_taCorrection() {
             var TA_DROP_PER_FL_OZ_MA = 0.27;
             var muriatic = ((effectiveTA - 120) * poolVol / 10000) / TA_DROP_PER_FL_OZ_MA;
             statsLines.push('→ Add ~' + muriatic.toFixed(1) + ' fl oz muriatic acid to lower TA');
+            if (muriatic > 60 * (poolVol / 10000)) statsLines.push('  ⚠ Large dose — implied pH drop may exceed 1.0; split into multiple treatments, retesting between each');
             statsLines.push('  Pour at skimmer with pump running, retest after a few hours');
             statsLines.push('  (Alternately: partial drain/refill — safest method)');
         } else {
@@ -6082,7 +6122,7 @@ function pCalc_taCorrection() {
         statsLines.push('⚠ CYA above 50 ppm — consider partial drain/refill');
     }
 
-    gbyId('p-d-tacorr-stats').innerHTML = statsLines.join('\n');
+    gbyId('p-d-tacorr-stats').innerHTML = statsLines.join('<br>');
 
     // Display simultaneous dosing info or clear
     if (dosingHTML) {
@@ -6173,7 +6213,7 @@ function pCalc_demand() {
             '<br><span style="font-size:0.85em; color:#aaa;">Based on standard FC/CYA SLAM chart (Trouble Free Pool)</span>';
     }
 
-    // v1.19: no SLAM dose in the routine case (combined <= 0.2) — dose and
+    // v1.20: no SLAM dose in the routine case (combined <= 0.2) — dose and
     // dosage math only when combined chlorine is actually present.
     if (combined > 0.2) {
         if (!isNaN(gal) && gal > 0 && fcIncreaseNeeded > 0) {
@@ -6195,7 +6235,7 @@ function pCalc_demand() {
 
     // --- ADVANCED details (hidden, shown on toggle) ---
     var advHTML = '';
-    // v1.19: advanced SLAM / dosage math only when combined > 0.2.
+    // v1.20: advanced SLAM / dosage math only when combined > 0.2.
     if (combined > 0.2 && !isNaN(gal) && gal > 0) {
         advHTML += '<b>SLAM (Shock Level And Maintain) process</b><br>';
         advHTML += '1. Adjust pH to ~7.2 before starting<br>';
@@ -6247,7 +6287,7 @@ bind('p-btn-copy', 'click', function() {
     } else {
         dosageStr = res.lbsNeeded >= 1 ? res.lbsNeeded.toFixed(2) + ' lbs' : res.ozNeeded.toFixed(2) + ' oz';
     }
-    var text = `P-CALC v1.19\nVolume: ${res.gal.toFixed(0)} gallons\nChemical: ${res.chemName}\nTarget Change: ${res.target.toFixed(1)}\n\n--- Dosage ---\n${dosageStr}`;
+    var text = `P-CALC v1.20\nVolume: ${res.gal.toFixed(0)} gallons\nChemical: ${res.chemName}\nTarget Change: ${res.target.toFixed(1)}\n\n--- Dosage ---\n${dosageStr}`;
     
     // Include breakpoint chlorination data from cached _pResult if present
     if (res.bpFc !== undefined) {
@@ -6349,7 +6389,7 @@ bind('p-btn-alerts', 'click', function() {
         else normal.push('Salt: ' + salt.toFixed(0) + ' ppm (2500–3500 typical SWG range OK)');
     }
 
-    // v1.19: LSI (Langelier Saturation Index) — Carrier form (Standard
+    // v1.20: LSI (Langelier Saturation Index) — Carrier form (Standard
     // Methods 2330): pHs = (9.3 + A + B) − (C + D), LSI = pH − pHs,
     // with A = (log₁₀TDS − 1)/10, B = −13.12·log₁₀(T°C + 273.15) + 34.55,
     // C = log₁₀(CH) − 0.4, D = log₁₀(TA). TDS assumed 2000 ppm (no
@@ -6373,6 +6413,7 @@ bind('p-btn-alerts', 'click', function() {
             + ' [9.3 + A ' + lsiA.toFixed(2) + ' + B ' + lsiB.toFixed(2)
             + ' - C ' + lsiC.toFixed(2) + ' - D ' + lsiD.toFixed(2) + ']';
 
+        var lsiColor = lsi < -0.3 || lsi > 0.3 ? '#ff6b6b' : (Math.abs(lsi) <= 0.1 ? '#40c057' : '#fab005');
         var lsiSteps = '<span style="font-size:0.85em;color:#aaa;">'
             + 'Step-by-step (Carrier form, TDS assumed 2000 ppm):<br>'
             + '<b>A (TDS):</b> (log₁₀(2000) − 1)/10 = ' + lsiA.toFixed(3) + '<br>'
@@ -6381,7 +6422,7 @@ bind('p-btn-alerts', 'click', function() {
             + '<b>D (alkalinity):</b> log₁₀(' + lsiTA.toFixed(0) + ') = ' + lsiD.toFixed(3) + '<br>'
             + (cya > 30 ? '<b>TA adjusted for CYA:</b> ' + ta.toFixed(0) + ' − ' + cyaAdj + ' = ' + lsiTA.toFixed(0) + ' ppm<br>' : '')
             + '<b>Saturation pH:</b> (9.3 + ' + lsiA.toFixed(2) + ' + ' + lsiB.toFixed(2) + ') − (' + lsiC.toFixed(2) + ' + ' + lsiD.toFixed(2) + ') = ' + pHs.toFixed(2) + '<br>'
-            + '<b>Total LSI:</b> ' + ph.toFixed(1) + ' − ' + pHs.toFixed(2) + ' = <b style="color:' + colors.LSI + ';">' + lsi.toFixed(2) + '</b>'
+            + '<b>Total LSI:</b> ' + ph.toFixed(1) + ' − ' + pHs.toFixed(2) + ' = <b style="color:' + lsiColor + ';">' + lsi.toFixed(2) + '</b>'
             + '</span>';
 
         if (lsi < -0.3) {
@@ -6482,7 +6523,7 @@ bind('p-btn-alerts', 'click', function() {
     }
 
     ballEl.addEventListener('click', ask);
-    // v1.19: keyboard activation (Enter/Space), same handler + _shaking guard.
+    // v1.20: keyboard activation (Enter/Space), same handler + _shaking guard.
     ballEl.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ask(); }
     });
@@ -6528,7 +6569,7 @@ bind('p-btn-alerts', 'click', function() {
     }
 
     coinEl.addEventListener('click', tossCoin);
-    // v1.19: keyboard activation (Enter/Space), same handler + _flipping guard.
+    // v1.20: keyboard activation (Enter/Space), same handler + _flipping guard.
     coinEl.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tossCoin(); }
     });
@@ -6543,7 +6584,7 @@ bind('p-btn-alerts', 'click', function() {
     if (!dcalcView) return;
 
     // === DATA TABLES ===
-    var _metricBitSet = [2.0, 2.5, 3.0, 3.2, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 18.5, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0];
+    var _metricBitSet = [1.0, 1.5, 2.0, 2.5, 3.0, 3.2, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 18.5, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0]; // v1.20: extended 1–48 mm so M1.4 and M48 resolve in range
     var _fractionalBitSet = [];
     for (var _fi = 1; _fi <= 64; _fi++) {
         _fractionalBitSet.push(_fi / 64);
@@ -6691,6 +6732,7 @@ bind('p-btn-alerts', 'click', function() {
 
     function formatFraction(decimal) {
         if (isNaN(decimal)) return '';
+        if (decimal < 0) return '-' + formatFraction(-decimal);
         var tolerance = 1 / 64;
         var n = Math.round(decimal * 64);
         var whole = Math.floor(n / 64);
@@ -6717,7 +6759,9 @@ bind('p-btn-alerts', 'click', function() {
             var btn = _subviewBtns[j];
             if (btn.getAttribute('data-subview') === name) {
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
             } else {
+                btn.setAttribute('aria-pressed', 'false');
                 btn.classList.remove('active');
             }
         }
@@ -6795,7 +6839,7 @@ bind('p-btn-alerts', 'click', function() {
             } else if (profile === 'manual') {
                 var diaM = num('d-i-tap-dia');
                 var pitchM = num('d-i-tap-pitch');
-                if (isNaN(diaM) || isNaN(pitchM)) { gbyId('d-d-tap').textContent = 'Enter diameter and pitch'; return; }
+                if (isNaN(diaM) || isNaN(pitchM) || diaM <= 0 || pitchM <= 0 || pitchM >= diaM) { gbyId('d-d-tap').textContent = 'Enter diameter > pitch > 0'; return; }
                 target = diaM - pitchM;
                 label = diaM + 'mm × ' + pitchM + 'mm tap drill';
             }
@@ -6820,7 +6864,7 @@ bind('p-btn-alerts', 'click', function() {
                 if (fracResult.nextUp !== null) {
                     parts.push('<br><b>Next fractional up:</b> ' + formatFraction(fracResult.nextUp) + '" (' + (fracResult.nextUp * 25.4).toFixed(2) + ' mm)');
                 }
-                // v1.19: 1/64" steps are coarse — flag large fractional diffs.
+                // v1.20: 1/64" steps are coarse — flag large fractional diffs.
                 var fracDiffMm = Math.abs(fracResult.closest * 25.4 - target);
                 if (fracDiffMm > 0.05) {
                     parts.push('<br><span style="color:#fab005;">⚠ Fractional diff ' + fracDiffMm.toFixed(2) + ' mm — verify manufacturer chart; number/letter drill may be closer.</span>');
@@ -6837,22 +6881,24 @@ bind('p-btn-alerts', 'click', function() {
                 var result = getBitSuggestions(target, bitSet);
                 if (!result) { gbyId('d-d-tap').textContent = 'No bit set available'; return; }
 
-                parts.push('<b>Target drill size:</b> ' + target.toFixed(2) + ' mm<br>');
-                parts.push('<b>Closest bit:</b> ' + result.closest.toFixed(1) + ' mm');
+                parts.push('<b>Target drill size:</b> ' + mmToIn(target).toFixed(4) + '" (' + target.toFixed(2) + ' mm)<br>');
+                parts.push('<b>Closest bit:</b> ' + result.closest.toFixed(1) + ' mm (' + mmToIn(result.closest).toFixed(4) + '")');
                 if (!result.isExactMatch) {
                     parts.push(' (diff: ' + Math.abs(result.closest - target).toFixed(2) + ' mm)');
                 } else {
                     parts.push(' (exact match!)');
                 }
                 if (result.nextUp !== null) {
-                    parts.push('<br><b>Next size up:</b> ' + result.nextUp.toFixed(1) + ' mm (for harder materials)');
+                    parts.push('<br><b>Next size up:</b> ' + result.nextUp.toFixed(1) + ' mm (' + mmToIn(result.nextUp).toFixed(4) + '") (for harder materials)');
+                } else {
+                    parts.push('<br><span style="color:#fab005;">⚠ No larger bit in set — target is at/above the largest bit (' + result.closest.toFixed(1) + ' mm).</span>');
                 }
 
                 var targetInches = mmToIn(target);
                 var fracResult = getBitSuggestions(targetInches, _fractionalBitSet);
                 if (fracResult) {
                     parts.push('<br><b>Closest fractional:</b> ' + formatFraction(fracResult.closest) + '" (' + (fracResult.closest * 25.4).toFixed(2) + ' mm)');
-                    // v1.19: 1/64" steps are coarse — flag large fractional diffs.
+                    // v1.20: 1/64" steps are coarse — flag large fractional diffs.
                     var fracDiffMm2 = Math.abs(fracResult.closest * 25.4 - target);
                     if (fracDiffMm2 > 0.05) {
                         parts.push('<br><span style="color:#fab005;">⚠ Fractional diff ' + fracDiffMm2.toFixed(2) + ' mm — verify manufacturer chart; number/letter drill may be closer.</span>');
@@ -6874,9 +6920,7 @@ bind('p-btn-alerts', 'click', function() {
             } else {
                 statsHtml += '<b>Formula:</b> target = diameter - pitch<br>';
             }
-            // Metric set is 2–25 mm only and fractional is 1/64" only —
-            // number/letter drills (e.g. #7, F) are not represented.
-            statsHtml += '<b>Bit set:</b> Metric standard sizes (2–25 mm) / fractional 1/64" — no number/letter drills';
+            statsHtml += '<b>Bit set:</b> Metric standard sizes (1–48 mm) / fractional 1/64" — no number/letter drills';
             if (profile === 'imperial_std') {
                 statsHtml += '<br><b>Fractional set:</b> 1/64" increments';
             }
@@ -6909,7 +6953,7 @@ bind('p-btn-alerts', 'click', function() {
             var label = '';
             var bitSet = _metricBitSet;
             var warning = '';
-            var noPredrill = false; // v1.19: self-drilling sheet-metal materials
+            var noPredrill = false; // v1.20: self-drilling sheet-metal materials
 
             if (mode === 'wood') {
                 var diaW = num('d-i-fasten-dia');
@@ -6936,7 +6980,7 @@ bind('p-btn-alerts', 'click', function() {
                 } else if (smMaterial === 'stainless') {
                     // Stainless is hard — pre-drill with 1mm smaller, use self-tapping screw
                     target = diaSM - 0.8;
-                    smFactor = 0.85;
+                    smFactor = 1.0; // stats use dia − 0.8 (formula), not a factor
                     smCautions.push('⚠ Stainless steel is hard — pre-drill required');
                     smCautions.push('Use self-tapping screw (not self-drilling) with pilot hole');
                     smCautions.push('Apply cutting fluid to reduce heat and tool wear');
@@ -6973,9 +7017,11 @@ bind('p-btn-alerts', 'click', function() {
                     // lookup — warn when it disagrees with the anchor type.
                     var anchorSelect2 = gbyId('d-i-anchor-type');
                     var anchorLabel = anchorSelect2.options[anchorSelect2.selectedIndex].text;
-                    var mDia = anchorLabel.match(/(\d+(?:\.\d+)?)\s*mm/i);
-                    if (mDia && Math.abs(parseFloat(mDia[1]) - diaA) > 0.6) {
-                        warning = '<br><b style="color:#fab005;">⚠ Entered screw dia ' + diaA + ' mm does not match "' + escapeHtml(anchorLabel) + '" — drill size is from the anchor type, not the entered diameter.</b>';
+                    var keyDia = anchorType.split('_').pop(); // e.g. '1/4', '3/8', '5/16'
+                    var fracParts = keyDia.split('/');
+                    var nominalIn = fracParts.length === 2 ? (parseFloat(fracParts[0]) / parseFloat(fracParts[1])) : parseFloat(keyDia);
+                    if (!isNaN(nominalIn) && Math.abs(nominalIn * 25.4 - diaA) > 0.8) {
+                        warning = '<br><b style="color:#fab005;">⚠ Entered screw dia ' + diaA + ' mm does not match "' + escapeHtml(anchorLabel) + '" (' + nominalIn.toFixed(3) + '") — drill size is from the anchor type, not the entered diameter.</b>';
                     }
                 } else {
                     gbyId('d-d-fasten').textContent = 'Unknown anchor type'; return;
@@ -6987,7 +7033,7 @@ bind('p-btn-alerts', 'click', function() {
 
             if (target === null || isNaN(target)) { gbyId('d-d-fasten').textContent = 'Invalid calculation'; return; }
 
-            // v1.19: self-drilling sheet-metal (mild steel / galvanized)
+            // v1.20: self-drilling sheet-metal (mild steel / galvanized)
             // needs no pilot hole — report that instead of a drill size.
             if (noPredrill) {
                 var npParts = [];
@@ -7028,11 +7074,13 @@ bind('p-btn-alerts', 'click', function() {
             } else if (mode === 'sheetmetal') {
                 // Heuristic factors, not standards — mild steel assumes a
                 // self-drilling (TEF) screw that needs no pre-drill.
-                statsHtml += '<b>Formula (heuristic):</b> target = diameter × ' + smFactor.toFixed(2) + ' (' + escapeHtml(label.split('— ')[1]) + ')<br>';
+                var smFormula = smMaterial === 'stainless' ? 'target = diameter − 0.8 mm (stainless pilot)'
+                    : 'target = diameter × ' + smFactor.toFixed(2) + ' (' + escapeHtml(label.split('— ')[1]) + ')';
+                statsHtml += '<b>Formula (heuristic):</b> ' + smFormula + '<br>';
             } else {
                 statsHtml += '<b>Method:</b> lookup from Anchor Lookup DB<br>';
             }
-            statsHtml += '<b>Bit set:</b> Metric standard sizes only (2–25 mm) — no number/letter drills; fractional sizes via Tap Drill (imperial).<br>';
+            statsHtml += '<b>Bit set:</b> Metric standard sizes only (1–48 mm) — no number/letter drills; fractional sizes via Tap Drill (imperial).<br>';
             statsHtml += '<span style="color:#888;font-size:0.85em;">Nearest available bit shown — check manufacturer drill chart for exact sizes.</span>';
             gbyId('d-d-fasten-stats').innerHTML = statsHtml;
         });
@@ -7083,7 +7131,7 @@ bind('p-btn-alerts', 'click', function() {
                 var nextLabel = (bitSet === _fractionalBitSet) ? formatFraction(result.nextUp) + '"' : result.nextUp + ' mm';
                 parts.push('<br><b>Next size up:</b> ' + nextLabel);
             }
-            // v1.19: 1/64" steps are coarse — flag large fractional diffs (mirrors tap handler).
+            // v1.20: 1/64" steps are coarse — flag large fractional diffs (mirrors tap handler).
             if (bitSet === _fractionalBitSet && !result.isExactMatch) {
                 var fracDiffMm = Math.abs(result.closest * 25.4 - target);
                 if (fracDiffMm > 0.05) {
